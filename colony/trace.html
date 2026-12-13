@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sensory pulse replay · Colony</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#112b35;--sub:#4c6570;--rule:#d8e1de;--left:#007567;--right:#ae4924}
+body{margin:0 auto;background:#f2f4f0;color:var(--ink);font:15px/1.5 system-ui,sans-serif;max-width:1180px;padding:24px clamp(14px,4vw,48px)}
+header,.bar,.legend,.controls,.tick,.worker,summary{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header,.bar{justify-content:space-between}
+header{padding-bottom:14px;border-bottom:1px solid #becdc7;color:var(--sub)}
+.tag{font:700 12px/1.4 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.11em}
+h1{font-size:clamp(26px,4vw,39px);line-height:1.1;margin:22px 0 7px;letter-spacing:-.04em}
+p{margin:6px 0;color:var(--sub)}
+.legend{gap:20px;font-weight:650;font-size:14px}
+.l{color:var(--left)}.r{color:var(--right)}
+.legend span:before{content:"";display:inline-block;width:25px;border-top:3px solid;margin:0 7px 4px 0}
+.legend .r:before{border-top-style:dashed}
+main{background:white;border:1px solid var(--rule);border-radius:15px;margin-top:18px;overflow:hidden;box-shadow:0 4px 16px #2c42360a}
+.controls{padding:14px 20px;background:#163742;color:white;gap:18px}
+select,button{background:#fff;color:var(--ink);border:0;border-radius:6px;font:inherit;font-weight:600;cursor:pointer;padding:7px 10px}
+button{color:white;background:#295261;border:1px solid #65808a}
+button:hover{background:#396975}
+.worker{gap:8px}.tick{flex:1;min-width:235px;gap:10px}
+#tick{flex:1;min-width:80px;accent-color:#7dd6bf;cursor:pointer}
+output{font-variant-numeric:tabular-nums;min-width:97px}
+section{display:grid;grid-template-columns:198px minmax(0,1fr);align-items:center;padding:11px 20px 10px;gap:10px}
+section+section{border-top:1px solid var(--rule)}
+h2{font-size:16px;margin:0 0 1px}
+.small,details,footer{font-size:13px;color:var(--sub)}
+.values{font:600 14px/1.6 ui-monospace,monospace;margin-top:8px;display:grid;gap:1px}
+canvas{width:100%;height:148px;cursor:crosshair;touch-action:pan-y}
+footer{padding:12px 20px;background:#f7f9f8;border-top:1px solid var(--rule)}
+details{padding:15px 2px;overflow-wrap:anywhere}
+summary{display:list-item;cursor:pointer;color:var(--ink);font-weight:650;font-size:14px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}
+@media(max-width:680px){
+  body{padding-top:14px}.controls{gap:10px;padding:12px}.worker,.tick{width:100%}
+  section{grid-template-columns:1fr;padding:12px;gap:1px}.values{display:flex;gap:14px;margin:4px 0}
+  canvas{height:122px}footer{padding:12px}header{gap:4px}
+}
+</style>
+<header><strong class="tag">Colony &nbsp; / &nbsp; Neural engine</strong><span id="release"></span></header>
+<div class="bar">
+ <div><h1>Sensory pulse replay</h1><p id="subtitle"></p></div>
+ <div class="legend"><span class="l">Left</span><span class="r">Right</span></div>
+</div>
+<main>
+ <div class="controls">
+   <div class="worker"><label for="worker">Worker</label><select id="worker"></select>
+   <button id="silent" type="button">Silent control</button></div>
+   <div class="tick"><label for="tick">Tick</label><input id="tick" type="range" min="1" step="1"><output id="position" for="tick"></output></div>
+ </div>
+ <div id="charts"></div>
+ <footer>First the left sensory group receives a pulse, then the right. Each plot keeps its scale across workers. The neural clock advances in model ticks. DNa02 activity has no movement decoder in this trial.</footer>
+</main>
+<details><summary>Trial settings and source neuron IDs</summary><pre id="details"></pre></details>
+<p class="small">Each worker has its own activity on the same recorded fruit fly wiring. The traces show calculated responses to synthetic inputs. They do not measure an animal's behavior.</p>
+<script>
+"use strict";
+const d=__TRACE_DATA__;
+const $=id=>document.getElementById(id);
+const x=new Float32Array(Uint8Array.from(atob(d.samples),c=>c.charCodeAt(0)).buffer);
+const format=v=>v===0?"0":Math.abs(v)<.001?v.toExponential(2):v.toFixed(4);
+const value=(t,c,b)=>x[(t*6+c)*d.workers+b];
+const colors=["#007567","#ae4924"];
+const worker=$("worker"),tick=$("tick");
+$("release").textContent=d.release;
+$("subtitle").textContent=d.workers+" workers  ·  "+d.n.toLocaleString("en-US")+" neurons each  ·  "+d.steps+" ticks";
+for(let b=0;b<d.workers;b++) worker.add(new Option(String(b+1)+(d.workers>1 && b===d.workers-1?" · silent":""),b));
+worker.value=0;
+$("silent").hidden=d.workers<2;
+tick.max=d.steps;tick.value=Math.max(1,Math.floor(d.steps*.2));
+$("details").textContent=[
+  d.release+" | "+d.pairs.toLocaleString("en-US")+" directed pairs",
+  "Graph "+d.graph,
+  "Recorded on "+d.runtime+" ("+d.device+") | Seed "+d.seed,
+  "Recomputed on "+d.replay+" | Max absolute error "+d.error,
+  "Worker numbers and ticks in this view start at 1.",
+  "", ...d.probes.map(p=>p.cell+" "+p.side+"    "+p.id)
+].join("\n");
+const titles=[["Sensory input", "ORN_DM1 · "+d.inputs[0]+" left, "+d.inputs[1]+" right"],
+              ["Projection neurons","DM1_lPN · activity"],["Descending neurons","DNa02 · activity"]];
+const panels=titles.map(([label,desc],j)=>{
+ const section=document.createElement("section");
+ section.innerHTML='<div><h2></h2><div class="small"></div><div class="values"><span class="l"></span><span class="r"></span></div></div><canvas></canvas>';
+ section.querySelector("h2").textContent=label;
+ section.querySelector(".small").textContent=desc;
+ $("charts").append(section);
+ const canvas=section.querySelector("canvas");
+ canvas.setAttribute("aria-label",label+" over model ticks");
+ const low=68,margin=13;
+ canvas.onpointermove=canvas.onclick=e=>{
+  if(e.pointerType==="touch" && e.type==="pointermove")return;
+  const r=canvas.getBoundingClientRect();
+  const fraction=(e.clientX-r.left-low)/(r.width-low-margin);
+  tick.value=1+Math.round(Math.max(0,Math.min(1,fraction))*(d.steps-1));update();
+ };
+ let min=0,max=j===0?1:0;
+ for(let t=0;t<d.steps;t++)for(let c=2*j;c<2*j+2;c++)for(let b=0;b<d.workers;b++){
+  const v=value(t,c,b);min=Math.min(min,v);max=Math.max(max,v);
+ }
+ if(max===min)max=min+1;
+ return ()=>{
+  const b=+worker.value,k=+tick.value-1,ratio=window.devicePixelRatio||1;
+  const w=canvas.clientWidth,h=canvas.clientHeight;
+  canvas.width=w*ratio;canvas.height=h*ratio;
+  const g=canvas.getContext("2d");g.scale(ratio,ratio);
+  const X=t=>low+(w-low-margin)*t/Math.max(1,d.steps-1);
+  const Y=v=>12+(h-39)*(max-v)/(max-min);
+  function line(a,b,c,e,color,width=1){
+    g.beginPath();g.strokeStyle=color;g.lineWidth=width;g.moveTo(a,b);g.lineTo(c,e);g.stroke();
+  }
+  g.font="11px monospace";g.fillStyle="#47616a";g.textAlign="right";
+  for(const v of [max,(min+max)/2,min]){
+   line(low,Y(v),w-margin,Y(v),"#dfe8e5");g.fillText(format(v),low-8,Y(v)+4);
+  }
+  line(low,Y(0),w-margin,Y(0),"#a2b3b0");
+  g.textAlign="center";
+  const divisions=w>420?8:4;
+  for(let i=0;i<=divisions;i++){
+    const t=Math.round(i*(d.steps-1)/divisions);
+    if(i>0 && t===Math.round((i-1)*(d.steps-1)/divisions))continue;
+    g.fillText(String(t+1),X(t),h-7);
+  }
+  line(X(k),5,X(k),h-22,"#557481");
+  for(let side=0;side<2;side++){
+   const c=2*j+side;
+   const v=value(k,c,b);
+   section.querySelector(side===0?".l":".r").textContent=(side===0?"L  ":"R  ")+format(v);
+   g.beginPath();g.strokeStyle=colors[side];g.lineWidth=2.2;g.setLineDash(side?[6,4]:[]);
+   for(let t=0;t<d.steps;t++){
+    if(t && !j)g.lineTo(X(t),Y(value(t-1,c,b)));
+    g.lineTo(X(t),Y(value(t,c,b)));
+   }
+   g.stroke();g.setLineDash([]);g.beginPath();g.fillStyle=colors[side];g.arc(X(k),Y(v),4,0,Math.PI*2);g.fill();
+  }
+ };
+});
+function update(){
+ $("position").textContent=tick.value+" / "+d.steps;
+ $("silent").textContent=+worker.value===d.workers-1?"Show worker 1":"Silent control";
+ for(const draw of panels)draw();
+}
+$("silent").onclick=()=>{worker.value=+worker.value===d.workers-1?0:d.workers-1;update()};
+tick.oninput=worker.onchange=window.onresize=update;
+update();
+</script>
+</html>

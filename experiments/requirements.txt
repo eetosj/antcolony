@@ -1,0 +1,9 @@
+# CPU feasibility experiments and tests. Measured on Linux x86_64 with Python 3.14.
+numpy==2.5.5
+scipy==1.18.1
+duckdb==2.0.1
+pyarrow==26.0.1
+h5py==3.16.0
+pymetis==2025.2.2
+typing_extensions==4.16.0
+pytest==9.2.0

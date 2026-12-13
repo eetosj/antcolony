@@ -1,0 +1,20 @@
+<section class="calculator" id="calculator" aria-labelledby="calc-title">
+<div class="mark">Planning tool <b>Local GPU</b></div>
+<h2 id="calc-title">How long will a run take?</h2>
+<p>Choose a trial size and a neural clock. The estimates use the measured partitioned FP32 rate update on a GTX 1660 SUPER. The first estimate covers neural work only. An additional estimate uses measured movement tests where available.</p>
+<div class="costbox">
+<div class="presets"><button data-preset="32,100,10,1">Interactive test</button><button data-preset="50,100,60,27">Food choice study</button><button data-preset="1000,100,180,1">Large colony</button></div>
+<div class="controls">
+<label>Wiring diagram<select id="dataset"><option value="male">MaleCNS v1.0</option><option value="fafb">FlyWire v783</option></select></label>
+<label>Active workers<select id="workers"><option>8</option><option>32</option><option selected>50</option><option>64</option><option>128</option><option>1000</option><option>1024</option></select></label>
+<label>Neural updates per simulated second<input id="hz" type="number" step="1" min="1" max="1000" value="100" required></label>
+<label>Simulated minutes per trial<input id="minutes" type="number" step="any" min="0.1" max="14400" value="60" required></label>
+<label>Independent trials<input id="replicates" type="number" step="1" min="1" max="10000" value="1" required></label>
+<label>Timing statistic<select id="stat"><option value="median_ms">Median</option><option value="p90_ms">90th percentile</option></select></label>
+</div>
+<output aria-live="polite">
+<div class="result"><div><b id="single">—</b>wall time per trial</div><div><b id="total">—</b>total serial time</div><div><b id="speed">—</b>simulated / wall time</div><div><b id="memory">—</b>graph + three planes</div></div>
+<p id="basis"></p><p id="motion"></p>
+</output></div>
+<p class="limit">The neural clock is a hypothesis. A coarser clock may change behavior. Estimates assume sustained throughput and one GPU, with no speedup for simultaneous replicates. The memory estimate excludes library buffers, learning, world state and display. Percentiles summarize timing blocks. They do not quantify uncertainty in the biological model.</p>
+</section>

@@ -1,0 +1,127 @@
+*{box-sizing:border-box}
+:root{--ink:#172e31;--green:#066758;--rust:#aa4225;--ghost:#e4efea;--line:#c6d6d1;--faint:#55716d;--paper:#fffefa}
+body{margin:0;color:var(--ink);font:17px/1.6 "Adwaita Sans",system-ui,sans-serif;background:var(--paper);font-variant-numeric:tabular-nums}
+a{color:var(--green);text-decoration:underline;text-underline-offset:.14em;text-decoration-color:#8cbbb1}
+a:hover{color:var(--rust)}
+h1,h2,h3,p,ul,ol{margin:0 0 .82em}
+h1,h2{font-family:"Noto Serif",Georgia,serif;font-weight:600;line-height:1.13;letter-spacing:-.034em}
+h1{font-size:clamp(43px,6.1vw,80px);margin:.42em 0}
+h2{font-size:clamp(31px,3.8vw,48px);margin:.35em 0 .59em}
+h3{font-size:1.11em;margin:1.24em 0 .42em;line-height:1.3;color:var(--green)}
+strong{font-weight:680}
+code{font:0.91em/1.3 "Adwaita Mono",monospace;background:#edf3ef;padding:.08em .25em;border-radius:3px;white-space:normal;overflow-wrap:anywhere}
+ol,ul{padding-left:1.3em} li{padding-left:.24em;margin-bottom:.6em}
+li::marker{font-weight:700;color:var(--rust)}
+p:last-child{margin-bottom:0}
+table{width:100%;border-spacing:0;border-collapse:collapse;font-size:.93em;line-height:1.41;margin:.8em 0 1.15em}
+th,td{text-align:left;vertical-align:top;padding:.62em .69em;border-bottom:1px solid var(--line);overflow-wrap:break-word}
+th{background:var(--ink);color:#fff;font-weight:600}
+td:first-child{color:#183f39;font-weight:620}
+tr:nth-child(even){background:#f1f6f2}
+.mark{display:flex;align-items:center;justify-content:space-between;font-size:.74em;font-weight:730;text-transform:uppercase;letter-spacing:.14em;line-height:1.3;color:var(--green)}
+.mark b{color:var(--rust);font-size:1.15em;letter-spacing:.04em}
+.cover{background:#102f32;color:#fffefa;padding:64px clamp(24px,6vw,82px);border-bottom:7px solid #e57949}
+.cover .mark{color:#a1dbbf}.cover .mark b{color:#f5ae81}
+.deck{font-size:1.15em;line-height:1.55;max-width:37em;color:#d9ebe5}
+.chart{margin:1em 0 .4em}
+.chart svg{width:100%;display:block;height:auto}
+.cover .chart{margin:2em 0 1.2em}
+.cover .caption{color:#b4cfca}
+.caption{font-size:.82em;line-height:1.46;color:var(--faint);margin:.7em 0 1.3em}
+.numbers{display:flex;gap:12px;padding:1.5em 0 0;border-top:1px solid #547376;margin-top:1.7em}
+.numbers div{flex:1}
+.numbers b,.numbers span{display:block}
+.numbers b{font-size:clamp(23px,3.3vw,40px);font-weight:550;letter-spacing:-.03em;line-height:1.2}
+.numbers span{font-size:.82em;line-height:1.3;color:#bcd5cc;margin-top:.4em}
+#shell{max-width:1420px;margin:auto;display:grid;grid-template-columns:284px minmax(0,1fr)}
+aside{position:sticky;top:0;height:100vh;overflow:auto;background:#edf3ef;border-inline:1px solid var(--line);padding:24px 12px;scrollbar-width:thin}
+aside summary{font-weight:700;margin:3px 8px 13px;cursor:pointer}
+aside nav a{display:flex;padding:7px 8px;gap:10px;font-size:14px;line-height:1.35;color:#254748;text-decoration:none}
+aside nav a span{color:#4a736d;font-size:.88em;line-height:1.57}
+aside a:hover,aside a.current{color:#024b43;background:#d9e8e2;border-radius:4px}
+aside .calc-link{display:block;background:var(--green);color:white;text-decoration:none;padding:10px 12px;border-radius:5px;margin:6px 6px 14px;font-weight:650;font-size:14px}
+article,.calculator{padding:60px 0;border-bottom:1px solid var(--line);margin:auto;width:min(86%,850px)}
+article td,article th{max-width:32em}
+.tablebox{overflow-x:auto}
+#evidence{padding:50px 0}
+#evidence table{font-size:.88em}
+#evidence td:first-child{width:36%}
+#evidence h2{font-size:1.7em;margin-top:2em}
+.costbox{border:1px solid #afcac4;background:#eff6f2;padding:1.35em;border-radius:8px}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:1em}
+label{font-size:.86em;font-weight:620;display:flex;flex-direction:column;gap:4px}
+select,input{font:inherit;font-weight:470;color:#183636;background:white;border:1px solid #91ada6;width:100%;padding:.69em;border-radius:4px;min-height:44px}
+button{color:var(--green);border:1px solid var(--green);border-radius:4px;cursor:pointer;padding:9px 13px;background:#fff;font-family:inherit;font-weight:650;font-size:.83em;line-height:1.3}
+button:hover{background:#dcece3}.presets{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:1.25em}
+output{display:block}
+output b{display:block;color:var(--green);font-size:1.68em;line-height:1.24;letter-spacing:-.04em}
+.result{display:flex;gap:20px;flex-wrap:wrap;margin:22px 0 16px}
+.result div{flex:1;font-size:.86em;min-width:132px}
+#basis,#motion{font-size:.89em;line-height:1.48}#motion{border-top:1px solid #afcac4;padding-top:12px}
+.limit{margin-top:16px;font-size:.86em;color:var(--faint)}
+@media screen and (max-width:980px){
+ #shell{display:block}
+ aside{height:auto;max-height:70vh;z-index:5;padding:11px 15px}
+ aside summary{margin:0}aside[open] summary{margin-bottom:12px}
+ article,.calculator{width:90%;scroll-margin-top:44px}
+ td,th{min-width:95px}
+ .cover{padding:44px 5vw 36px}
+}
+@media screen and (max-width:560px){
+ body{font-size:16px}
+ .controls{grid-template-columns:1fr}
+ .costbox{padding:16px}
+ article,.calculator{padding:38px 0}
+ .numbers{flex-wrap:wrap;gap:16px}
+ .numbers div{min-width:125px}
+ .mark{font-size:.67em}
+ .mark b{max-width:47%;text-align:right}
+ .tablebox{font-size:.9em}
+ td,th{padding:.49em .4em;min-width:106px}
+ table th:first-child,table td:first-child{position:sticky;left:0}
+ table th:first-child{background-color:var(--ink)}
+ table td:first-child{background-color:#f1f6f2;min-width:100px;max-width:140px}
+}
+@page{
+ size:A4;
+ margin:19mm 18mm 18mm;
+ @top-left{content:"INSECT COLONIES     /     RESEARCH & ENGINEERING";color:#52716c;font:700 8pt "Adwaita Sans";letter-spacing:.8pt}
+ @top-right{content:"13 DEC 2026";color:#52716c;font:700 8pt "Adwaita Sans";letter-spacing:.8pt}
+ @bottom-left{content:"A CONNECTOME FOR EVERY WORKER";font:700 8pt "Adwaita Sans";letter-spacing:.7pt;color:#52716c}
+ @bottom-right{content:counter(page) "    /    " counter(pages);font:700 9pt "Adwaita Sans";color:#066758}
+}
+@page:first{margin:0;background:#102f32;@top-left{content:none}@top-right{content:none}@bottom-left{content:none}@bottom-right{content:none}}
+@media print{
+ body{font-size:11.2pt;line-height:1.46;background:white}
+ #shell{display:block;max-width:none}
+ aside,.calculator,#evidence,.webonly{display:none!important}
+ .cover{padding:22mm 18mm 18mm;height:297mm;border-bottom:4mm solid #e57949}
+ .cover .chart{margin:12mm 0 6mm}
+ .cover .caption{font-size:10pt}
+ h1{font-size:47pt;margin:17mm 0 7mm}
+ .deck{font-size:14pt}
+ .numbers{margin-top:12mm;padding-top:9mm}
+ .numbers b{font-size:25pt}.numbers span{font-size:10pt}
+ article{break-before:page;border:0;padding:0;width:100%;margin:0}
+ article .mark{border-top:1pt solid #79a69d;padding-top:3mm}
+ article h2{font-size:25pt;margin:5mm 0}
+ h3{margin-top:4.7mm}
+ p,ul,ol{margin-bottom:3.1mm}
+ li{margin-bottom:2.4mm}
+ table{font-size:10.15pt;line-height:1.36}
+ th,td{padding:2.15mm 2mm}
+ .tablebox{overflow:visible}
+ tr{break-inside:avoid}
+ a{color:#046756;text-decoration:none}
+ article.compact{font-size:10.7pt;line-height:1.4}
+ article.compact table{font-size:9.55pt}
+ article.compact td,article.compact th{padding:1.85mm 1.9mm}
+ article.compact h2{font-size:23pt}
+ .chart{margin:.65em 0 .2em}
+ .caption{font-size:9pt}
+ .toc a{display:flex;justify-content:space-between;padding:.75mm 0;border-bottom:.6pt solid #d5e0dc;font-size:10.35pt;line-height:1.25}
+ .toc a b{font-weight:bold;color:#8f3921}
+ .toc h2{margin-bottom:4mm}
+ .toc h3{margin:3mm 0 .6mm;text-transform:uppercase;letter-spacing:.65pt;font-size:8.7pt}
+}
+@media screen{.toc{display:none}}

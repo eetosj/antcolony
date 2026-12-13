@@ -1,0 +1,8 @@
+-r requirements.txt
+cupy-cuda13x==14.2.0
+cuda-pathfinder==1.9.1
+nvidia-cublas==13.11.0.59
+nvidia-cuda-nvrtc==13.5.79
+nvidia-cuda-runtime==13.5.76
+nvidia-cusparse==12.9.8.2
+nvidia-nvjitlink==13.5.79

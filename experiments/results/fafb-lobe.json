@@ -1,0 +1,863 @@
+{
+  "metadata": {
+    "dataset": "fafb",
+    "groups": {
+      "sugar": 32,
+      "water": 30,
+      "bitter": 42,
+      "dm1": 68,
+      "olfactory": 2281,
+      "sensory": 16904,
+      "MN9": 2,
+      "DN": 1303,
+      "KC": 5177,
+      "MBON": 96,
+      "DAN": 331,
+      "CX": 2875,
+      "DNa01": 2,
+      "DNa02": 2,
+      "DNg13": 2,
+      "DNa03": 2,
+      "PFL3": 24,
+      "EPG": 47,
+      "DM1_lPN": 2,
+      "PFNd": 40,
+      "PFNv": 21,
+      "PEG": 20,
+      "hDeltaB": 18,
+      "PEN_a(PEN1)": 20,
+      "PEN_b(PEN2)": 22,
+      "Delta7": 42,
+      "FC2A": 17,
+      "FC2B": 28,
+      "FC2C": 40,
+      "MN9_L": 1,
+      "MN9_R": 1,
+      "dm1_L": 35,
+      "dm1_R": 33,
+      "olfactory_L": 1117,
+      "olfactory_R": 1134,
+      "PFL3_L": 12,
+      "PFL3_R": 12,
+      "DNa01_L": 1,
+      "DNa01_R": 1,
+      "DNa02_L": 1,
+      "DNa02_R": 1,
+      "DNg13_L": 1,
+      "DNg13_R": 1,
+      "DNa03_L": 1,
+      "DNa03_R": 1
+    },
+    "sugar630_mapped_types": {
+      "LB3d": 5,
+      "LB3c": 9,
+      "LB3b": 2,
+      "LB4b": 4
+    },
+    "signed_783_cells": 138639,
+    "mismatched_absolute_pairs": 0,
+    "sign_diff_vs_top_pairs": 186441,
+    "sign_diff_vs_top_contacts": 619280,
+    "sugar_row_sign_counts": {
+      "positive": 32,
+      "negative": 0,
+      "zero": 0
+    },
+    "bitter_row_sign_counts": {
+      "positive": 42,
+      "negative": 0,
+      "zero": 0
+    },
+    "water_row_sign_counts": {
+      "positive": 26,
+      "negative": 4,
+      "zero": 0
+    },
+    "dm1_row_sign_counts": {
+      "positive": 68,
+      "negative": 0,
+      "zero": 0
+    },
+    "olfactory_row_sign_counts": {
+      "positive": 2269,
+      "negative": 1,
+      "zero": 11
+    },
+    "KC_to_MBON": {
+      "pairs": 62261,
+      "contacts": 256719,
+      "KC_with_edges": 5177,
+      "MBON_with_edges": 96
+    }
+  },
+  "runs": [
+    {
+      "name": "native",
+      "changes": {
+        "pairs": 0,
+        "contacts": 0
+      },
+      "trials": [
+        {
+          "name": "DM1",
+          "seed": 682506,
+          "inputs": 1283,
+          "active_KC_share": 0.6467065868263473,
+          "spikes_each_100ms": [
+            39481,
+            47835,
+            48144,
+            47874
+          ],
+          "first_200ms": {
+            "KC": 29790,
+            "MBON": 1403,
+            "DN": 947,
+            "DNa02_L": 10,
+            "DNa02_R": 0,
+            "MN9": 1
+          },
+          "tail_ALLN": 5633,
+          "tail_ALPN": 5789,
+          "ms": 1154.89835
+        },
+        {
+          "name": "DM1",
+          "seed": 682507,
+          "inputs": 1382,
+          "active_KC_share": 0.6414912111261348,
+          "spikes_each_100ms": [
+            39359,
+            47738,
+            48114,
+            47205
+          ],
+          "first_200ms": {
+            "KC": 29551,
+            "MBON": 1399,
+            "DN": 895,
+            "DNa02_L": 11,
+            "DNa02_R": 0,
+            "MN9": 0
+          },
+          "tail_ALLN": 5630,
+          "tail_ALPN": 5736,
+          "ms": 1135.99096
+        },
+        {
+          "name": "DM1",
+          "seed": 682508,
+          "inputs": 1318,
+          "active_KC_share": 0.6457407765114932,
+          "spikes_each_100ms": [
+            39118,
+            47955,
+            47598,
+            47456
+          ],
+          "first_200ms": {
+            "KC": 29715,
+            "MBON": 1411,
+            "DN": 906,
+            "DNa02_L": 9,
+            "DNa02_R": 0,
+            "MN9": 0
+          },
+          "tail_ALLN": 5614,
+          "tail_ALPN": 5800,
+          "ms": 1136.59934
+        },
+        {
+          "name": "VA2",
+          "seed": 682506,
+          "inputs": 1269,
+          "active_KC_share": 0.644774966196639,
+          "spikes_each_100ms": [
+            37576,
+            47727,
+            47846,
+            47375
+          ],
+          "first_200ms": {
+            "KC": 28980,
+            "MBON": 1373,
+            "DN": 894,
+            "DNa02_L": 12,
+            "DNa02_R": 0,
+            "MN9": 0
+          },
+          "tail_ALLN": 5612,
+          "tail_ALPN": 5777,
+          "ms": 1144.22567
+        },
+        {
+          "name": "VA2",
+          "seed": 682507,
+          "inputs": 1361,
+          "active_KC_share": 0.6440023179447556,
+          "spikes_each_100ms": [
+            37907,
+            47548,
+            47383,
+            47573
+          ],
+          "first_200ms": {
+            "KC": 29046,
+            "MBON": 1365,
+            "DN": 898,
+            "DNa02_L": 9,
+            "DNa02_R": 0,
+            "MN9": 0
+          },
+          "tail_ALLN": 5622,
+          "tail_ALPN": 5749,
+          "ms": 1074.40423
+        },
+        {
+          "name": "VA2",
+          "seed": 682508,
+          "inputs": 1295,
+          "active_KC_share": 0.6449681282596098,
+          "spikes_each_100ms": [
+            37651,
+            47419,
+            48131,
+            47530
+          ],
+          "first_200ms": {
+            "KC": 29010,
+            "MBON": 1376,
+            "DN": 916,
+            "DNa02_L": 10,
+            "DNa02_R": 0,
+            "MN9": 0
+          },
+          "tail_ALLN": 5607,
+          "tail_ALPN": 5757,
+          "ms": 1138.47729
+        }
+      ],
+      "paired_jaccard": [
+        0.9839762611275964,
+        0.9812444179815422,
+        0.9845559845559846
+      ]
+    },
+    {
+      "name": "ach_pn_15",
+      "changes": {
+        "pairs": 7603,
+        "contacts": 42337,
+        "presynaptic_neurons": 80,
+        "negative_pairs": 349
+      },
+      "trials": [
+        {
+          "name": "DM1",
+          "seed": 682506,
+          "inputs": 1283,
+          "active_KC_share": 0.5476144485223102,
+          "spikes_each_100ms": [
+            33373,
+            39693,
+            39490,
+            40383
+          ],
+          "first_200ms": {
+            "KC": 21838,
+            "MBON": 1160,
+            "DN": 875,
+            "DNa02_L": 10,
+            "DNa02_R": 0,
+            "MN9": 0
+          },
+          "tail_ALLN": 5523,
+          "tail_ALPN": 4944,
+          "ms": 965.28762
+        },
+        {
+          "name": "DM1",
+          "seed": 682507,
+          "inputs": 1382,
+          "active_KC_share": 0.5485802588371644,
+          "spikes_each_100ms": [
+            33375,
+            39852,
+            39853,
+            40338
+          ],
+          "first_200ms": {
+            "KC": 21981,
+            "MBON": 1176,
+            "DN": 879,
+            "DNa02_L": 9,
+            "DNa02_R": 0,
+            "MN9": 0
+          },
+          "tail_ALLN": 5522,
+          "tail_ALPN": 4941,
+          "ms": 964.45696
+        },
+        {
+          "name": "DM1",
+          "seed": 682508,
+          "inputs": 1318,
+          "active_KC_share": 0.5489665829631061,
+          "spikes_each_100ms": [
+            33289,
+            39727,
+            39522,
+            40098
+          ],
+          "first_200ms": {
+            "KC": 21814,
+            "MBON": 1161,
+            "DN": 862,
+            "DNa02_L": 10,
+            "DNa02_R": 1,
+            "MN9": 0
+          },
+          "tail_ALLN": 5536,
+          "tail_ALPN": 4937,
+          "ms": 1007.29945
+        },
+        {
+          "name": "VA2",
+          "seed": 682506,
+          "inputs": 1269,
+          "active_KC_share": 0.5520571759706394,
+          "spikes_each_100ms": [
+            31524,
+            39805,
+            39717,
+            39701
+          ],
+          "first_200ms": {
+            "KC": 21467,
+            "MBON": 1139,
+            "DN": 858,
+            "DNa02_L": 10,
+            "DNa02_R": 0,
+            "MN9": 0
+          },
+          "tail_ALLN": 5537,
+          "tail_ALPN": 4904,
+          "ms": 956.67885
+        },
+        {
+          "name": "VA2",
+          "seed": 682507,
+          "inputs": 1361,
+          "active_KC_share": 0.5480007726482519,
+          "spikes_each_100ms": [
+            31406,
+            40003,
+            39881,
+            40142
+          ],
+          "first_200ms": {
+            "KC": 21482,
+            "MBON": 1137,
+            "DN": 836,
+            "DNa02_L": 9,
+            "DNa02_R": 0,
+            "MN9": 0
+          },
+          "tail_ALLN": 5523,
+          "tail_ALPN": 4907,
+          "ms": 993.96622
+        },
+        {
+          "name": "VA2",
+          "seed": 682508,
+          "inputs": 1295,
+          "active_KC_share": 0.5423990728220978,
+          "spikes_each_100ms": [
+            31434,
+            39431,
+            39408,
+            39706
+          ],
+          "first_200ms": {
+            "KC": 21015,
+            "MBON": 1116,
+            "DN": 850,
+            "DNa02_L": 12,
+            "DNa02_R": 0,
+            "MN9": 0
+          },
+          "tail_ALLN": 5508,
+          "tail_ALPN": 4903,
+          "ms": 1006.47688
+        }
+      ],
+      "paired_jaccard": [
+        0.9685338865836791,
+        0.9711805555555556,
+        0.9645340751043116
+      ]
+    },
+    {
+      "name": "ach_pn_0",
+      "changes": {
+        "pairs": 7603,
+        "contacts": 42337,
+        "presynaptic_neurons": 80,
+        "negative_pairs": 349
+      },
+      "trials": [
+        {
+          "name": "DM1",
+          "seed": 682506,
+          "inputs": 1283,
+          "active_KC_share": 0.5215375700212478,
+          "spikes_each_100ms": [
+            32410,
+            37787,
+            38373,
+            37702
+          ],
+          "first_200ms": {
+            "KC": 20376,
+            "MBON": 1104,
+            "DN": 843,
+            "DNa02_L": 14,
+            "DNa02_R": 0,
+            "MN9": 0
+          },
+          "tail_ALLN": 5468,
+          "tail_ALPN": 4728,
+          "ms": 922.55163
+        },
+        {
+          "name": "DM1",
+          "seed": 682507,
+          "inputs": 1382,
+          "active_KC_share": 0.5232760285879853,
+          "spikes_each_100ms": [
+            31723,
+            38417,
+            38032,
+            38188
+          ],
+          "first_200ms": {
+            "KC": 20208,
+            "MBON": 1111,
+            "DN": 836,
+            "DNa02_L": 12,
+            "DNa02_R": 0,
+            "MN9": 0
+          },
+          "tail_ALLN": 5481,
+          "tail_ALPN": 4706,
+          "ms": 940.20424
+        },
+        {
+          "name": "DM1",
+          "seed": 682508,
+          "inputs": 1318,
+          "active_KC_share": 0.5242418389028395,
+          "spikes_each_100ms": [
+            32117,
+            37744,
+            38178,
+            38972
+          ],
+          "first_200ms": {
+            "KC": 20262,
+            "MBON": 1109,
+            "DN": 856,
+            "DNa02_L": 12,
+            "DNa02_R": 0,
+            "MN9": 0
+          },
+          "tail_ALLN": 5526,
+          "tail_ALPN": 4755,
+          "ms": 942.54778
+        },
+        {
+          "name": "VA2",
+          "seed": 682506,
+          "inputs": 1269,
+          "active_KC_share": 0.5128452771875603,
+          "spikes_each_100ms": [
+            29947,
+            37668,
+            38026,
+            37495
+          ],
+          "first_200ms": {
+            "KC": 19246,
+            "MBON": 1064,
+            "DN": 822,
+            "DNa02_L": 11,
+            "DNa02_R": 0,
+            "MN9": 0
+          },
+          "tail_ALLN": 5477,
+          "tail_ALPN": 4671,
+          "ms": 980.56723
+        },
+        {
+          "name": "VA2",
+          "seed": 682507,
+          "inputs": 1361,
+          "active_KC_share": 0.5308093490438478,
+          "spikes_each_100ms": [
+            30417,
+            38325,
+            38270,
+            38115
+          ],
+          "first_200ms": {
+            "KC": 20023,
+            "MBON": 1086,
+            "DN": 816,
+            "DNa02_L": 8,
+            "DNa02_R": 0,
+            "MN9": 0
+          },
+          "tail_ALLN": 5469,
+          "tail_ALPN": 4696,
+          "ms": 977.85712
+        },
+        {
+          "name": "VA2",
+          "seed": 682508,
+          "inputs": 1295,
+          "active_KC_share": 0.5192196252655978,
+          "spikes_each_100ms": [
+            30547,
+            37634,
+            37610,
+            38064
+          ],
+          "first_200ms": {
+            "KC": 19599,
+            "MBON": 1070,
+            "DN": 823,
+            "DNa02_L": 9,
+            "DNa02_R": 0,
+            "MN9": 0
+          },
+          "tail_ALLN": 5475,
+          "tail_ALPN": 4729,
+          "ms": 976.20094
+        }
+      ],
+      "paired_jaccard": [
+        0.9522420707254831,
+        0.9615384615384616,
+        0.9551212450235251
+      ]
+    },
+    {
+      "name": "positive_pn_15",
+      "changes": {
+        "pairs": 21068,
+        "contacts": 160980,
+        "presynaptic_neurons": 166,
+        "negative_pairs": 0
+      },
+      "trials": [
+        {
+          "name": "DM1",
+          "seed": 682506,
+          "inputs": 1283,
+          "active_KC_share": 0.034769171334749854,
+          "spikes_each_100ms": [
+            8242,
+            7783,
+            7290,
+            7108
+          ],
+          "first_200ms": {
+            "KC": 434,
+            "MBON": 30,
+            "DN": 393,
+            "DNa02_L": 6,
+            "DNa02_R": 1,
+            "MN9": 0
+          },
+          "tail_ALLN": 4430,
+          "tail_ALPN": 310,
+          "ms": 229.31641
+        },
+        {
+          "name": "DM1",
+          "seed": 682507,
+          "inputs": 1382,
+          "active_KC_share": 0.03457600927177902,
+          "spikes_each_100ms": [
+            8063,
+            8020,
+            7882,
+            7235
+          ],
+          "first_200ms": {
+            "KC": 416,
+            "MBON": 29,
+            "DN": 393,
+            "DNa02_L": 6,
+            "DNa02_R": 0,
+            "MN9": 0
+          },
+          "tail_ALLN": 4490,
+          "tail_ALPN": 306,
+          "ms": 234.1571
+        },
+        {
+          "name": "DM1",
+          "seed": 682508,
+          "inputs": 1318,
+          "active_KC_share": 0.03399652308286653,
+          "spikes_each_100ms": [
+            7969,
+            7733,
+            7185,
+            7307
+          ],
+          "first_200ms": {
+            "KC": 427,
+            "MBON": 22,
+            "DN": 356,
+            "DNa02_L": 4,
+            "DNa02_R": 0,
+            "MN9": 0
+          },
+          "tail_ALLN": 4488,
+          "tail_ALPN": 315,
+          "ms": 226.39878
+        },
+        {
+          "name": "VA2",
+          "seed": 682506,
+          "inputs": 1269,
+          "active_KC_share": 0.011396561715279118,
+          "spikes_each_100ms": [
+            6176,
+            7538,
+            7267,
+            7237
+          ],
+          "first_200ms": {
+            "KC": 107,
+            "MBON": 6,
+            "DN": 353,
+            "DNa02_L": 1,
+            "DNa02_R": 2,
+            "MN9": 0
+          },
+          "tail_ALLN": 4449,
+          "tail_ALPN": 310,
+          "ms": 207.75858
+        },
+        {
+          "name": "VA2",
+          "seed": 682507,
+          "inputs": 1361,
+          "active_KC_share": 0.011976047904191617,
+          "spikes_each_100ms": [
+            6279,
+            7459,
+            7461,
+            7308
+          ],
+          "first_200ms": {
+            "KC": 116,
+            "MBON": 2,
+            "DN": 383,
+            "DNa02_L": 3,
+            "DNa02_R": 2,
+            "MN9": 0
+          },
+          "tail_ALLN": 4463,
+          "tail_ALPN": 318,
+          "ms": 212.5904
+        },
+        {
+          "name": "VA2",
+          "seed": 682508,
+          "inputs": 1295,
+          "active_KC_share": 0.011976047904191617,
+          "spikes_each_100ms": [
+            6314,
+            7608,
+            7451,
+            7268
+          ],
+          "first_200ms": {
+            "KC": 112,
+            "MBON": 6,
+            "DN": 401,
+            "DNa02_L": 5,
+            "DNa02_R": 4,
+            "MN9": 0
+          },
+          "tail_ALLN": 4505,
+          "tail_ALPN": 323,
+          "ms": 213.23175
+        }
+      ],
+      "paired_jaccard": [
+        0.02575107296137339,
+        0.03879310344827586,
+        0.034782608695652174
+      ]
+    },
+    {
+      "name": "positive_local_pn_15",
+      "changes": {
+        "pairs": 37888,
+        "contacts": 401490,
+        "presynaptic_neurons": 166,
+        "negative_pairs": 0
+      },
+      "trials": [
+        {
+          "name": "DM1",
+          "seed": 682506,
+          "inputs": 1283,
+          "active_KC_share": 0.02916747150859571,
+          "spikes_each_100ms": [
+            3550,
+            1170,
+            0,
+            0
+          ],
+          "first_200ms": {
+            "KC": 373,
+            "MBON": 54,
+            "DN": 191,
+            "DNa02_L": 6,
+            "DNa02_R": 0,
+            "MN9": 0
+          },
+          "tail_ALLN": 0,
+          "tail_ALPN": 0,
+          "ms": 38.96041
+        },
+        {
+          "name": "DM1",
+          "seed": 682507,
+          "inputs": 1382,
+          "active_KC_share": 0.03882557465713734,
+          "spikes_each_100ms": [
+            3668,
+            1575,
+            1426,
+            950
+          ],
+          "first_200ms": {
+            "KC": 467,
+            "MBON": 71,
+            "DN": 205,
+            "DNa02_L": 9,
+            "DNa02_R": 1,
+            "MN9": 0
+          },
+          "tail_ALLN": 2,
+          "tail_ALPN": 5,
+          "ms": 58.47774
+        },
+        {
+          "name": "DM1",
+          "seed": 682508,
+          "inputs": 1318,
+          "active_KC_share": 0.03438284720880819,
+          "spikes_each_100ms": [
+            3458,
+            1079,
+            1521,
+            130
+          ],
+          "first_200ms": {
+            "KC": 422,
+            "MBON": 49,
+            "DN": 173,
+            "DNa02_L": 6,
+            "DNa02_R": 0,
+            "MN9": 0
+          },
+          "tail_ALLN": 0,
+          "tail_ALPN": 0,
+          "ms": 48.16019
+        },
+        {
+          "name": "VA2",
+          "seed": 682506,
+          "inputs": 1269,
+          "active_KC_share": 0.011203399652308287,
+          "spikes_each_100ms": [
+            1654,
+            704,
+            0,
+            0
+          ],
+          "first_200ms": {
+            "KC": 104,
+            "MBON": 16,
+            "DN": 106,
+            "DNa02_L": 2,
+            "DNa02_R": 0,
+            "MN9": 0
+          },
+          "tail_ALLN": 0,
+          "tail_ALPN": 0,
+          "ms": 19.88785
+        },
+        {
+          "name": "VA2",
+          "seed": 682507,
+          "inputs": 1361,
+          "active_KC_share": 0.017191423604404094,
+          "spikes_each_100ms": [
+            2002,
+            1125,
+            14,
+            0
+          ],
+          "first_200ms": {
+            "KC": 154,
+            "MBON": 28,
+            "DN": 133,
+            "DNa02_L": 3,
+            "DNa02_R": 1,
+            "MN9": 0
+          },
+          "tail_ALLN": 0,
+          "tail_ALPN": 0,
+          "ms": 25.48722
+        },
+        {
+          "name": "VA2",
+          "seed": 682508,
+          "inputs": 1295,
+          "active_KC_share": 0.015646127100637435,
+          "spikes_each_100ms": [
+            1903,
+            2056,
+            2701,
+            1991
+          ],
+          "first_200ms": {
+            "KC": 135,
+            "MBON": 20,
+            "DN": 183,
+            "DNa02_L": 5,
+            "DNa02_R": 2,
+            "MN9": 0
+          },
+          "tail_ALLN": 538,
+          "tail_ALPN": 154,
+          "ms": 72.00237
+        }
+      ],
+      "paired_jaccard": [
+        0.024509803921568627,
+        0.04316546762589928,
+        0.027777777777777776
+      ]
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "dataset": "fafb",
+  "seed": 12096,
+  "parts": 128,
+  "edge_cut": 7827625,
+  "undirected_edges": 13084724,
+  "seconds": 6.2703313279999975,
+  "sha256": "aa21915a3f1c5ebd5a013d121c11f6b6c335d9ee8ad40d87cfb6c535e83b78fc"
+}

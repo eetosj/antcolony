@@ -1,0 +1,111 @@
+{
+  "all": {
+    "connected": 138639,
+    "csr_bytes_32bit": 121292888,
+    "input_degree_p50_p95_p99_max": [
+      69.0,
+      332.0,
+      661.0,
+      10356.0
+    ],
+    "max_synapses_per_pair": 2405,
+    "neuron_slots": 139255,
+    "no_inputs": 2165,
+    "no_outputs": 1250,
+    "pairs": 15091983,
+    "self_pairs": 0,
+    "self_synapses": 0,
+    "synapses": 54492922
+  },
+  "annotation_ids_outside_graph": 7,
+  "annotation_rows": 139248,
+  "dataset": "fafb",
+  "examples": {
+    "DM1_lPN": {
+      "L": 1,
+      "R": 1
+    },
+    "DNa01": {
+      "L": 1,
+      "R": 1
+    },
+    "DNa02": {
+      "L": 1,
+      "R": 1
+    },
+    "DNg13": {
+      "L": 1,
+      "R": 1
+    },
+    "DNp09": {
+      "L": 1,
+      "R": 1
+    },
+    "EPG": {
+      "L": 24,
+      "R": 23
+    },
+    "MDN": {
+      "L": 2,
+      "R": 2
+    },
+    "ORN_DM1": {
+      "L": 35,
+      "R": 33
+    },
+    "PFL2": {
+      "L": 6,
+      "R": 6
+    },
+    "PFL3": {
+      "L": 12,
+      "R": 12
+    }
+  },
+  "ge5": {
+    "connected": 134181,
+    "csr_bytes_32bit": 22161128,
+    "input_degree_p50_p95_p99_max": [
+      9.0,
+      73.0,
+      166.0,
+      5080.0
+    ],
+    "max_synapses_per_pair": 2405,
+    "neuron_slots": 139255,
+    "no_inputs": 14063,
+    "no_outputs": 9904,
+    "pairs": 2700513,
+    "self_pairs": 0,
+    "self_synapses": 0,
+    "synapses": 34153566
+  },
+  "graph_ids_without_label_row": 14,
+  "inputs": {
+    "edges": "24f960ae3e7d4f8cd30db3b62e99fb5179cc3d1e76d8c155bfb441e9737d3faf",
+    "ids": "7c7b7e818e9232e5ab64793d52ba20574dbe9da3a6509fbc74193b0f259a01be",
+    "labels": "b214970b55d2fbe0853bba536fdcb9e28730f4eb7ab06f600491df795da683cd"
+  },
+  "nt_cells": {
+    "": 614,
+    "acetylcholine": 86191,
+    "dopamine": 5909,
+    "gaba": 19171,
+    "glutamate": 24873,
+    "octopamine": 216,
+    "serotonin": 2281
+  },
+  "nt_synapses": {
+    "": 952,
+    "acetylcholine": 30460673,
+    "dopamine": 1384531,
+    "gaba": 12600845,
+    "glutamate": 9471876,
+    "octopamine": 137839,
+    "serotonin": 436206
+  },
+  "rows_before_join": 16847997,
+  "rows_matched": 16847997,
+  "selection": "proofread root IDs, left join v3.2.0 labels, top_nt for the stress test",
+  "weight_before_join": 54492922
+}

@@ -1,0 +1,3 @@
+-r requirements.txt
+nvidia-cuda-runtime==13.5.76
+nvidia-cuda-nvrtc==13.5.79

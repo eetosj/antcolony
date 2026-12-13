@@ -1,0 +1,422 @@
+{
+  "archived_replay": {
+    "exact_downstream": 614325,
+    "exact_trials": 60,
+    "source": "https://raw.githubusercontent.com/philshiu/Drosophila_brain_model/91bdd1e7dcf193f3e7ca5a8933497fcef63b7960/",
+    "version": 630
+  },
+  "cases": [
+    {
+      "backends": [
+        {
+          "backend": "cpu",
+          "duplicate_exact": null,
+          "permutation_exact": true,
+          "silent_zero": null,
+          "single_step_max_abs": 2.9802322387695312e-08,
+          "six_step_max_abs": 1.1920928955078125e-07,
+          "snapshot_resume_exact": true
+        },
+        {
+          "backend": "cuda",
+          "duplicate_exact": null,
+          "permutation_exact": true,
+          "silent_zero": null,
+          "single_step_max_abs": 5.960464477539063e-08,
+          "six_step_max_abs": 1.1920928955078125e-07,
+          "snapshot_resume_exact": true
+        }
+      ],
+      "graph": "male",
+      "workers": 1
+    },
+    {
+      "backends": [
+        {
+          "backend": "cpu",
+          "duplicate_exact": true,
+          "permutation_exact": true,
+          "silent_zero": true,
+          "single_step_max_abs": 5.960464477539063e-08,
+          "six_step_max_abs": 1.1920928955078125e-07,
+          "snapshot_resume_exact": true
+        },
+        {
+          "backend": "cuda",
+          "duplicate_exact": true,
+          "permutation_exact": true,
+          "silent_zero": true,
+          "single_step_max_abs": 5.960464477539063e-08,
+          "six_step_max_abs": 1.1920928955078125e-07,
+          "snapshot_resume_exact": true
+        }
+      ],
+      "graph": "male",
+      "workers": 8
+    },
+    {
+      "backends": [
+        {
+          "backend": "cpu",
+          "duplicate_exact": true,
+          "permutation_exact": true,
+          "silent_zero": true,
+          "single_step_max_abs": 5.960464477539063e-08,
+          "six_step_max_abs": 1.1920928955078125e-07,
+          "snapshot_resume_exact": true
+        },
+        {
+          "backend": "cuda",
+          "duplicate_exact": true,
+          "permutation_exact": true,
+          "silent_zero": true,
+          "single_step_max_abs": 5.960464477539063e-08,
+          "six_step_max_abs": 1.1920928955078125e-07,
+          "snapshot_resume_exact": true
+        }
+      ],
+      "graph": "male",
+      "workers": 32
+    },
+    {
+      "backends": [
+        {
+          "backend": "cpu",
+          "duplicate_exact": true,
+          "permutation_exact": true,
+          "silent_zero": true,
+          "single_step_max_abs": 5.960464477539063e-08,
+          "six_step_max_abs": 1.1920928955078125e-07,
+          "snapshot_resume_exact": true
+        },
+        {
+          "backend": "cuda",
+          "duplicate_exact": true,
+          "permutation_exact": true,
+          "silent_zero": true,
+          "single_step_max_abs": 5.960464477539063e-08,
+          "six_step_max_abs": 1.1920928955078125e-07,
+          "snapshot_resume_exact": true
+        }
+      ],
+      "graph": "male",
+      "workers": 50
+    },
+    {
+      "backends": [
+        {
+          "backend": "cpu",
+          "duplicate_exact": true,
+          "permutation_exact": true,
+          "silent_zero": true,
+          "single_step_max_abs": 5.960464477539063e-08,
+          "six_step_max_abs": 1.1920928955078125e-07,
+          "snapshot_resume_exact": true
+        },
+        {
+          "backend": "cuda",
+          "duplicate_exact": true,
+          "permutation_exact": true,
+          "silent_zero": true,
+          "single_step_max_abs": 5.960464477539063e-08,
+          "six_step_max_abs": 1.1920928955078125e-07,
+          "snapshot_resume_exact": true
+        }
+      ],
+      "graph": "male",
+      "workers": 65
+    },
+    {
+      "backends": [
+        {
+          "backend": "cpu",
+          "duplicate_exact": null,
+          "permutation_exact": true,
+          "silent_zero": null,
+          "single_step_max_abs": 5.960464477539063e-08,
+          "six_step_max_abs": 5.960464477539063e-08,
+          "snapshot_resume_exact": true
+        },
+        {
+          "backend": "cuda",
+          "duplicate_exact": null,
+          "permutation_exact": true,
+          "silent_zero": null,
+          "single_step_max_abs": 5.960464477539063e-08,
+          "six_step_max_abs": 5.960464477539063e-08,
+          "snapshot_resume_exact": true
+        }
+      ],
+      "graph": "fafb",
+      "workers": 1
+    },
+    {
+      "backends": [
+        {
+          "backend": "cpu",
+          "duplicate_exact": true,
+          "permutation_exact": true,
+          "silent_zero": true,
+          "single_step_max_abs": 5.960464477539063e-08,
+          "six_step_max_abs": 1.1920928955078125e-07,
+          "snapshot_resume_exact": true
+        },
+        {
+          "backend": "cuda",
+          "duplicate_exact": true,
+          "permutation_exact": true,
+          "silent_zero": true,
+          "single_step_max_abs": 5.960464477539063e-08,
+          "six_step_max_abs": 1.1920928955078125e-07,
+          "snapshot_resume_exact": true
+        }
+      ],
+      "graph": "fafb",
+      "workers": 8
+    },
+    {
+      "backends": [
+        {
+          "backend": "cpu",
+          "duplicate_exact": true,
+          "permutation_exact": true,
+          "silent_zero": true,
+          "single_step_max_abs": 5.960464477539063e-08,
+          "six_step_max_abs": 1.1920928955078125e-07,
+          "snapshot_resume_exact": true
+        },
+        {
+          "backend": "cuda",
+          "duplicate_exact": true,
+          "permutation_exact": true,
+          "silent_zero": true,
+          "single_step_max_abs": 5.960464477539063e-08,
+          "six_step_max_abs": 1.1920928955078125e-07,
+          "snapshot_resume_exact": true
+        }
+      ],
+      "graph": "fafb",
+      "workers": 32
+    },
+    {
+      "backends": [
+        {
+          "backend": "cpu",
+          "duplicate_exact": true,
+          "permutation_exact": true,
+          "silent_zero": true,
+          "single_step_max_abs": 5.960464477539063e-08,
+          "six_step_max_abs": 1.1920928955078125e-07,
+          "snapshot_resume_exact": true
+        },
+        {
+          "backend": "cuda",
+          "duplicate_exact": true,
+          "permutation_exact": true,
+          "silent_zero": true,
+          "single_step_max_abs": 5.960464477539063e-08,
+          "six_step_max_abs": 1.1920928955078125e-07,
+          "snapshot_resume_exact": true
+        }
+      ],
+      "graph": "fafb",
+      "workers": 50
+    },
+    {
+      "backends": [
+        {
+          "backend": "cpu",
+          "duplicate_exact": true,
+          "permutation_exact": true,
+          "silent_zero": true,
+          "single_step_max_abs": 5.960464477539063e-08,
+          "six_step_max_abs": 1.1920928955078125e-07,
+          "snapshot_resume_exact": true
+        },
+        {
+          "backend": "cuda",
+          "duplicate_exact": true,
+          "permutation_exact": true,
+          "silent_zero": true,
+          "single_step_max_abs": 5.960464477539063e-08,
+          "six_step_max_abs": 1.1920928955078125e-07,
+          "snapshot_resume_exact": true
+        }
+      ],
+      "graph": "fafb",
+      "workers": 65
+    }
+  ],
+  "clean_import": true,
+  "graphs": {
+    "fafb": {
+      "load_s": 14.893696335000186,
+      "manifest": {
+        "credits": "docs/evidence.md",
+        "dataset": "fafb",
+        "dtype_policy": "int64 source ids, int32 CSR and counts, float32 weights, Unicode labels",
+        "format": 1,
+        "graph": {
+          "connected": 138639,
+          "neuron_slots": 139255,
+          "pairs": 15091983,
+          "self_pairs": 0,
+          "self_synapses": 0,
+          "synapses": 54492922
+        },
+        "id": "d4dd8e3066eca6d0a1a5189ab3cb2cf88af6da0868a9f63288dc9e96d61d90bd",
+        "inputs": {
+          "edges": {
+            "sha256": "24f960ae3e7d4f8cd30db3b62e99fb5179cc3d1e76d8c155bfb441e9737d3faf",
+            "url": "https://zenodo.org/records/10676866/files/proofread_connections_783.feather?download=1"
+          },
+          "ids": {
+            "sha256": "7c7b7e818e9232e5ab64793d52ba20574dbe9da3a6509fbc74193b0f259a01be",
+            "url": "https://zenodo.org/records/10676866/files/proofread_root_ids_783.npy?download=1"
+          },
+          "labels": {
+            "sha256": "b214970b55d2fbe0853bba536fdcb9e28730f4eb7ab06f600491df795da683cd",
+            "url": "https://raw.githubusercontent.com/flyconnectome/flywire_annotations/v3.2.0/supplemental_files/Supplemental_file1_neuron_annotations.tsv"
+          }
+        },
+        "layout": "128 METIS partitions, seed 12096, type within partition, order maps runtime rows to sorted source rows",
+        "model": "rate-fp32-v1",
+        "orientation": "postsynaptic row, presynaptic column, contacts summed by directed pair",
+        "release": "FlyWire FAFB v783, labels v3.2.0",
+        "sha256": {
+          "category": "142b6f0e549a086cbe53baae505df26b56cafffd8b0b2344abb92874e2076708",
+          "cell": "8f58ddce817f5ede5d1d6cd7969c8a81e619df2f3fc29c6f042edabc268b0b2c",
+          "counts": "ef99ca1208582d12bb41887e0e91cc7081afdd465b0b6c368cd1b84da4f5afc9",
+          "hemi": "cd58417d379648995c1ea2b78fe3a39abca86a3f02a30ed68e0f783ecc182b33",
+          "ids": "69d5d0e72e06b57d41c35442b7092d055dac59343484a5bd6976edc6de8eef03",
+          "indices": "1673c27dbd38360eeb6a28d762c954d967d40ad0f72f1d622b25961f891e5a77",
+          "indptr": "66b62f5e88352852c98f928794757da7ac6c52c8f4cd3486b8723d6804969cc8",
+          "label": "8f58ddce817f5ede5d1d6cd7969c8a81e619df2f3fc29c6f042edabc268b0b2c",
+          "nt": "8ef5b441e779ef8725adc25adafb23dca6746e5969a8f65aab96adee83135565",
+          "order": "aa21915a3f1c5ebd5a013d121c11f6b6c335d9ee8ad40d87cfb6c535e83b78fc",
+          "sc": "458f274966b69458194de23d5a0a5e6235afdc64daea315697080ddbc0925651",
+          "weights": "21740756bb35ee3c4172166cb8a09eac8567726b07110082568322f7f9f6b335"
+        },
+        "source_counts": {
+          "annotation_rows": 139248,
+          "rows_before_join": 16847997,
+          "rows_matched": 16847997,
+          "weight_before_join": 54492922
+        },
+        "weights": "divide counts by incoming total, negative GABA, histamine and glutamate, positive otherwise"
+      }
+    },
+    "male": {
+      "load_s": 44.35258340900009,
+      "manifest": {
+        "credits": "docs/evidence.md",
+        "dataset": "male",
+        "dtype_policy": "int64 source ids, int32 CSR and counts, float32 weights, Unicode labels",
+        "format": 1,
+        "graph": {
+          "connected": 166483,
+          "neuron_slots": 166700,
+          "pairs": 25582938,
+          "self_pairs": 101,
+          "self_synapses": 474,
+          "synapses": 124177617
+        },
+        "id": "dbd5bf0f11f0287cce7a1b0fb78f7305ce5e7b2b0907be5f77161e2a003839cb",
+        "inputs": {
+          "edges": {
+            "sha256": "e35da783d1c686b2b58b3b87cd6a403ae43bfcfba8bff28e08ef752c1a56afc1",
+            "url": "https://storage.googleapis.com/flyem-male-cns/v1.0/connectome-data/flat-connectome/connectome-weights-male-cns-v1.0-minconf-0.5.feather"
+          },
+          "labels": {
+            "sha256": "2177e246113e4cfbf1e7772ec37c6da1955ff22e8063d0b1f833101f99a9a3b2",
+            "url": "https://storage.googleapis.com/flyem-male-cns/v1.0/connectome-data/flat-connectome/body-annotations-male-cns-v1.0-minconf-0.5.feather"
+          },
+          "nt": {
+            "sha256": "95c9289220663abeb3409f3ad9e5a7f8a53f8093f5139d15502cd08da8879621",
+            "url": "https://storage.googleapis.com/flyem-male-cns/v1.0/connectome-data/flat-connectome/body-neurotransmitters-male-cns-v1.0.feather"
+          }
+        },
+        "layout": "128 METIS partitions, seed 12096, type within partition, order maps runtime rows to sorted source rows",
+        "model": "rate-fp32-v1",
+        "orientation": "postsynaptic row, presynaptic column, contacts summed by directed pair",
+        "release": "MaleCNS v1.0 minconf 0.5",
+        "sha256": {
+          "category": "735977a99253899d60b090cbb541e1a12afc67bb4f69af4ce49f1c95a1d1a613",
+          "cell": "7a59f049f3bd21f9eed6ecc91fe09b882d92671c892fe6ef562455fa79113048",
+          "counts": "7ed577fa58793d9f3eee67dedce4f0c5c900e4101a41cc66e377e07ddc65ea3a",
+          "hemi": "5fcac90fee47c769234d808d025b2d4bedf968ad5d29fc5a6778d7fc402d0b11",
+          "ids": "98e5fac0a539730eeab7f7d88d86ab4166557ef72adaee22c670621ee5caa4b9",
+          "indices": "aa97be14f7190db638917fb865cbd12fb444a02c355ae4fa9e87f9ff72c6367f",
+          "indptr": "ac8fc4f2951cacc10c0f01a7d2af38d248b39c740ef91835a4eac96f64c7d5af",
+          "label": "f6627fe278b67dd5f9105b2cfd0ce4965e4f2a1dcccd118c81bbb0c7bf6d90cb",
+          "nt": "9020046a85d65ac00fb09fd3dc85d7e65056d0c9a38b4d3ca524ea48f1674250",
+          "order": "71a14e2884c45f912bcbdeaf71120ec1c8f700fe9d334b3aabcf096801ed7fad",
+          "sc": "59ba00b7671e206e0d857ffd9b2181b777502b7a026335fe36b82b52cd5ace2d",
+          "weights": "c5f542d106e481534747e566fd52d967405c6ec05be94cc6c553fdc9ff00f9ed"
+        },
+        "source_counts": {
+          "annotation_rows": 211577,
+          "rows_before_join": 151856684,
+          "rows_matched": 25582938,
+          "weight_before_join": 311833243
+        },
+        "weights": "divide counts by incoming total, negative GABA, histamine and glutamate, positive otherwise"
+      }
+    }
+  },
+  "long_runs": [
+    {
+      "graph": "male",
+      "max_abs": {
+        "cpu": 1.1920928955078125e-07,
+        "cuda": 1.1920928955078125e-07
+      },
+      "sample_every": 16,
+      "steps": 128,
+      "workers": 8
+    },
+    {
+      "graph": "fafb",
+      "max_abs": {
+        "cpu": 1.1920928955078125e-07,
+        "cuda": 1.1920928955078125e-07
+      },
+      "sample_every": 16,
+      "steps": 128,
+      "workers": 8
+    }
+  ],
+  "provenance": {
+    "arguments": [
+      "verify",
+      "--backends",
+      "cpu",
+      "cuda",
+      "--threads",
+      "6",
+      "--rebuild",
+      "--spikes",
+      "--output",
+      "benchmarks/verification.json"
+    ],
+    "binary_sha256": "66bbc9715f56bddd1c28c7ff0699c608cf9925ee7306ea63c9215ed5ca7e2882",
+    "compiler": "16.2.1 20260810",
+    "cpu": "Intel(R) Core(TM) i5-10400F CPU @ 2.90GHz",
+    "cuda_build": true,
+    "gpu": "NVIDIA GeForce GTX 1660 SUPER, 620.85.02, 6144 MiB",
+    "model": "rate-fp32-v1",
+    "packages": {
+      "numpy": "2.5.5",
+      "nvidia-cuda-nvrtc": "13.5.79",
+      "nvidia-cuda-runtime": "13.5.76",
+      "pybind11": "3.1.0",
+      "scipy": "1.18.1"
+    },
+    "platform": "Linux-7.3.8-arch1-1-x86_64-with-glibc2.44",
+    "python": "3.14.10",
+    "source_sha256": "ecdef71fbd6864c64f0c9ed8e6c169766c6076d69973fdd3ecccfa51eeca5500",
+    "utc": "2026-12-13T20:24:18.750740+00:00"
+  },
+  "seed": 12096,
+  "tolerance": 2e-05
+}

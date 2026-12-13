@@ -1,0 +1,114 @@
+{
+  "all": {
+    "connected": 166483,
+    "csr_bytes_32bit": 205330308,
+    "input_degree_p50_p95_p99_max": [
+      98.0,
+      453.0,
+      858.0,
+      11526.0
+    ],
+    "max_synapses_per_pair": 2591,
+    "neuron_slots": 166700,
+    "no_inputs": 370,
+    "no_outputs": 1220,
+    "pairs": 25582938,
+    "self_pairs": 101,
+    "self_synapses": 474,
+    "synapses": 124177617
+  },
+  "annotation_rows": 211577,
+  "dataset": "male",
+  "examples": {
+    "DM1_lPN": {
+      "L": 1,
+      "R": 1
+    },
+    "DNa01": {
+      "L": 1,
+      "R": 1
+    },
+    "DNa02": {
+      "L": 1,
+      "R": 1
+    },
+    "DNg13": {
+      "L": 1,
+      "R": 1
+    },
+    "DNp09": {
+      "L": 1,
+      "R": 1
+    },
+    "EPG": {
+      "L": 23,
+      "R": 23
+    },
+    "MDN": {
+      "L": 2,
+      "R": 2
+    },
+    "ORN_DM1": {
+      "L": 35,
+      "R": 39
+    },
+    "PFL2": {
+      "L": 6,
+      "R": 6
+    },
+    "PFL3": {
+      "L": 12,
+      "R": 12
+    }
+  },
+  "ge5": {
+    "connected": 165836,
+    "csr_bytes_32bit": 50603748,
+    "input_degree_p50_p95_p99_max": [
+      19.0,
+      132.0,
+      279.0,
+      6660.0
+    ],
+    "max_synapses_per_pair": 2591,
+    "neuron_slots": 166700,
+    "no_inputs": 4989,
+    "no_outputs": 4521,
+    "pairs": 6242118,
+    "self_pairs": 33,
+    "self_synapses": 342,
+    "synapses": 89860280
+  },
+  "inputs": {
+    "edges": "e35da783d1c686b2b58b3b87cd6a403ae43bfcfba8bff28e08ef752c1a56afc1",
+    "labels": "2177e246113e4cfbf1e7772ec37c6da1955ff22e8063d0b1f833101f99a9a3b2",
+    "nt": "95c9289220663abeb3409f3ad9e5a7f8a53f8093f5139d15502cd08da8879621"
+  },
+  "nt_cells": {
+    "": 178,
+    "acetylcholine": 103720,
+    "dopamine": 392,
+    "gaba": 22069,
+    "glutamate": 29302,
+    "histamine": 7891,
+    "octopamine": 101,
+    "serotonin": 48,
+    "unclear": 2999
+  },
+  "nt_synapses": {
+    "": 0,
+    "acetylcholine": 73491164,
+    "dopamine": 583117,
+    "gaba": 25717652,
+    "glutamate": 21051582,
+    "histamine": 684985,
+    "octopamine": 467876,
+    "serotonin": 132797,
+    "unclear": 2048444
+  },
+  "rows_before_join": 151856684,
+  "rows_matched": 25582938,
+  "rows_with_status_traced": 165122,
+  "selection": "annotations with non-null superclass",
+  "weight_before_join": 311833243
+}

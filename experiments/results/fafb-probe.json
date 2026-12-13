@@ -1,0 +1,670 @@
+{
+  "dataset": "fafb",
+  "backend": "fused",
+  "pulse_steps": 16,
+  "total_steps": 48,
+  "direct_synapses_post_rows_pre_columns_LR": {
+    "1": {
+      "ORN_DM1_to_DM1_lPN": [
+        [
+          2064,
+          1664
+        ],
+        [
+          1183,
+          1288
+        ]
+      ],
+      "PFL3_to_DNa02": [
+        [
+          0,
+          238
+        ],
+        [
+          258,
+          0
+        ]
+      ],
+      "PFL3_to_DNg13": [
+        [
+          0,
+          9
+        ],
+        [
+          5,
+          0
+        ]
+      ],
+      "PFL3_to_LAL010": [
+        [
+          0,
+          216
+        ],
+        [
+          248,
+          0
+        ]
+      ],
+      "LAL010_to_DNa02": [
+        [
+          140,
+          0
+        ],
+        [
+          0,
+          132
+        ]
+      ]
+    },
+    "5": {
+      "ORN_DM1_to_DM1_lPN": [
+        [
+          2064,
+          1664
+        ],
+        [
+          1183,
+          1288
+        ]
+      ],
+      "PFL3_to_DNa02": [
+        [
+          0,
+          238
+        ],
+        [
+          258,
+          0
+        ]
+      ],
+      "PFL3_to_DNg13": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "PFL3_to_LAL010": [
+        [
+          0,
+          216
+        ],
+        [
+          248,
+          0
+        ]
+      ],
+      "LAL010_to_DNa02": [
+        [
+          140,
+          0
+        ],
+        [
+          0,
+          132
+        ]
+      ]
+    }
+  },
+  "group_sizes": {
+    "ORN_DM1_L": 35,
+    "ORN_DM1_R": 33,
+    "DM1_lPN_L": 1,
+    "DM1_lPN_R": 1,
+    "PFL3_L": 12,
+    "PFL3_R": 12,
+    "DNa02_L": 1,
+    "DNa02_R": 1,
+    "DNg13_L": 1,
+    "DNg13_R": 1,
+    "LAL010_L": 1,
+    "LAL010_R": 1,
+    "DNp09_L": 1,
+    "DNp09_R": 1,
+    "MDN_L": 2,
+    "MDN_R": 2,
+    "EPG_L": 24,
+    "EPG_R": 23
+  },
+  "variants": {
+    "full": {
+      "odor_L": {
+        "DM1_lPN": {
+          "end_of_pulse_LR": [
+            0.18460619449615479,
+            0.14135774970054626
+          ],
+          "peak_signed_L_minus_R": 0.04325413703918457,
+          "peak_step": 17
+        },
+        "DNa02": {
+          "end_of_pulse_LR": [
+            2.0036895875819027e-05,
+            -6.466510967584327e-06
+          ],
+          "peak_signed_L_minus_R": 2.6895320843323134e-05,
+          "peak_step": 19
+        },
+        "DNg13": {
+          "end_of_pulse_LR": [
+            5.193577635509428e-06,
+            -3.1905269679555204e-06
+          ],
+          "peak_signed_L_minus_R": 8.52564971864922e-06,
+          "peak_step": 19
+        }
+      },
+      "odor_R": {
+        "DM1_lPN": {
+          "end_of_pulse_LR": [
+            0.15004895627498627,
+            0.14955127239227295
+          ],
+          "peak_signed_L_minus_R": 0.0008806139230728149,
+          "peak_step": 19
+        },
+        "DNa02": {
+          "end_of_pulse_LR": [
+            2.948479050246533e-06,
+            7.899974661995657e-06
+          ],
+          "peak_signed_L_minus_R": -5.227884685155004e-06,
+          "peak_step": 19
+        },
+        "DNg13": {
+          "end_of_pulse_LR": [
+            8.366503152501537e-07,
+            1.1911727142432937e-06
+          ],
+          "peak_signed_L_minus_R": -7.921387350506848e-07,
+          "peak_step": 25
+        }
+      },
+      "odor_both": {
+        "DM1_lPN": {
+          "end_of_pulse_LR": [
+            0.31702959537506104,
+            0.2765916883945465
+          ],
+          "peak_signed_L_minus_R": 0.04044526815414429,
+          "peak_step": 17
+        },
+        "DNa02": {
+          "end_of_pulse_LR": [
+            2.2451427867054008e-05,
+            1.38792427151202e-06
+          ],
+          "peak_signed_L_minus_R": 2.1169675164856017e-05,
+          "peak_step": 19
+        },
+        "DNg13": {
+          "end_of_pulse_LR": [
+            5.796520781586878e-06,
+            -1.9950164187321207e-06
+          ],
+          "peak_signed_L_minus_R": 7.793486474838573e-06,
+          "peak_step": 17
+        }
+      },
+      "pfl_L": {
+        "DM1_lPN": {
+          "end_of_pulse_LR": [
+            -5.662026403285836e-10,
+            2.5833261929619766e-07
+          ],
+          "peak_signed_L_minus_R": -2.8301997190283146e-07,
+          "peak_step": 19
+        },
+        "DNa02": {
+          "end_of_pulse_LR": [
+            -0.002880927175283432,
+            0.014539570547640324
+          ],
+          "peak_signed_L_minus_R": -0.017428699880838394,
+          "peak_step": 17
+        },
+        "DNg13": {
+          "end_of_pulse_LR": [
+            -0.0014132228679955006,
+            0.00323168421164155
+          ],
+          "peak_signed_L_minus_R": -0.004652743227779865,
+          "peak_step": 17
+        }
+      },
+      "pfl_R": {
+        "DM1_lPN": {
+          "end_of_pulse_LR": [
+            -6.750559009560675e-07,
+            2.895679358516645e-07
+          ],
+          "peak_signed_L_minus_R": -9.878718856271007e-07,
+          "peak_step": 19
+        },
+        "DNa02": {
+          "end_of_pulse_LR": [
+            0.01476721465587616,
+            -0.0037043236661702394
+          ],
+          "peak_signed_L_minus_R": 0.018482429906725883,
+          "peak_step": 17
+        },
+        "DNg13": {
+          "end_of_pulse_LR": [
+            0.0045246547088027,
+            -0.0015160392504185438
+          ],
+          "peak_signed_L_minus_R": 0.00605054059997201,
+          "peak_step": 17
+        }
+      }
+    },
+    "ge5": {
+      "odor_L": {
+        "DM1_lPN": {
+          "end_of_pulse_LR": [
+            0.1760924756526947,
+            0.1333523392677307
+          ],
+          "peak_signed_L_minus_R": 0.04274474084377289,
+          "peak_step": 17
+        },
+        "DNa02": {
+          "end_of_pulse_LR": [
+            2.483028220012784e-05,
+            -1.2015026186418254e-05
+          ],
+          "peak_signed_L_minus_R": 3.7463800254045054e-05,
+          "peak_step": 19
+        },
+        "DNg13": {
+          "end_of_pulse_LR": [
+            3.2596242363069905e-06,
+            -3.671606464195065e-06
+          ],
+          "peak_signed_L_minus_R": 7.1853346526040696e-06,
+          "peak_step": 19
+        }
+      },
+      "odor_R": {
+        "DM1_lPN": {
+          "end_of_pulse_LR": [
+            0.14057883620262146,
+            0.14378967881202698
+          ],
+          "peak_signed_L_minus_R": -0.0032139867544174194,
+          "peak_step": 17
+        },
+        "DNa02": {
+          "end_of_pulse_LR": [
+            -5.315947646522545e-07,
+            5.66547350899782e-06
+          ],
+          "peak_signed_L_minus_R": -7.363131317106308e-06,
+          "peak_step": 22
+        },
+        "DNg13": {
+          "end_of_pulse_LR": [
+            -1.232912836712785e-06,
+            8.469392014376353e-07
+          ],
+          "peak_signed_L_minus_R": -2.5968911359086633e-06,
+          "peak_step": 22
+        }
+      },
+      "odor_both": {
+        "DM1_lPN": {
+          "end_of_pulse_LR": [
+            0.310960978269577,
+            0.27343982458114624
+          ],
+          "peak_signed_L_minus_R": 0.037523627281188965,
+          "peak_step": 17
+        },
+        "DNa02": {
+          "end_of_pulse_LR": [
+            2.4504663088009693e-05,
+            -6.432217560359277e-06
+          ],
+          "peak_signed_L_minus_R": 3.098540400969796e-05,
+          "peak_step": 19
+        },
+        "DNg13": {
+          "end_of_pulse_LR": [
+            2.022785793087678e-06,
+            -2.88426645056461e-06
+          ],
+          "peak_signed_L_minus_R": 4.913313659926644e-06,
+          "peak_step": 15
+        }
+      },
+      "pfl_L": {
+        "DM1_lPN": {
+          "end_of_pulse_LR": [
+            -5.30244449237216e-07,
+            -4.4160618273281216e-08
+          ],
+          "peak_signed_L_minus_R": -5.435836669676064e-07,
+          "peak_step": 21
+        },
+        "DNa02": {
+          "end_of_pulse_LR": [
+            -0.0033921105787158012,
+            0.015265276655554771
+          ],
+          "peak_signed_L_minus_R": -0.018667083233594894,
+          "peak_step": 17
+        },
+        "DNg13": {
+          "end_of_pulse_LR": [
+            -0.0016766630578786135,
+            0.0030560719314962626
+          ],
+          "peak_signed_L_minus_R": -0.00474886316806078,
+          "peak_step": 18
+        }
+      },
+      "pfl_R": {
+        "DM1_lPN": {
+          "end_of_pulse_LR": [
+            -1.2680980887580517e-07,
+            9.384677355228632e-07
+          ],
+          "peak_signed_L_minus_R": -1.1040447134291753e-06,
+          "peak_step": 20
+        },
+        "DNa02": {
+          "end_of_pulse_LR": [
+            0.015704602003097534,
+            -0.004507914651185274
+          ],
+          "peak_signed_L_minus_R": 0.020227115601301193,
+          "peak_step": 17
+        },
+        "DNg13": {
+          "end_of_pulse_LR": [
+            0.004063846543431282,
+            -0.0018159982282668352
+          ],
+          "peak_signed_L_minus_R": 0.005901372991502285,
+          "peak_step": 18
+        }
+      }
+    },
+    "glutamate_positive": {
+      "odor_L": {
+        "DM1_lPN": {
+          "end_of_pulse_LR": [
+            0.186537966132164,
+            0.14318063855171204
+          ],
+          "peak_signed_L_minus_R": 0.04336440563201904,
+          "peak_step": 17
+        },
+        "DNa02": {
+          "end_of_pulse_LR": [
+            2.9348957468755543e-05,
+            9.902176316245459e-06
+          ],
+          "peak_signed_L_minus_R": 1.9952196453232318e-05,
+          "peak_step": 19
+        },
+        "DNg13": {
+          "end_of_pulse_LR": [
+            1.2201651770737953e-05,
+            6.093705906096147e-06
+          ],
+          "peak_signed_L_minus_R": 6.3685702116345055e-06,
+          "peak_step": 19
+        }
+      },
+      "odor_R": {
+        "DM1_lPN": {
+          "end_of_pulse_LR": [
+            0.15160919725894928,
+            0.15117059648036957
+          ],
+          "peak_signed_L_minus_R": 0.0008180961012840271,
+          "peak_step": 19
+        },
+        "DNa02": {
+          "end_of_pulse_LR": [
+            9.95775917544961e-06,
+            1.3989091712574009e-05
+          ],
+          "peak_signed_L_minus_R": -4.031332537124399e-06,
+          "peak_step": 16
+        },
+        "DNg13": {
+          "end_of_pulse_LR": [
+            6.428475899156183e-06,
+            5.145416253071744e-06
+          ],
+          "peak_signed_L_minus_R": 1.4079423635848798e-06,
+          "peak_step": 20
+        }
+      },
+      "odor_both": {
+        "DM1_lPN": {
+          "end_of_pulse_LR": [
+            0.3201447129249573,
+            0.27973371744155884
+          ],
+          "peak_signed_L_minus_R": 0.04041945934295654,
+          "peak_step": 17
+        },
+        "DNa02": {
+          "end_of_pulse_LR": [
+            3.823544830083847e-05,
+            2.3228149075293913e-05
+          ],
+          "peak_signed_L_minus_R": 1.5526957213296555e-05,
+          "peak_step": 19
+        },
+        "DNg13": {
+          "end_of_pulse_LR": [
+            1.7944406863534823e-05,
+            1.0830353858182207e-05
+          ],
+          "peak_signed_L_minus_R": 7.436014129780233e-06,
+          "peak_step": 19
+        }
+      },
+      "pfl_L": {
+        "DM1_lPN": {
+          "end_of_pulse_LR": [
+            -3.012644000932596e-08,
+            3.1263976296713736e-08
+          ],
+          "peak_signed_L_minus_R": -6.482096637228096e-08,
+          "peak_step": 18
+        },
+        "DNa02": {
+          "end_of_pulse_LR": [
+            0.0011978782713413239,
+            0.014949515461921692
+          ],
+          "peak_signed_L_minus_R": -0.013753591105341911,
+          "peak_step": 17
+        },
+        "DNg13": {
+          "end_of_pulse_LR": [
+            0.0010097534395754337,
+            0.0034745389129966497
+          ],
+          "peak_signed_L_minus_R": -0.002468249760568142,
+          "peak_step": 17
+        }
+      },
+      "pfl_R": {
+        "DM1_lPN": {
+          "end_of_pulse_LR": [
+            -9.680037749149051e-08,
+            -1.2793573205271969e-06
+          ],
+          "peak_signed_L_minus_R": 1.2142993455199758e-06,
+          "peak_step": 19
+        },
+        "DNa02": {
+          "end_of_pulse_LR": [
+            0.01508181169629097,
+            0.001413999474607408
+          ],
+          "peak_signed_L_minus_R": 0.01367088221013546,
+          "peak_step": 17
+        },
+        "DNg13": {
+          "end_of_pulse_LR": [
+            0.004720409866422415,
+            0.000933781499043107
+          ],
+          "peak_signed_L_minus_R": 0.0037922062911093235,
+          "peak_step": 17
+        }
+      }
+    },
+    "residual_silent": {
+      "odor_L": {
+        "DM1_lPN": {
+          "end_of_pulse_LR": [
+            0.07253393530845642,
+            0.05038434639573097
+          ],
+          "peak_signed_L_minus_R": 0.022152099758386612,
+          "peak_step": 17
+        },
+        "DNa02": {
+          "end_of_pulse_LR": [
+            5.881013748876285e-06,
+            -1.4295326309365919e-06
+          ],
+          "peak_signed_L_minus_R": 7.423236183967674e-06,
+          "peak_step": 19
+        },
+        "DNg13": {
+          "end_of_pulse_LR": [
+            8.992703897092724e-07,
+            -1.556615188746946e-06
+          ],
+          "peak_signed_L_minus_R": 2.5116144115600036e-06,
+          "peak_step": 19
+        }
+      },
+      "odor_R": {
+        "DM1_lPN": {
+          "end_of_pulse_LR": [
+            0.05726207047700882,
+            0.054867491126060486
+          ],
+          "peak_signed_L_minus_R": 0.002395316958427429,
+          "peak_step": 17
+        },
+        "DNa02": {
+          "end_of_pulse_LR": [
+            8.208562576328404e-07,
+            3.18753609462874e-06
+          ],
+          "peak_signed_L_minus_R": -2.4853902687027585e-06,
+          "peak_step": 19
+        },
+        "DNg13": {
+          "end_of_pulse_LR": [
+            -3.0247878157751984e-07,
+            2.1921300685789902e-07
+          ],
+          "peak_signed_L_minus_R": -5.827428140037227e-07,
+          "peak_step": 21
+        }
+      },
+      "odor_both": {
+        "DM1_lPN": {
+          "end_of_pulse_LR": [
+            0.12778347730636597,
+            0.10372862219810486
+          ],
+          "peak_signed_L_minus_R": 0.024057865142822266,
+          "peak_step": 17
+        },
+        "DNa02": {
+          "end_of_pulse_LR": [
+            6.658348866039887e-06,
+            1.726156369841192e-06
+          ],
+          "peak_signed_L_minus_R": 4.933802301820833e-06,
+          "peak_step": 15
+        },
+        "DNg13": {
+          "end_of_pulse_LR": [
+            5.959022928436752e-07,
+            -1.3282497093314305e-06
+          ],
+          "peak_signed_L_minus_R": 1.928166739162407e-06,
+          "peak_step": 18
+        }
+      },
+      "pfl_L": {
+        "DM1_lPN": {
+          "end_of_pulse_LR": [
+            -1.2087764389434597e-07,
+            7.310879368560563e-08
+          ],
+          "peak_signed_L_minus_R": -2.05467102887269e-07,
+          "peak_step": 19
+        },
+        "DNa02": {
+          "end_of_pulse_LR": [
+            -0.002881533233448863,
+            0.014539467170834541
+          ],
+          "peak_signed_L_minus_R": -0.017429225146770477,
+          "peak_step": 17
+        },
+        "DNg13": {
+          "end_of_pulse_LR": [
+            -0.001415344187989831,
+            0.0032294653356075287
+          ],
+          "peak_signed_L_minus_R": -0.0046526421792805195,
+          "peak_step": 17
+        }
+      },
+      "pfl_R": {
+        "DM1_lPN": {
+          "end_of_pulse_LR": [
+            -5.583494839811465e-07,
+            1.8532844592300535e-07
+          ],
+          "peak_signed_L_minus_R": -7.615306003572186e-07,
+          "peak_step": 19
+        },
+        "DNa02": {
+          "end_of_pulse_LR": [
+            0.014766894280910492,
+            -0.0037033925764262676
+          ],
+          "peak_signed_L_minus_R": 0.018481167033314705,
+          "peak_step": 17
+        },
+        "DNg13": {
+          "end_of_pulse_LR": [
+            0.004522960167378187,
+            -0.001516043907031417
+          ],
+          "peak_signed_L_minus_R": 0.006048848852515221,
+          "peak_step": 17
+        }
+      }
+    }
+  },
+  "eight_step_max_abs_cpu_gpu_error": 1.4901161193847656e-07,
+  "max_feedback_effect_on_right_only_lPN_L": 0.006962984800338745,
+  "checks_passed": [
+    "zero controls",
+    "duplicate inputs",
+    "worker permutation",
+    "disconnect left receptor outputs"
+  ]
+}

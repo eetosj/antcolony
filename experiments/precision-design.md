@@ -1,0 +1,10 @@
+# Paired-worker kernel experiment
+
+The full FP32 partitioned-layout pilot advanced 50 independent workers in 64 columns in 7.93 s for 6 nominal seconds on MaleCNS. Test a new kernel processing two adjacent workers per thread. Keep the same graph permutation, signs, within-row summation order, float32 weights, float32 accumulation and nonlinearities. Compare two FP32 activities per load against a scaled half-precision pair per load. Storage is scaled by 16,384, a power of two, to protect small signals within the bounded [-1, 1] model. This assumption must be revisited for other models.
+
+Use the same 600-step course and coefficient set with 50 active and 14 silent workers. Compare all recorded per-worker aggregate metrics, the sampled track of the first worker, steady-state output and held-out related seeds. Check against a reference with float32 storage for each of three seeds. Report p95 and elapsed simulation cost, maximum trajectory deviation over all workers, and a random-input neural error. Treat a changed success count or any drift over 0.1 mm as a failed short-task equivalence test. Passing this engineering test does not justify low precision for memory, threshold crossings, trained recurrent dynamics or multi-hour colony studies. No claims about real-time performance in a full world follow from a synthetic ridge experiment.
+
+
+## Follow-up after half-precision storage
+
+The original half-storage MaleCNS trials exceeded the 0.1 mm short trajectory threshold. Retain the full-precision state for private updates and for motor decoding. Use a scaled half-precision mirror only for reading presynaptic activity during the sparse product. Check a second variant that carries the previous mirror rounding residual into the next mirror conversion. This should reduce cumulative read error for persistent signals, at a possible memory cost. Keep the FP32 baseline, criteria and three seeds. Add three more seeds (original + 100, 101, 102) and report all. The proposed branch is exploratory and should not be used by default for long runs.

@@ -1,0 +1,359 @@
+[
+  {
+    "method": "paired32",
+    "max_one_step_error": 5.960464477539063e-08,
+    "isolated": {
+      "steps_per_block": 5,
+      "median_ms": 7.53395,
+      "p10_ms": 7.36643,
+      "p90_ms": 7.73687,
+      "samples_ms": [
+        7.68478,
+        7.44697,
+        7.8247,
+        7.45916,
+        7.53395,
+        7.40498,
+        7.7585,
+        7.605,
+        7.70443,
+        7.49424,
+        7.70251,
+        7.56987,
+        7.48749,
+        7.20292,
+        7.34073
+      ]
+    },
+    "trials": [
+      {
+        "seed": 71403,
+        "steps": 600,
+        "successes": 50,
+        "elapsed_s": 4.6401,
+        "max_position_error_mm": 0.0,
+        "max_inside_error": 0.0,
+        "max_advance_error": 0.0,
+        "p50_p95_p99_ms": [
+          7.63861,
+          8.82021,
+          9.25422
+        ],
+        "short_equivalence": true
+      },
+      {
+        "seed": 71404,
+        "steps": 600,
+        "successes": 50,
+        "elapsed_s": 4.6442,
+        "max_position_error_mm": 0.0,
+        "max_inside_error": 0.0,
+        "max_advance_error": 0.0,
+        "p50_p95_p99_ms": [
+          7.64866,
+          8.84735,
+          9.29401
+        ],
+        "short_equivalence": true
+      },
+      {
+        "seed": 71405,
+        "steps": 600,
+        "successes": 50,
+        "elapsed_s": 4.6205,
+        "max_position_error_mm": 0.0,
+        "max_inside_error": 0.0,
+        "max_advance_error": 0.0,
+        "p50_p95_p99_ms": [
+          7.60399,
+          8.80147,
+          9.27485
+        ],
+        "short_equivalence": true
+      },
+      {
+        "seed": 71503,
+        "steps": 600,
+        "successes": 50,
+        "elapsed_s": 4.5562,
+        "max_position_error_mm": 0.0,
+        "max_inside_error": 0.0,
+        "max_advance_error": 0.0,
+        "p50_p95_p99_ms": [
+          7.52052,
+          8.69106,
+          9.16266
+        ],
+        "short_equivalence": true
+      },
+      {
+        "seed": 71504,
+        "steps": 600,
+        "successes": 50,
+        "elapsed_s": 4.6407,
+        "max_position_error_mm": 0.0,
+        "max_inside_error": 0.0,
+        "max_advance_error": 0.0,
+        "p50_p95_p99_ms": [
+          7.64724,
+          8.87239,
+          9.31974
+        ],
+        "short_equivalence": true
+      },
+      {
+        "seed": 71505,
+        "steps": 600,
+        "successes": 50,
+        "elapsed_s": 4.6809,
+        "max_position_error_mm": 0.0,
+        "max_inside_error": 0.0,
+        "max_advance_error": 0.0,
+        "p50_p95_p99_ms": [
+          7.70445,
+          9.03797,
+          9.36317
+        ],
+        "short_equivalence": true
+      }
+    ]
+  },
+  {
+    "method": "mirror",
+    "max_one_step_error": 2.732500433921814e-05,
+    "isolated": {
+      "steps_per_block": 6,
+      "median_ms": 6.12384,
+      "p10_ms": 5.88904,
+      "p90_ms": 6.33022,
+      "samples_ms": [
+        6.10078,
+        6.14445,
+        6.21237,
+        6.12384,
+        6.37025,
+        6.0945,
+        6.23627,
+        6.27017,
+        6.08453,
+        5.88669,
+        5.76293,
+        6.12246,
+        6.51558,
+        6.22238,
+        5.89257
+      ]
+    },
+    "trials": [
+      {
+        "seed": 71403,
+        "steps": 600,
+        "successes": 50,
+        "elapsed_s": 3.7154,
+        "max_position_error_mm": 0.002814836068146052,
+        "max_inside_error": 0.0,
+        "max_advance_error": 1.0000000000065512e-05,
+        "p50_p95_p99_ms": [
+          5.99152,
+          7.11529,
+          7.60261
+        ],
+        "short_equivalence": true
+      },
+      {
+        "seed": 71404,
+        "steps": 600,
+        "successes": 50,
+        "elapsed_s": 3.7231,
+        "max_position_error_mm": 0.0028618341045083063,
+        "max_inside_error": 0.0,
+        "max_advance_error": 1.0000000000065512e-05,
+        "p50_p95_p99_ms": [
+          5.99116,
+          7.09368,
+          7.52753
+        ],
+        "short_equivalence": true
+      },
+      {
+        "seed": 71405,
+        "steps": 600,
+        "successes": 50,
+        "elapsed_s": 3.7019,
+        "max_position_error_mm": 0.0027098667643025726,
+        "max_inside_error": 0.0,
+        "max_advance_error": 1.0000000000065512e-05,
+        "p50_p95_p99_ms": [
+          5.99021,
+          7.06256,
+          7.45775
+        ],
+        "short_equivalence": true
+      },
+      {
+        "seed": 71503,
+        "steps": 600,
+        "successes": 50,
+        "elapsed_s": 3.7072,
+        "max_position_error_mm": 0.002649581760801919,
+        "max_inside_error": 0.0,
+        "max_advance_error": 1.0000000000065512e-05,
+        "p50_p95_p99_ms": [
+          5.98559,
+          7.09133,
+          7.48392
+        ],
+        "short_equivalence": true
+      },
+      {
+        "seed": 71504,
+        "steps": 600,
+        "successes": 50,
+        "elapsed_s": 3.7122,
+        "max_position_error_mm": 0.002533842349334804,
+        "max_inside_error": 0.0,
+        "max_advance_error": 2.0000000000020002e-05,
+        "p50_p95_p99_ms": [
+          5.97804,
+          7.09757,
+          7.37347
+        ],
+        "short_equivalence": true
+      },
+      {
+        "seed": 71505,
+        "steps": 600,
+        "successes": 50,
+        "elapsed_s": 3.7,
+        "max_position_error_mm": 0.0023777993914636322,
+        "max_inside_error": 0.0,
+        "max_advance_error": 1.0000000000065512e-05,
+        "p50_p95_p99_ms": [
+          5.9678,
+          7.09542,
+          7.43466
+        ],
+        "short_equivalence": true
+      }
+    ]
+  },
+  {
+    "method": "feedback",
+    "max_one_step_error": 2.732500433921814e-05,
+    "isolated": {
+      "steps_per_block": 6,
+      "median_ms": 6.59496,
+      "p10_ms": 6.42578,
+      "p90_ms": 6.74701,
+      "samples_ms": [
+        6.47995,
+        6.5153,
+        6.94585,
+        6.5167,
+        6.60437,
+        6.4065,
+        6.44078,
+        6.75165,
+        6.59543,
+        6.58884,
+        6.64241,
+        6.41578,
+        6.74004,
+        6.63247,
+        6.59496
+      ]
+    },
+    "trials": [
+      {
+        "seed": 71403,
+        "steps": 600,
+        "successes": 50,
+        "elapsed_s": 3.9845,
+        "max_position_error_mm": 0.00013637209199411892,
+        "max_inside_error": 0.0,
+        "max_advance_error": 0.0,
+        "p50_p95_p99_ms": [
+          6.59411,
+          7.55921,
+          7.99454
+        ],
+        "short_equivalence": true
+      },
+      {
+        "seed": 71404,
+        "steps": 600,
+        "successes": 50,
+        "elapsed_s": 3.9853,
+        "max_position_error_mm": 0.00013440433865490704,
+        "max_inside_error": 0.0,
+        "max_advance_error": 0.0,
+        "p50_p95_p99_ms": [
+          6.58902,
+          7.5772,
+          8.14806
+        ],
+        "short_equivalence": true
+      },
+      {
+        "seed": 71405,
+        "steps": 600,
+        "successes": 50,
+        "elapsed_s": 3.988,
+        "max_position_error_mm": 0.00011659709537079237,
+        "max_inside_error": 0.0,
+        "max_advance_error": 0.0,
+        "p50_p95_p99_ms": [
+          6.56567,
+          7.56771,
+          8.00019
+        ],
+        "short_equivalence": true
+      },
+      {
+        "seed": 71503,
+        "steps": 600,
+        "successes": 50,
+        "elapsed_s": 3.9915,
+        "max_position_error_mm": 0.00010847607338263356,
+        "max_inside_error": 0.0,
+        "max_advance_error": 0.0,
+        "p50_p95_p99_ms": [
+          6.56123,
+          7.50375,
+          7.893
+        ],
+        "short_equivalence": true
+      },
+      {
+        "seed": 71504,
+        "steps": 600,
+        "successes": 50,
+        "elapsed_s": 3.9817,
+        "max_position_error_mm": 0.00012146002624921404,
+        "max_inside_error": 0.0,
+        "max_advance_error": 9.99999999995449e-06,
+        "p50_p95_p99_ms": [
+          6.48076,
+          7.51553,
+          8.01337
+        ],
+        "short_equivalence": true
+      },
+      {
+        "seed": 71505,
+        "steps": 600,
+        "successes": 50,
+        "elapsed_s": 3.9814,
+        "max_position_error_mm": 9.711265960193183e-05,
+        "max_inside_error": 0.0,
+        "max_advance_error": 0.0,
+        "p50_p95_p99_ms": [
+          6.44435,
+          7.52595,
+          8.06966
+        ],
+        "short_equivalence": true
+      }
+    ]
+  }
+]

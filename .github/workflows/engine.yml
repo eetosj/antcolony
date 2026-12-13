@@ -1,0 +1,64 @@
+name: Connectome engine
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      gpu:
+        description: Run full parity on a trusted Linux GPU runner
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+jobs:
+  cpu:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - run: python -m pip install -r requirements.txt
+      - run: python -m colony build --cuda off
+      - run: python -m pytest -q tests experiments/tests
+      - name: Address and undefined behavior sanitizers
+        run: |
+          cmake -S . -B build-asan -G Ninja -DCOLONY_CUDA=OFF -DCMAKE_BUILD_TYPE=Debug \
+            -DCMAKE_CXX_FLAGS="-fsanitize=address,undefined -fno-omit-frame-pointer"
+          cmake --build build-asan --target engine_test
+          ctest --test-dir build-asan --output-on-failure
+
+  full-graphs:
+    # Never run incoming pull request code on a private GPU runner.
+    if: >-
+      github.ref == format('refs/heads/{0}', github.event.repository.default_branch) &&
+      ((github.event_name == 'workflow_dispatch' && inputs.gpu) ||
+       (github.event_name == 'push' && vars.COLONY_GPU_CI == 'true'))
+    runs-on: [self-hosted, linux, x64, gpu]
+    timeout-minutes: 60
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - run: python -m venv .venv
+      - run: .venv/bin/python -m pip install -r requirements-cuda.txt
+      - run: .venv/bin/python -m colony build --cuda on
+      - run: .venv/bin/python -m pytest -q tests experiments/tests
+      - run: >-
+          .venv/bin/python -m colony verify --backends cpu cuda
+          --download --rebuild --spikes --output .colony/verification.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: full-graph-verification
+          path: .colony/verification.json
+          if-no-files-found: error

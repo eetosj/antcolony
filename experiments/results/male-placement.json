@@ -1,0 +1,9 @@
+{
+  "dataset": "male",
+  "seed": 12096,
+  "parts": 128,
+  "edge_cut": 12743613,
+  "undirected_edges": 21759077,
+  "seconds": 9.59521413899995,
+  "sha256": "71a14e2884c45f912bcbdeaf71120ec1c8f700fe9d334b3aabcf096801ed7fad"
+}

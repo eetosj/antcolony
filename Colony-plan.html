@@ -1,0 +1,1261 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A connectome for every worker</title><style>*{box-sizing:border-box}
+:root{--ink:#172e31;--green:#066758;--rust:#aa4225;--ghost:#e4efea;--line:#c6d6d1;--faint:#55716d;--paper:#fffefa}
+body{margin:0;color:var(--ink);font:17px/1.6 "Adwaita Sans",system-ui,sans-serif;background:var(--paper);font-variant-numeric:tabular-nums}
+a{color:var(--green);text-decoration:underline;text-underline-offset:.14em;text-decoration-color:#8cbbb1}
+a:hover{color:var(--rust)}
+h1,h2,h3,p,ul,ol{margin:0 0 .82em}
+h1,h2{font-family:"Noto Serif",Georgia,serif;font-weight:600;line-height:1.13;letter-spacing:-.034em}
+h1{font-size:clamp(43px,6.1vw,80px);margin:.42em 0}
+h2{font-size:clamp(31px,3.8vw,48px);margin:.35em 0 .59em}
+h3{font-size:1.11em;margin:1.24em 0 .42em;line-height:1.3;color:var(--green)}
+strong{font-weight:680}
+code{font:0.91em/1.3 "Adwaita Mono",monospace;background:#edf3ef;padding:.08em .25em;border-radius:3px;white-space:normal;overflow-wrap:anywhere}
+ol,ul{padding-left:1.3em} li{padding-left:.24em;margin-bottom:.6em}
+li::marker{font-weight:700;color:var(--rust)}
+p:last-child{margin-bottom:0}
+table{width:100%;border-spacing:0;border-collapse:collapse;font-size:.93em;line-height:1.41;margin:.8em 0 1.15em}
+th,td{text-align:left;vertical-align:top;padding:.62em .69em;border-bottom:1px solid var(--line);overflow-wrap:break-word}
+th{background:var(--ink);color:#fff;font-weight:600}
+td:first-child{color:#183f39;font-weight:620}
+tr:nth-child(even){background:#f1f6f2}
+.mark{display:flex;align-items:center;justify-content:space-between;font-size:.74em;font-weight:730;text-transform:uppercase;letter-spacing:.14em;line-height:1.3;color:var(--green)}
+.mark b{color:var(--rust);font-size:1.15em;letter-spacing:.04em}
+.cover{background:#102f32;color:#fffefa;padding:64px clamp(24px,6vw,82px);border-bottom:7px solid #e57949}
+.cover .mark{color:#a1dbbf}.cover .mark b{color:#f5ae81}
+.deck{font-size:1.15em;line-height:1.55;max-width:37em;color:#d9ebe5}
+.chart{margin:1em 0 .4em}
+.chart svg{width:100%;display:block;height:auto}
+.cover .chart{margin:2em 0 1.2em}
+.cover .caption{color:#b4cfca}
+.caption{font-size:.82em;line-height:1.46;color:var(--faint);margin:.7em 0 1.3em}
+.numbers{display:flex;gap:12px;padding:1.5em 0 0;border-top:1px solid #547376;margin-top:1.7em}
+.numbers div{flex:1}
+.numbers b,.numbers span{display:block}
+.numbers b{font-size:clamp(23px,3.3vw,40px);font-weight:550;letter-spacing:-.03em;line-height:1.2}
+.numbers span{font-size:.82em;line-height:1.3;color:#bcd5cc;margin-top:.4em}
+#shell{max-width:1420px;margin:auto;display:grid;grid-template-columns:284px minmax(0,1fr)}
+aside{position:sticky;top:0;height:100vh;overflow:auto;background:#edf3ef;border-inline:1px solid var(--line);padding:24px 12px;scrollbar-width:thin}
+aside summary{font-weight:700;margin:3px 8px 13px;cursor:pointer}
+aside nav a{display:flex;padding:7px 8px;gap:10px;font-size:14px;line-height:1.35;color:#254748;text-decoration:none}
+aside nav a span{color:#4a736d;font-size:.88em;line-height:1.57}
+aside a:hover,aside a.current{color:#024b43;background:#d9e8e2;border-radius:4px}
+aside .calc-link{display:block;background:var(--green);color:white;text-decoration:none;padding:10px 12px;border-radius:5px;margin:6px 6px 14px;font-weight:650;font-size:14px}
+article,.calculator{padding:60px 0;border-bottom:1px solid var(--line);margin:auto;width:min(86%,850px)}
+article td,article th{max-width:32em}
+.tablebox{overflow-x:auto}
+#evidence{padding:50px 0}
+#evidence table{font-size:.88em}
+#evidence td:first-child{width:36%}
+#evidence h2{font-size:1.7em;margin-top:2em}
+.costbox{border:1px solid #afcac4;background:#eff6f2;padding:1.35em;border-radius:8px}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:1em}
+label{font-size:.86em;font-weight:620;display:flex;flex-direction:column;gap:4px}
+select,input{font:inherit;font-weight:470;color:#183636;background:white;border:1px solid #91ada6;width:100%;padding:.69em;border-radius:4px;min-height:44px}
+button{color:var(--green);border:1px solid var(--green);border-radius:4px;cursor:pointer;padding:9px 13px;background:#fff;font-family:inherit;font-weight:650;font-size:.83em;line-height:1.3}
+button:hover{background:#dcece3}.presets{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:1.25em}
+output{display:block}
+output b{display:block;color:var(--green);font-size:1.68em;line-height:1.24;letter-spacing:-.04em}
+.result{display:flex;gap:20px;flex-wrap:wrap;margin:22px 0 16px}
+.result div{flex:1;font-size:.86em;min-width:132px}
+#basis,#motion{font-size:.89em;line-height:1.48}#motion{border-top:1px solid #afcac4;padding-top:12px}
+.limit{margin-top:16px;font-size:.86em;color:var(--faint)}
+@media screen and (max-width:980px){
+ #shell{display:block}
+ aside{height:auto;max-height:70vh;z-index:5;padding:11px 15px}
+ aside summary{margin:0}aside[open] summary{margin-bottom:12px}
+ article,.calculator{width:90%;scroll-margin-top:44px}
+ td,th{min-width:95px}
+ .cover{padding:44px 5vw 36px}
+}
+@media screen and (max-width:560px){
+ body{font-size:16px}
+ .controls{grid-template-columns:1fr}
+ .costbox{padding:16px}
+ article,.calculator{padding:38px 0}
+ .numbers{flex-wrap:wrap;gap:16px}
+ .numbers div{min-width:125px}
+ .mark{font-size:.67em}
+ .mark b{max-width:47%;text-align:right}
+ .tablebox{font-size:.9em}
+ td,th{padding:.49em .4em;min-width:106px}
+ table th:first-child,table td:first-child{position:sticky;left:0}
+ table th:first-child{background-color:var(--ink)}
+ table td:first-child{background-color:#f1f6f2;min-width:100px;max-width:140px}
+}
+@page{
+ size:A4;
+ margin:19mm 18mm 18mm;
+ @top-left{content:"INSECT COLONIES     /     RESEARCH & ENGINEERING";color:#52716c;font:700 8pt "Adwaita Sans";letter-spacing:.8pt}
+ @top-right{content:"13 DEC 2026";color:#52716c;font:700 8pt "Adwaita Sans";letter-spacing:.8pt}
+ @bottom-left{content:"A CONNECTOME FOR EVERY WORKER";font:700 8pt "Adwaita Sans";letter-spacing:.7pt;color:#52716c}
+ @bottom-right{content:counter(page) "    /    " counter(pages);font:700 9pt "Adwaita Sans";color:#066758}
+}
+@page:first{margin:0;background:#102f32;@top-left{content:none}@top-right{content:none}@bottom-left{content:none}@bottom-right{content:none}}
+@media print{
+ body{font-size:11.2pt;line-height:1.46;background:white}
+ #shell{display:block;max-width:none}
+ aside,.calculator,#evidence,.webonly{display:none!important}
+ .cover{padding:22mm 18mm 18mm;height:297mm;border-bottom:4mm solid #e57949}
+ .cover .chart{margin:12mm 0 6mm}
+ .cover .caption{font-size:10pt}
+ h1{font-size:47pt;margin:17mm 0 7mm}
+ .deck{font-size:14pt}
+ .numbers{margin-top:12mm;padding-top:9mm}
+ .numbers b{font-size:25pt}.numbers span{font-size:10pt}
+ article{break-before:page;border:0;padding:0;width:100%;margin:0}
+ article .mark{border-top:1pt solid #79a69d;padding-top:3mm}
+ article h2{font-size:25pt;margin:5mm 0}
+ h3{margin-top:4.7mm}
+ p,ul,ol{margin-bottom:3.1mm}
+ li{margin-bottom:2.4mm}
+ table{font-size:10.15pt;line-height:1.36}
+ th,td{padding:2.15mm 2mm}
+ .tablebox{overflow:visible}
+ tr{break-inside:avoid}
+ a{color:#046756;text-decoration:none}
+ article.compact{font-size:10.7pt;line-height:1.4}
+ article.compact table{font-size:9.55pt}
+ article.compact td,article.compact th{padding:1.85mm 1.9mm}
+ article.compact h2{font-size:23pt}
+ .chart{margin:.65em 0 .2em}
+ .caption{font-size:9pt}
+ .toc a{display:flex;justify-content:space-between;padding:.75mm 0;border-bottom:.6pt solid #d5e0dc;font-size:10.35pt;line-height:1.25}
+ .toc a b{font-weight:bold;color:#8f3921}
+ .toc h2{margin-bottom:4mm}
+ .toc h3{margin:3mm 0 .6mm;text-transform:uppercase;letter-spacing:.65pt;font-size:8.7pt}
+}
+@media screen{.toc{display:none}}
+</style></head>
+<body><div id="shell"><aside><details open><summary>Research plan</summary><a class="calc-link" href="#calculator">Runtime calculator</a><nav><a href="#p1"><span>01</span>Build a colony of 50 first</a><a href="#p2"><span>02</span>The recommended stack</a><a href="#p3"><span>03</span>Capacity planning for real experiments</a><a href="#p4"><span>04</span>Speed versus numerical accuracy</a><a href="#p5"><span>05</span>Performance measured on this workstation</a><a href="#p6"><span>06</span>A practical performance budget</a><a href="#p7"><span>07</span>How to keep the runtime fast</a><a href="#p8"><span>08</span>The first experiment to reproduce</a><a href="#p9"><span>09</span>Choosing the brain data</a><a href="#p10"><span>10</span>What was actually imported</a><a href="#p11"><span>11</span>One nervous system per worker</a><a href="#p12"><span>12</span>How to get from odor to action</a><a href="#p13"><span>13</span>Two models with different jobs</a><a href="#p14"><span>14</span>A strong software check and a failed transfer</a><a href="#p15"><span>15</span>Following a trail is too easy a test</a><a href="#p16"><span>16</span>How collective paths should form</a><a href="#p17"><span>17</span>How workers remember and return</a><a href="#p18"><span>18</span>Resources, labor and negative feedback</a><a href="#p19"><span>19</span>Calibration from real ant observations</a><a href="#p20"><span>20</span>A ladder of behavioral tests</a><a href="#p21"><span>21</span>The large experiment to earn</a><a href="#p22"><span>22</span>Fit mechanisms before scaling</a><a href="#p23"><span>23</span>Software components and reproducibility</a><a href="#p24"><span>24</span>Implementation roadmap</a><a href="#p25"><span>25</span>First ten engineering days</a><a href="#evidence"><span>+</span>Evidence and source credits</a></nav></details></aside>
+<main><section class="cover" id="start">
+<div class="mark">Computational biology <b>13 Dec 2026</b></div>
+<h1>A connectome<br>for every worker</h1>
+<p class="deck">An implementation plan for high-performance colony simulation using real insect wiring, local sensing and decentralized resource allocation.</p>
+<div class="chart"><svg viewBox="0 0 720 280" width="720" height="280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Measured trajectory of worker zero over a synthetic ridge, with and without sensory input."><g stroke="#2e4c4e" stroke-width="1"><path d="M20 8v226"/><path d="M60 8v226"/><path d="M100 8v226"/><path d="M140 8v226"/><path d="M180 8v226"/><path d="M220 8v226"/><path d="M260 8v226"/><path d="M300 8v226"/><path d="M340 8v226"/><path d="M380 8v226"/><path d="M420 8v226"/><path d="M460 8v226"/><path d="M500 8v226"/><path d="M540 8v226"/><path d="M580 8v226"/><path d="M620 8v226"/><path d="M660 8v226"/><path d="M700 8v226"/><path d="M10 40h700"/><path d="M10 80h700"/><path d="M10 120h700"/><path d="M10 160h700"/><path d="M10 200h700"/></g><polyline points="22.37,117.92 23.64,117.98 24.92,118.03 26.19,118.07 27.47,118.11 28.74,118.14 30.01,118.17 31.29,118.19 32.56,118.21 33.84,118.22 35.11,118.22 36.38,118.22 37.66,118.21 38.93,118.19 40.21,118.17 41.48,118.14 42.75,118.11 44.03,118.07 45.30,118.03 46.58,117.98 47.85,117.92 49.12,117.86 50.40,117.79 51.67,117.71 52.95,117.63 54.22,117.54 55.49,117.45 56.77,117.35 58.04,117.25 59.32,117.14 60.59,117.02 61.86,116.90 63.14,116.77 64.41,116.63 65.69,116.49 66.96,116.35 68.23,116.20 69.51,116.04 70.78,115.88 72.06,115.71 73.33,115.54 74.60,115.36 75.88,115.17 77.15,114.98 78.43,114.78 79.70,114.58 80.97,114.38 82.25,114.16 83.52,113.94 84.80,113.72 86.07,113.49 87.34,113.26 88.62,113.02 89.89,112.77 91.17,112.53 92.44,112.27 93.71,112.01 94.99,111.75 96.26,111.48 97.54,111.20 98.81,110.92 100.08,110.64 101.36,110.35 102.63,110.05 103.91,109.75 105.18,109.45 106.45,109.14 107.73,108.83 109.00,108.51 110.28,108.19 111.55,107.86 112.82,107.53 114.10,107.19 115.37,106.86 116.65,106.51 117.92,106.16 119.19,105.81 120.47,105.45 121.74,105.09 123.02,104.73 124.29,104.36 125.56,103.99 126.84,103.61 128.11,103.24 129.39,102.85 130.66,102.47 131.93,102.07 133.21,101.68 134.48,101.28 135.76,100.88 137.03,100.48 138.30,100.07 139.58,99.66 140.85,99.25 142.13,98.83 143.40,98.41 144.67,97.99 145.95,97.57 147.22,97.14 148.50,96.71 149.77,96.27 151.04,95.84 152.32,95.40 153.59,94.96 154.87,94.52 156.14,94.07 157.41,93.62 158.69,93.17 159.96,92.72 161.24,92.27 162.51,91.81 163.78,91.35 165.06,90.89 166.33,90.43 167.61,89.97 168.88,89.50 170.15,89.04 171.43,88.57 172.70,88.10 173.98,87.63 175.25,87.16 176.52,86.69 177.80,86.22 179.07,85.74 180.35,85.27 181.62,84.79 182.89,84.31 184.17,83.84 185.44,83.36 186.72,82.88 187.99,82.40 189.26,81.92 190.54,81.44 191.81,80.96 193.09,80.48 194.36,80.00 195.63,79.52 196.91,79.04 198.18,78.56 199.46,78.08 200.73,77.60 202.00,77.12 203.28,76.64 204.55,76.16 205.83,75.69 207.10,75.21 208.37,74.73 209.65,74.26 210.92,73.78 212.20,73.31 213.47,72.84 214.74,72.37 216.02,71.90 217.29,71.43 218.57,70.96 219.84,70.50 221.11,70.03 222.39,69.57 223.66,69.11 224.94,68.65 226.21,68.19 227.48,67.73 228.76,67.28 230.03,66.83 231.31,66.38 232.58,65.93 233.85,65.48 235.13,65.04 236.40,64.60 237.68,64.16 238.95,63.73 240.22,63.29 241.50,62.86 242.77,62.43 244.05,62.01 245.32,61.59 246.59,61.17 247.87,60.75 249.14,60.34 250.42,59.93 251.69,59.52 252.96,59.12 254.24,58.72 255.51,58.32 256.79,57.93 258.06,57.53 259.33,57.15 260.61,56.76 261.88,56.39 263.16,56.01 264.43,55.64 265.70,55.27 266.98,54.91 268.25,54.55 269.53,54.19 270.80,53.84 272.07,53.49 273.35,53.14 274.62,52.81 275.90,52.47 277.17,52.14 278.44,51.81 279.72,51.49 280.99,51.17 282.27,50.86 283.54,50.55 284.81,50.25 286.09,49.95 287.36,49.65 288.64,49.36 289.91,49.08 291.18,48.80 292.46,48.52 293.73,48.25 295.01,47.99 296.28,47.73 297.55,47.47 298.83,47.23 300.10,46.98 301.38,46.74 302.65,46.51 303.92,46.28 305.20,46.06 306.47,45.84 307.75,45.62 309.02,45.42 310.29,45.22 311.57,45.02 312.84,44.83 314.12,44.64 315.39,44.46 316.66,44.29 317.94,44.12 319.21,43.96 320.49,43.80 321.76,43.65 323.03,43.51 324.31,43.37 325.58,43.23 326.86,43.10 328.13,42.98 329.40,42.86 330.68,42.75 331.95,42.65 333.23,42.55 334.50,42.46 335.77,42.37 337.05,42.29 338.32,42.21 339.60,42.14 340.87,42.08 342.14,42.02 343.42,41.97 344.69,41.93 345.97,41.89 347.24,41.86 348.51,41.83 349.79,41.81 351.06,41.79 352.34,41.78 353.61,41.78 354.88,41.78 356.16,41.79 357.43,41.81 358.71,41.83 359.98,41.86 361.25,41.89 362.53,41.93 363.80,41.97 365.08,42.02 366.35,42.08 367.62,42.14 368.90,42.21 370.17,42.29 371.45,42.37 372.72,42.46 373.99,42.55 375.27,42.65 376.54,42.75 377.82,42.86 379.09,42.98 380.36,43.10 381.64,43.23 382.91,43.37 384.19,43.51 385.46,43.65 386.73,43.80 388.01,43.96 389.28,44.12 390.56,44.29 391.83,44.46 393.10,44.64 394.38,44.83 395.65,45.02 396.93,45.22 398.20,45.42 399.47,45.62 400.75,45.84 402.02,46.06 403.30,46.28 404.57,46.51 405.84,46.74 407.12,46.98 408.39,47.23 409.67,47.47 410.94,47.73 412.21,47.99 413.49,48.25 414.76,48.52 416.04,48.80 417.31,49.08 418.58,49.36 419.86,49.65 421.13,49.95 422.41,50.25 423.68,50.55 424.95,50.86 426.23,51.17 427.50,51.49 428.78,51.81 430.05,52.14 431.32,52.47 432.60,52.81 433.87,53.14 435.15,53.49 436.42,53.84 437.69,54.19 438.97,54.55 440.24,54.91 441.52,55.27 442.79,55.64 444.06,56.01 445.34,56.39 446.61,56.76 447.89,57.15 449.16,57.53 450.43,57.93 451.71,58.32 452.98,58.72 454.26,59.12 455.53,59.52 456.80,59.93 458.08,60.34 459.35,60.75 460.63,61.17 461.90,61.59 463.17,62.01 464.45,62.43 465.72,62.86 467.00,63.29 468.27,63.73 469.54,64.16 470.82,64.60 472.09,65.04 473.37,65.48 474.64,65.93 475.91,66.38 477.19,66.83 478.46,67.28 479.74,67.73 481.01,68.19 482.28,68.65 483.56,69.11 484.83,69.57 486.11,70.03 487.38,70.50 488.65,70.96 489.93,71.43 491.20,71.90 492.48,72.37 493.75,72.84 495.02,73.31 496.30,73.78 497.57,74.26 498.85,74.73 500.12,75.21 501.39,75.69 502.67,76.16 503.94,76.64 505.22,77.12 506.49,77.60 507.76,78.08 509.04,78.56 510.31,79.04 511.59,79.52 512.86,80.00 514.13,80.48 515.41,80.96 516.68,81.44 517.96,81.92 519.23,82.40 520.50,82.88 521.78,83.36 523.05,83.84 524.33,84.31 525.60,84.79 526.87,85.27 528.15,85.74 529.42,86.22 530.70,86.69 531.97,87.16 533.24,87.63 534.52,88.10 535.79,88.57 537.07,89.04 538.34,89.50 539.61,89.97 540.89,90.43 542.16,90.89 543.44,91.35 544.71,91.81 545.98,92.27 547.26,92.72 548.53,93.17 549.81,93.62 551.08,94.07 552.35,94.52 553.63,94.96 554.90,95.40 556.18,95.84 557.45,96.27 558.72,96.71 560.00,97.14 561.27,97.57 562.55,97.99 563.82,98.41 565.09,98.83 566.37,99.25 567.64,99.66 568.92,100.07 570.19,100.48 571.46,100.88 572.74,101.28 574.01,101.68 575.29,102.07 576.56,102.47 577.83,102.85 579.11,103.24 580.38,103.61 581.66,103.99 582.93,104.36 584.20,104.73 585.48,105.09 586.75,105.45 588.03,105.81 589.30,106.16 590.57,106.51 591.85,106.86 593.12,107.19 594.40,107.53 595.67,107.86 596.94,108.19 598.22,108.51 599.49,108.83 600.77,109.14 602.04,109.45 603.31,109.75 604.59,110.05 605.86,110.35 607.14,110.64 608.41,110.92 609.68,111.20 610.96,111.48 612.23,111.75 613.51,112.01 614.78,112.27 616.05,112.53 617.33,112.77 618.60,113.02 619.88,113.26 621.15,113.49 622.42,113.72 623.70,113.94 624.97,114.16 626.25,114.38 627.52,114.58 628.79,114.78 630.07,114.98 631.34,115.17 632.62,115.36 633.89,115.54 635.16,115.71 636.44,115.88 637.71,116.04 638.99,116.20 640.26,116.35 641.53,116.49 642.81,116.63 644.08,116.77 645.36,116.90 646.63,117.02 647.90,117.14 649.18,117.25 650.45,117.35 651.73,117.45 653.00,117.54 654.27,117.63 655.55,117.71 656.82,117.79 658.10,117.86 659.37,117.92 660.64,117.98 661.92,118.03 663.19,118.07 664.47,118.11 665.74,118.14 667.01,118.17 668.29,118.19 669.56,118.21 670.84,118.22 672.11,118.22 673.38,118.22 674.66,118.21 675.93,118.19 677.21,118.17 678.48,118.14 679.75,118.11 681.03,118.07 682.30,118.03 683.58,117.98 684.85,117.92 686.12,117.86 687.40,117.79 688.67,117.71 689.95,117.63 691.22,117.54 692.49,117.45 693.77,117.35 695.04,117.25 696.32,117.14 697.59,117.02 698.86,116.90 700.14,116.77 701.41,116.63 702.69,116.49" stroke="#2c5e56" stroke-width="48" stroke-linecap="round" fill="none"/><polyline points="28.87,122.97 40.00,124.80 51.08,126.87 62.17,128.89 73.26,130.92 84.36,132.90 95.46,134.91 106.53,137.02 117.60,139.16 128.69,141.19 139.71,143.58 150.74,145.92 161.80,148.11 172.90,150.10 183.99,152.10 195.17,153.61 206.35,155.05 217.52,156.55 228.69,158.08 239.89,159.42 251.09,160.66 262.30,161.88 273.48,163.37 284.68,164.67 295.86,166.14 307.04,167.55 318.22,169.07 329.36,170.75 340.51,172.44 351.70,173.82 362.90,175.10 374.11,176.32 385.34,177.30 396.59,178.15 407.84,178.74 419.11,179.24 430.38,179.65 441.64,180.17 452.89,180.81 464.13,181.71 475.36,182.70 486.61,183.57 497.86,184.27 509.12,184.84 520.37,185.64 531.61,186.51 542.81,187.74 554.01,189.10 565.18,190.60 576.34,192.24 587.48,193.91 598.59,195.87 609.65,198.04 620.66,200.49 631.59,203.24 642.51,206.05 653.39,209.00 664.28,211.91 675.25,214.54 686.17,217.32 697.11,220.06" fill="none" stroke="#ffa576" stroke-width="3.5"/><circle cx="28.87313299999998" cy="122.9746317" r="5.6" fill="#ffa576" stroke="#0f3032" stroke-width="1.8"/><circle cx="139.71087820000002" cy="143.58374750000002" r="5.6" fill="#ffa576" stroke="#0f3032" stroke-width="1.8"/><circle cx="251.0948509" cy="160.6631826" r="5.6" fill="#ffa576" stroke="#0f3032" stroke-width="1.8"/><circle cx="362.9026834" cy="175.1012335" r="5.6" fill="#ffa576" stroke="#0f3032" stroke-width="1.8"/><circle cx="475.36452380000003" cy="182.6985414" r="5.6" fill="#ffa576" stroke="#0f3032" stroke-width="1.8"/><circle cx="587.4848685" cy="193.9106969" r="5.6" fill="#ffa576" stroke="#0f3032" stroke-width="1.8"/><circle cx="697.1083006000001" cy="220.0646429" r="5.6" fill="#ffa576" stroke="#0f3032" stroke-width="1.8"/><line x1="360" x2="391" y1="263" y2="263" stroke="#ffa576" stroke-width="4"/><text x="403" y="269" fill="#ecf4ef" font-size="17">Sensory input disconnected</text><polyline points="28.87,122.97 40.08,123.89 50.89,120.94 60.83,115.62 71.10,110.98 81.93,107.88 93.06,106.10 104.29,105.17 115.54,104.37 126.75,103.16 137.92,101.69 148.94,99.28 159.64,95.76 169.98,91.26 180.15,86.40 190.09,81.08 200.19,76.07 210.57,71.68 221.17,67.83 231.83,64.16 242.55,60.68 253.35,57.44 264.28,54.68 275.20,51.85 286.18,49.31 297.18,46.85 308.26,44.72 319.40,43.03 330.59,41.66 341.79,40.35 353.03,39.46 364.30,39.20 375.57,39.47 386.81,40.36 397.99,41.78 409.07,43.87 420.02,46.53 430.81,49.81 441.45,53.55 451.94,57.66 462.43,61.79 473.04,65.63 483.74,69.17 494.48,72.60 505.09,76.40 515.63,80.42 526.01,84.81 536.40,89.19 546.85,93.42 557.39,97.42 568.07,101.04 578.79,104.54 589.57,107.82 600.41,110.92 611.32,113.77 622.36,116.06 633.50,117.83 644.71,118.92 655.99,119.17 667.26,119.17 678.53,118.82" fill="none" stroke="#99efba" stroke-width="3.5"/><circle cx="28.87313299999998" cy="122.9746317" r="5.6" fill="#99efba" stroke="#0f3032" stroke-width="1.8"/><circle cx="137.9249213" cy="101.68539100000001" r="5.6" fill="#99efba" stroke="#0f3032" stroke-width="1.8"/><circle cx="242.55370010000001" cy="60.681701000000004" r="5.6" fill="#99efba" stroke="#0f3032" stroke-width="1.8"/><circle cx="353.03083960000004" cy="39.4646324" r="5.6" fill="#99efba" stroke="#0f3032" stroke-width="1.8"/><circle cx="462.4348251999999" cy="61.788807" r="5.6" fill="#99efba" stroke="#0f3032" stroke-width="1.8"/><circle cx="568.0723572" cy="101.0359695" r="5.6" fill="#99efba" stroke="#0f3032" stroke-width="1.8"/><circle cx="678.5279661000001" cy="118.82139169999999" r="5.6" fill="#99efba" stroke="#0f3032" stroke-width="1.8"/><line x1="20" x2="51" y1="263" y2="263" stroke="#99efba" stroke-width="4"/><text x="63" y="269" fill="#ecf4ef" font-size="17">Calibrated neural readout</text></svg></div>
+<p class="caption">One worker over six simulated seconds. The green band follows a synthetic scent trail. Dots mark one-second intervals. Both runs started together with the same movement noise.</p>
+<div class="numbers">
+<div><b>166,700</b><span>neuron slots per worker</span></div>
+<div><b>25.58 M</b><span>directed pairs shared</span></div>
+<div><b>50</b><span>workers in the first study</span></div>
+</div></section><article class="toc"><div class="mark">Reader’s guide <b>Contents</b></div><h2>Where to start</h2><h3>Decision</h3><a href="#p1"><span>Build a colony of 50 first</span><b>3</b></a><h3>Technical strategy</h3><a href="#p2"><span>The recommended stack</span><b>4</b></a><a href="#p3"><span>Capacity planning for real experiments</span><b>5</b></a><a href="#p4"><span>Speed versus numerical accuracy</span><b>6</b></a><a href="#p5"><span>Performance measured on this workstation</span><b>7</b></a><a href="#p6"><span>A practical performance budget</span><b>8</b></a><a href="#p7"><span>How to keep the runtime fast</span><b>9</b></a><h3>Benchmark and data</h3><a href="#p8"><span>The first experiment to reproduce</span><b>10</b></a><a href="#p9"><span>Choosing the brain data</span><b>11</b></a><a href="#p10"><span>What was actually imported</span><b>12</b></a><h3>Neural model</h3><a href="#p11"><span>One nervous system per worker</span><b>13</b></a><a href="#p12"><span>How to get from odor to action</span><b>14</b></a><a href="#p13"><span>Two models with different jobs</span><b>15</b></a><a href="#p14"><span>A strong software check and a failed transfer</span><b>16</b></a><a href="#p15"><span>Following a trail is too easy a test</span><b>17</b></a><h3>Colony behavior</h3><a href="#p16"><span>How collective paths should form</span><b>18</b></a><a href="#p17"><span>How workers remember and return</span><b>19</b></a><a href="#p18"><span>Resources, labor and negative feedback</span><b>20</b></a><a href="#p19"><span>Calibration from real ant observations</span><b>21</b></a><h3>Validation</h3><a href="#p20"><span>A ladder of behavioral tests</span><b>22</b></a><a href="#p21"><span>The large experiment to earn</span><b>23</b></a><a href="#p22"><span>Fit mechanisms before scaling</span><b>24</b></a><h3>Delivery</h3><a href="#p23"><span>Software components and reproducibility</span><b>25</b></a><a href="#p24"><span>Implementation roadmap</span><b>26</b></a><a href="#p25"><span>First ten engineering days</span><b>27</b></a></article><article class="" id="p1"><div class="mark">Decision<b>01 / 25</b></div><h2>Build a colony of 50 first</h2><p><strong>Use the measured wiring of an adult fruit fly in each worker. Test the resulting colony against a single ant species, the Argentine ant, <em>Linepithema humile</em>.</strong> Give each worker private neural activity, memory and body state. Let the colony allocate effort through local observations, travel time, chemical marking and encounters.</p>
+<p>Start with <a href="https://male-cns.janelia.org/download/">Janelia MaleCNS v1.0</a>. Its open license and brain-to-nerve-cord coverage make it the strongest engineering choice. Keep <a href="https://zenodo.org/records/10676866">Princeton-linked FlyWire v783</a> as a second implementation check. No suitable public, frozen whole-ant wiring release was verified. The product should say <strong>fly-wired agents with ant-inspired behavior</strong>. It cannot claim to emulate an individual ant's brain.</p>
+<h3>First decision</h3>
+<p>Build a headless C++ and CUDA engine, with Python for the data pipeline and experiments. Start with a sparse recurrent neural network built from all recorded neuron pairs. Maintain a spiking model as a separate check on the mechanisms. Separate simulation time from display speed.</p>
+<h3>What the feasibility work established</h3>
+<ul>
+<li>Both graphs were downloaded, checked and executed locally. A 32-worker synthetic steering task ran through the complete graphs. Rewired graphs could also solve it after calibration. A visually convincing route is weak evidence on its own.</li>
+<li>A separate solver matched 614,325 downstream spikes in 60 archived model trials when supplied with the original sensory spikes. The same equations transferred poorly to some newer circuits.</li>
+<li>At 100 nominal updates per second the GPU ran 32 workers faster than real time in a short steering test. A short 1,000-worker movement test projects to about 55 hours for three simulated hours, before social interactions.</li>
+</ul>
+<p><strong>Recommendation</strong> — Start with a staged prototype. Make the first scientific milestone a reproducible 50-worker food-choice experiment. Scale after the neural and behavioral checks pass. The experiments here establish feasibility and expose risks. The full colony is still to be built.</p>
+<div class="chart"><svg viewBox="0 0 720 88" width="720" height="88" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Measured 32-worker latency in milliseconds compared to a ten millisecond target."><text x="0" y="29" fill="#173636" font-size="16">MaleCNS</text><rect x="113" y="12" width="381.32839" height="22" fill="#05695a" opacity="0.32"/><rect x="113" y="12" width="323.89674" height="22" fill="#05695a" opacity="1"/><text x="504.32839" y="29" fill="#173636" font-size="15">8.11</text><text x="0" y="66" fill="#173636" font-size="16">FlyWire</text><rect x="113" y="49" width="234.17233" height="22" fill="#b14c2b" opacity="0.32"/><rect x="113" y="49" width="196.11266999999998" height="22" fill="#b14c2b" opacity="1"/><text x="357.17233" y="66" fill="#173636" font-size="15">4.98</text><path d="M583 2V82" stroke="#172f31" stroke-dasharray="4 3"/><text x="595" y="46" font-size="15" fill="#173636">10 ms budget</text></svg></div><p class="caption">GPU latency at 32 workers with sensing and movement. The darker bar shows the median. The label marks the 95th percentile in milliseconds.</p></article><article class="compact" id="p2"><div class="mark">Technical strategy<b>02 / 25</b></div><h2>The recommended stack</h2><p><strong>Choose a native simulation core with a Python research interface.</strong> On this NVIDIA workstation the large recurring operation is sparse matrix multiplication across many independent brains. Compiling that operation, sharing topology and keeping data in place matter more than the language chosen for experiment scripts.</p>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Selection</th>
+<th>Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Data</td>
+<td>Python 3.14, Apache Arrow, DuckDB, SciPy</td>
+<td>Stream tables, audit and remap IDs, build integer CSR, compare numerical results with an independent CPU calculation.</td>
+</tr>
+<tr>
+<td>Simulation</td>
+<td>C++17, CMake, OpenMP, pybind11</td>
+<td>Fixed-step world, vectorized CPU brain, event queues, spatial bins, conservation checks, checkpoint and replay. Release the Python GIL during runs.</td>
+</tr>
+<tr>
+<td>GPU</td>
+<td>CUDA C++, cuSPARSE, CuPy during prototyping</td>
+<td>Keep weights, states and traces resident. Autotune row-major sparse multiplication versus fused kernels. Port the winning path to the public CUDA API.</td>
+</tr>
+<tr>
+<td>Inference and fitting</td>
+<td>NumPy, SciPy, optional PyTorch in an isolated environment</td>
+<td>Fit low-dimensional readouts and type gains offline. Use automatic differentiation only if a gradient and memory check passes.</td>
+</tr>
+<tr>
+<td>Storage and analysis</td>
+<td>Parquet, DuckDB, JSON manifests, binary checkpoints</td>
+<td>Query trial outcomes and selected signals, retain exact state for resumption. Avoid writing every neural step.</td>
+</tr>
+<tr>
+<td>Viewer</td>
+<td>TypeScript, Vite, WebGL2 instancing</td>
+<td>Render a 2D replay, trails and selected workers. For live inspection, stream small snapshots through a local service. Keep the physics clock independent.</td>
+</tr>
+<tr>
+<td>Verification</td>
+<td>pytest, CTest, CPU sanitizers, Nsight Systems and Compute</td>
+<td>Small fixtures and graph replay, transfer timing, memory peaks, hardware-specific regression budgets.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Alternatives.</strong> Keep <a href="https://brian2.readthedocs.io/en/stable/user/running.html">Brian2</a> for reference semantics. Benchmark <a href="https://genn-team.github.io/">GeNN</a> or NEST GPU if the accepted neural dynamics require many spikes. Reserve <a href="https://doi.org/10.1038/s41592-024-02497-y">NeuroMechFly v2</a> for one-worker motor tests. No physics engine, browser renderer or Python loop over individual neurons is needed in the core.</p>
+</article><article class="compact" id="p3"><div class="mark">Technical strategy<b>03 / 25</b></div><h2>Capacity planning for real experiments</h2><p>The fastest layout tested across batch sizes used 128 graph partitions computed once with <a href="https://documen.tician.de/pymetis/functionality.html">METIS</a>, with type grouping inside each partition. Partitioning used a symmetric auxiliary graph only to place rows. The simulation retained every directed edge and its original summation order. The reordering took about ten seconds for MaleCNS.</p>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>Active / allocated columns</th>
+<th style="text-align:right">MaleCNS update</th>
+<th style="text-align:right">FlyWire update</th>
+<th style="text-align:right">MaleCNS 600-step motion</th>
+<th style="text-align:right">FlyWire 600-step motion</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>8 / 8</td>
+<td style="text-align:right">2.62 ms</td>
+<td style="text-align:right">1.66 ms</td>
+<td style="text-align:right">1.67 s</td>
+<td style="text-align:right">1.06 s</td>
+</tr>
+<tr>
+<td>32 / 32</td>
+<td style="text-align:right">6.99 ms</td>
+<td style="text-align:right">4.22 ms</td>
+<td style="text-align:right">4.23 s</td>
+<td style="text-align:right">2.57 s</td>
+</tr>
+<tr>
+<td>50 / 64</td>
+<td style="text-align:right">13.07 ms</td>
+<td style="text-align:right">7.90 ms</td>
+<td style="text-align:right">7.93 s</td>
+<td style="text-align:right">4.79 s</td>
+</tr>
+<tr>
+<td>128 / 128</td>
+<td style="text-align:right">26.70 ms</td>
+<td style="text-align:right">15.53 ms</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>1,024 / 1,024</td>
+<td style="text-align:right">218.62 ms</td>
+<td style="text-align:right">127.53 ms</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">—</td>
+</tr>
+</tbody>
+</table></div>
+<p>These GPU trials use paired inputs, FP32 activity and weights, a fused kernel to 128 columns and row-major cuSPARSE at 1,024. Updates are medians after warm-up. A dash marks an isolated update test. The 1,024-column test allows a projection for 1,000 workers with 24 unused lanes.</p>
+<h3>What the runtime buys</h3>
+<p>Multiply population step milliseconds by updates per second and simulated hours, then divide by 1,000 for wall hours. Multiply by replicates. This excludes the world, training, observation and loading. At a hypothetical 100 Hz, 27 one-hour 50-worker tests cost about <strong>35.3 GPU-hours</strong> on MaleCNS. A three-hour 1,000-worker trial costs <strong>65.6 GPU-hours</strong>. Repeating all 29 fragments would cost about 1,902 GPU-hours even before controls.</p>
+<h3>A faster schedule at 1,000 workers</h3>
+<p>I also measured 120 full-precision steps with 1,000 active workers sensing and moving independently. On MaleCNS, 16 sequential batches of 64 took 21.87 seconds, versus 26.47 seconds in one 1,024-column batch. FlyWire took 13.48 versus 14.88 seconds. The paired kernel and batch size changed together. The maximum position difference was below 0.00006 mm over this short run.</p>
+<p>The faster schedule projects to <strong>54.7 hours on MaleCNS or 33.7 on FlyWire</strong> for three simulated hours, before social interactions. Use this schedule for the next benchmark. Freeze the shared world until every batch has advanced. These two projections use different kernels from the neural-only figures above.</p>
+<p>Use the workstation for individual tests, 8–32 interactive workers and single 50-worker runs. Batch jobs can run slower than wall time. Rent or add hardware only after benchmarking one representative sustained run on the candidate device. Distribute independent replicates first. A shared world split across GPUs requires synchronized field and contact updates.</p>
+</article><section class="calculator" id="calculator" aria-labelledby="calc-title">
+<div class="mark">Planning tool <b>Local GPU</b></div>
+<h2 id="calc-title">How long will a run take?</h2>
+<p>Choose a trial size and a neural clock. The estimates use the measured partitioned FP32 rate update on a GTX 1660 SUPER. The first estimate covers neural work only. An additional estimate uses measured movement tests where available.</p>
+<div class="costbox">
+<div class="presets"><button data-preset="32,100,10,1">Interactive test</button><button data-preset="50,100,60,27">Food choice study</button><button data-preset="1000,100,180,1">Large colony</button></div>
+<div class="controls">
+<label>Wiring diagram<select id="dataset"><option value="male">MaleCNS v1.0</option><option value="fafb">FlyWire v783</option></select></label>
+<label>Active workers<select id="workers"><option>8</option><option>32</option><option selected>50</option><option>64</option><option>128</option><option>1000</option><option>1024</option></select></label>
+<label>Neural updates per simulated second<input id="hz" type="number" step="1" min="1" max="1000" value="100" required></label>
+<label>Simulated minutes per trial<input id="minutes" type="number" step="any" min="0.1" max="14400" value="60" required></label>
+<label>Independent trials<input id="replicates" type="number" step="1" min="1" max="10000" value="1" required></label>
+<label>Timing statistic<select id="stat"><option value="median_ms">Median</option><option value="p90_ms">90th percentile</option></select></label>
+</div>
+<output aria-live="polite">
+<div class="result"><div><b id="single">—</b>wall time per trial</div><div><b id="total">—</b>total serial time</div><div><b id="speed">—</b>simulated / wall time</div><div><b id="memory">—</b>graph + three planes</div></div>
+<p id="basis"></p><p id="motion"></p>
+</output></div>
+<p class="limit">The neural clock is a hypothesis. A coarser clock may change behavior. Estimates assume sustained throughput and one GPU, with no speedup for simultaneous replicates. The memory estimate excludes library buffers, learning, world state and display. Percentiles summarize timing blocks. They do not quantify uncertainty in the biological model.</p>
+</section>
+<article class="" id="p4"><div class="mark">Technical strategy<b>04 / 25</b></div><h2>Speed versus numerical accuracy</h2><p>For the proposed 50-worker study I tested four ways of storing and reading activity, keeping all 25.58 million directed MaleCNS pairs. Each GPU thread in the paired kernel computes two workers. Fifty columns were active, fourteen silent. All trials covered six nominal seconds of steering on the existing synthetic ridge.</p>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>Variant</th>
+<th style="text-align:right">Median wall time</th>
+<th style="text-align:right">Worst p95 step</th>
+<th style="text-align:right">Worst drift</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Paired FP32 reference</td>
+<td style="text-align:right">7.40 s</td>
+<td style="text-align:right">13.75 ms</td>
+<td style="text-align:right">Reference</td>
+</tr>
+<tr>
+<td>Half-precision state</td>
+<td style="text-align:right">5.39 s</td>
+<td style="text-align:right">10.18 ms</td>
+<td style="text-align:right">0.1662 mm</td>
+</tr>
+<tr>
+<td>FP32 state, half-precision reads</td>
+<td style="text-align:right">5.85 s</td>
+<td style="text-align:right">11.27 ms</td>
+<td style="text-align:right">0.0411 mm</td>
+</tr>
+<tr>
+<td>Above plus rounding error feedback</td>
+<td style="text-align:right">6.24 s</td>
+<td style="text-align:right">11.80 ms</td>
+<td style="text-align:right">0.0010 mm</td>
+</tr>
+</tbody>
+</table></div>
+<p>Half-precision storage was tested on three seeds. The follow-up compared full precision, compressed reads and error feedback on those seeds plus three new ones. Drift is the maximum Euclidean position difference over <strong>all</strong> workers and ticks relative to matched full precision. All reached the short task's success criterion. Half-precision state failed the predeclared 0.1 mm position tolerance.</p>
+<h3>Choose by use case</h3>
+<p><strong>Scientific runs.</strong> Use paired FP32 as the default at 50. It produced the same positions as the single-worker-per-lane FP32 implementation in the three matched trials. Keep the high-precision reference available for comparison.</p>
+<p><strong>Interactive preview.</strong> Keep private state and motor decoding at FP32. Cache scaled half-precision presynaptic values for the repeated reads. This ran faster than real time on average, with little margin for world interaction. Its maximum one-step neural error of 0.000027 exceeded the strict FP32 tolerance. Error feedback further reduced the position drift at some cost.</p>
+<p>Before accepting a faster mode, compare competing routes, slow traces, sign-sensitive turns, lesion effects and final allocation across unseen seeds. A tiny difference in early movement can decide which trail recruits the next worker.</p>
+</article><article class="compact" id="p5"><div class="mark">Technical strategy<b>05 / 25</b></div><h2>Performance measured on this workstation</h2><p>Linux, Intel i5-10400F, six physical cores, 16 GiB system memory and a GTX 1660 SUPER with nominal 6 GiB. Numbers below are wall milliseconds per population update. Each step reads the entire selected graph. The original matrix benchmarks used synchronized blocks after warm-up, a float32 state and one SciPy reference step.</p>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>Full MaleCNS</th>
+<th style="text-align:right">8 workers</th>
+<th style="text-align:right">32 workers</th>
+<th style="text-align:right">64 workers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SciPy reference</td>
+<td style="text-align:right">101.02</td>
+<td style="text-align:right">400.19</td>
+<td style="text-align:right">749.27</td>
+</tr>
+<tr>
+<td>C++ OpenMP, ID order</td>
+<td style="text-align:right">12.56</td>
+<td style="text-align:right">56.76</td>
+<td style="text-align:right">128.16</td>
+</tr>
+<tr>
+<td>C++ OpenMP, grouped by type</td>
+<td style="text-align:right">7.96</td>
+<td style="text-align:right">23.46</td>
+<td style="text-align:right">52.18</td>
+</tr>
+<tr>
+<td>GPU, column-major library path</td>
+<td style="text-align:right">53.21</td>
+<td style="text-align:right">313.70</td>
+<td style="text-align:right">628.31</td>
+</tr>
+<tr>
+<td>GPU, row-major library path</td>
+<td style="text-align:right">18.37</td>
+<td style="text-align:right">21.21</td>
+<td style="text-align:right">23.97</td>
+</tr>
+<tr>
+<td>GPU, fused update</td>
+<td style="text-align:right">9.48</td>
+<td style="text-align:right">16.60</td>
+<td style="text-align:right">28.63</td>
+</tr>
+</tbody>
+</table></div>
+<p>Changing CPU layout alone gave a 2.4-fold improvement at 32 workers. The column-major GPU call was almost 19 times slower than the fused update there. At 64 the row-major library call beat the original fused kernel. Select from timed candidates by batch size. Initial CPU and GPU campaigns ran separately, so small differences merit a paired retest.</p>
+<h3>Closed-loop latency</h3>
+<p>A separate six-core CPU test included the same field sampling, readout and motion for 600 steps. No worker interactions, collisions, rendering or learning were included. This is a more realistic software budget than a kernel alone.</p>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>Live workers</th>
+<th style="text-align:right">MaleCNS median / p95</th>
+<th style="text-align:right">FlyWire median / p95</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>8</td>
+<td style="text-align:right">8.19 / 8.71 ms</td>
+<td style="text-align:right">5.51 / 5.93 ms</td>
+</tr>
+<tr>
+<td>32</td>
+<td style="text-align:right">22.67 / 24.42 ms</td>
+<td style="text-align:right">14.31 / 15.85 ms</td>
+</tr>
+<tr>
+<td>50</td>
+<td style="text-align:right">39.18 / 39.90 ms</td>
+<td style="text-align:right">26.16 / 27.13 ms</td>
+</tr>
+</tbody>
+</table></div>
+<p>At 50 workers the CPU needed 23.51 seconds for six nominal seconds of MaleCNS motion. Padding to 64 took 29.42 seconds. Check padding empirically on each device.</p>
+</article><article class="" id="p6"><div class="mark">Technical strategy<b>06 / 25</b></div><h2>A practical performance budget</h2><p><strong>Target one real-time 32-worker demonstration at 100 nominal Hz on the current GPU.</strong> The full FP32 short motion test measured a 6.89 ms median and 8.11 ms p95. That gives less than 2 ms of p95 headroom for missing work. This is a target to verify, not a guarantee of biological timing.</p>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>Budget</th>
+<th>Proposed acceptance test</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Real-time demo</td>
+<td>Run 10 minutes with all 32 workers, sensing, collisions, deposits, decoding and telemetry. Require at least 1× wall rate and p95 step time at most 10 ms. Log p99 and the longest stall.</td>
+</tr>
+<tr>
+<td>First study</td>
+<td>Run 50 workers with full graph and 100 nominal updates/s. Target at most two hours per simulated hour, with live viewing optional. Measure both exploration and dense recruitment.</td>
+</tr>
+<tr>
+<td>Memory</td>
+<td>Stay under 80% of device memory available at launch, including temporary and library allocations. Reject or reduce the batch before out-of-memory failure.</td>
+</tr>
+<tr>
+<td>Correctness</td>
+<td>Single-step FP32 maximum error at most 0.00002 versus CPU reference. Test recurrence, silent columns, saved-state restoration, cumulative drift and aggregate equivalence separately.</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Cost of private state</h3>
+<p>For N neurons, E directed pairs and B padded worker slots, a float32 CSR costs <code>8E + 4(N+1)</code> bytes. Each activity, scratch, input or trace plane adds <code>4NB</code> bytes. With three planes the full MaleCNS test used approximately 2.1 GiB at 1,024 columns, before additional learned state and runtime overhead.</p>
+<p>One private float per MaleCNS pair for 1,000 workers would consume about 95.3 GiB. One float per observed Kenyon-to-output pair instead costs about 234 MiB. Eligibility traces cost extra. Recording a full 1,000-worker activation plane at 100 Hz would generate roughly 66.7 GB per second. Stream selected events and sampled probes. Checkpoint only at controlled boundaries.</p>
+</article><article class="" id="p7"><div class="mark">Technical strategy<b>07 / 25</b></div><h2>How to keep the runtime fast</h2><h3>Preserve the graph and improve memory access first</h3>
+<p>Store one read-only count graph on disk. Build a post-by-pre CSR for rate updates and an outgoing CSR for spikes. Load only the one required for that run. Use int32 device offsets after checking range. Keep a reversible mapping to exact 64-bit specimen IDs. Store dense state in neuron-major, worker-contiguous order. One GPU warp can read adjacent workers for the same presynaptic neuron.</p>
+<p>Reorder both axes consistently, including inputs, readouts, plastic indices and recorded probes. Preserve the order of summation inside rows when testing layout. Keep a SciPy oracle and a small scalar implementation. Test numerical errors over long trajectories as well as a single step.</p>
+<h3>Move less data</h3>
+<ul>
+<li>Allocate state and scratch space once. Put observation encoding, recurrence, motor decoding and compact traces on the GPU. Use a sparse stimulus scatter or fuse it into the update. A dense stimulus array is convenient in the pilot.</li>
+<li>Begin with a CPU world using spatial bins, local neighbor lists and lazy per-cell trail decay. Transfer only sensory and actuator vectors. If synchronized transfers or world updates exceed 10% of frame time, profile a device-resident world. Recompute the field less often only after convergence tests.</li>
+<li>Profile kernel launch overhead before adding CUDA Graphs. Profile long rows before splitting them. Check for memory stalls and divergent work. Use deterministic reductions for reference runs and test any faster reduction statistically.</li>
+<li>Give the viewer 10–20 snapshots per simulated second and interpolate at display refresh. Drop stale viewer frames, never simulation steps. Write event records and selected neural traces asynchronously with backpressure.</li>
+</ul>
+<h3>False economies</h3>
+<p>Starting from DM1, directed reachability covers 25,582,196 of 25,582,938 MaleCNS pairs. A static reachable-only graph saves almost nothing. A cutoff of five contacts removes about 76% of pairs and 28% of contacts. That is a different network. Keep it as a labeled ablation only. Require long-run behavioral parity before considering mixed precision.</p>
+</article><article class="" id="p8"><div class="mark">Benchmark and data<b>08 / 25</b></div><h2>The first experiment to reproduce</h2><p><strong>At minute 60, how many feeding workers are at the richer source?</strong> This question tests the complete path from neural sensing to a colony-level outcome without demanding a large arena or thousands of agents.</p>
+<p><a href="https://doi.org/10.1016/j.anbehav.2012.09.036">Reid, Latty and Beekman (2012)</a> reported a food-discrimination test with 27 groups of 50 workers, without brood or queens. The ants had been food deprived for three days. A Y-maze offered 1 M and 0.33 M sucrose. Sides alternated between groups. The reported share at the richer feeder after one hour was <strong>77% of feeding ants</strong>.</p>
+<h3>Replication contract</h3>
+<ol>
+<li>Instantiate 50 separate brains. Set an initially hungry internal state as an assumption. Use equal apparatus lengths and capacity, and an unmarked surface. Record all uncertain geometry. The more detailed marking apparatus in the same paper belongs to a separate experiment.</li>
+<li>Run an hour from access. Count active feeders at 60 minutes. Compute rich divided by total feeding. Report both the pooled fraction and the mean of nonempty group fractions, with denominators. Keep empty groups in the failure report.</li>
+<li>Run equal-quality, mirrored, trail-disabled and contact-disabled controls. Log discoveries, feeding durations, branch traffic, first returns, recruitment and delivered sugar. A longer stay alone can inflate the headline fraction.</li>
+<li>Freeze parameters before comparing to 77%. A proposed first screening band is 67–87%, with equal-quality pooled share 40–60% under balanced sides. Require at least 90% nonempty trials. These are engineering tolerances. The paper's aggregate does not supply a confidence interval for our model.</li>
+</ol>
+<p><strong>What would change the decision?</strong> If the rule-based baseline matches several patterns but the brain model needs global food coordinates, a prescribed return turn or an external route policy, stop scaling. Repair the sensory and motor interfaces first.</p>
+</article><article class="compact" id="p9"><div class="mark">Benchmark and data<b>09 / 25</b></div><h2>Choosing the brain data</h2><div class="tablebox"><table>
+<thead>
+<tr>
+<th>Candidate</th>
+<th>What the software gets</th>
+<th>Decision</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://doi.org/10.1016/j.cell.2026.08.015">MaleCNS v1.0</a></td>
+<td>Adult male fly, brain and ventral nerve cord, identified sensory, descending and motor neurons</td>
+<td>Primary graph. Explicit <a href="https://male-cns.janelia.org/download/">CC BY 4.0</a> terms. Good for tracing commands through the body.</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1038/s41586-024-07558-y">FlyWire v783</a></td>
+<td>Adult female fly brain, extensive cell typing and published model comparisons</td>
+<td>Faster secondary graph. Use for replication and sensitivity. No complete cord.</td>
+</tr>
+<tr>
+<td><a href="https://social-evolution-and-behavior.github.io/crantpy/datasets.html">CRANTb</a></td>
+<td>A project reconstructing a clonal raider ant's brain</td>
+<td>Closest species match found. Documentation still says no static release. <a href="https://flyconnectome.github.io/tools/index.html">Access tools</a> do not establish open data rights.</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1038/s41586-026-10735-w">BANC</a></td>
+<td>Adult female fly brain and cord, with varying reconstruction status</td>
+<td>Independent motor-circuit comparison. Pin the reconstruction and synapse version together.</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1126/science.add9330">Larval fly</a></td>
+<td>3,016 brain neurons, much cheaper to simulate</td>
+<td>Useful for development on small hardware. Different life stage and body.</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Why a fly can help</h3>
+<p>A <a href="https://doi.org/10.64898/2026.07.26.740564">comparative preprint</a> reports conserved heading motifs across bees, ants and flies. This motivates testing shared computations. A fly has no established equivalent here for Argentine ant trail recruitment. A male fly and a female ant worker also differ in sex, morphology, social ecology and sensory repertoire. Label those transfers as hypotheses throughout the interface.</p>
+<p>An <a href="https://doi.org/10.1016/j.cub.2025.11.018">ant brain template</a> and <a href="https://doi.org/10.1038/s41559-022-01784-1">gene-expression atlas</a> help with anatomy and cell identity. Neither supplies the required synaptic graph. Admit a future ant release when public terms, stable IDs, edge counts, coverage and a reproducible download are verified. Test clonal raider behavior separately. Its <a href="https://doi.org/10.1146/annurev-ento-012326-114544">ecology</a> differs from Argentine ant foraging.</p>
+</article><article class="compact" id="p10"><div class="mark">Benchmark and data<b>10 / 25</b></div><h2>What was actually imported</h2><p>The local audit reads versioned files, verifies SHA-256, preserves integer IDs, selects the neuron universe and joins both endpoints. It then sums all regional entries for each directed pair in integer arithmetic. Counts here describe these exact imports.</p>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>Quantity</th>
+<th style="text-align:right">MaleCNS v1.0</th>
+<th style="text-align:right">FlyWire v783</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Neuron slots per worker</td>
+<td style="text-align:right">166,700</td>
+<td style="text-align:right">139,255</td>
+</tr>
+<tr>
+<td>With at least one incident connection</td>
+<td style="text-align:right">166,483</td>
+<td style="text-align:right">138,639</td>
+</tr>
+<tr>
+<td>Distinct directed pairs</td>
+<td style="text-align:right">25,582,938</td>
+<td style="text-align:right">15,091,983</td>
+</tr>
+<tr>
+<td>Summed synaptic counts</td>
+<td style="text-align:right">124,177,617</td>
+<td style="text-align:right">54,492,922</td>
+</tr>
+<tr>
+<td>Self-connected pairs</td>
+<td style="text-align:right">101</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>Shared matrix in MiB</td>
+<td style="text-align:right">195.82</td>
+<td style="text-align:right">115.67</td>
+</tr>
+<tr>
+<td>Pairs with at least five contacts</td>
+<td style="text-align:right">6,242,118</td>
+<td style="text-align:right">2,700,513</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Read the totals correctly</h3>
+<p><strong>MaleCNS.</strong> The 211,577 annotation rows include entries outside the neuron selection. Follow the <a href="https://doi.org/10.1016/j.cell.2026.08.015">paper's</a> superclass criterion. Selecting only “Traced” gives 165,122 rows instead. The full incident count agrees with the paper. At five contacts this import gives 165,836 incident cells versus 165,536 in the text. Leave that difference open and use all pairs by default.</p>
+<p><strong>FlyWire.</strong> Left-join <a href="https://github.com/flyconnectome/flywire_annotations/releases/tag/v3.2.0">v3.2.0 labels</a> onto the 139,255 source IDs. Fourteen lack a label row. Seven label IDs are outside the graph. The 16,847,997 regional rows become 15,091,983 directed pairs. A second signed v783 table reproduced every absolute pair count, yet 186,441 pair signs differed from a simple top-transmitter rule.</p>
+<p><strong>Release discipline.</strong> Save the raw count matrix separately from model weights. Retain isolated neurons, self-edges, uncertainty and provenance. Never pass the long FlyWire IDs through floating point or JavaScript numbers. Use decimal strings at the UI boundary. Keep inputs separate pending review of the <a href="https://zenodo.org/records/10676866">record</a>, <a href="https://flywire.ai/guidelines">broader terms</a> and label rights.</p>
+</article><article class="" id="p11"><div class="mark">Neural model<b>11 / 25</b></div><h2>One nervous system per worker</h2><p>The worker's neural network must sit in the causal path between sensing and action. The renderer and experimenter may inspect the entire world. The worker may inspect only its own sensory input, internal state and previous activity.</p>
+<h3>The data boundary</h3>
+<ul>
+<li><strong>Shared and immutable</strong> — one specimen's ID map, cell classes, synaptic counts, topology and fitted type parameters. Every worker runs the entire selected graph. This makes one measured wiring diagram reusable across many independent brains.</li>
+<li><strong>Private</strong> — activity, adaptation, optional synaptic traces, random stream, crop load, energy, pose, velocity, contact history and sensory delays. Two workers never share learned state. Randomize state within documented bounds, keeping the recorded anatomy fixed.</li>
+<li><strong>Observable locally</strong> — left and right chemical samples, food taste on contact, touch, nearby light or landmark bearings, body rotation and self-motion cues, crop stretch and effects of local unloading. A reward signal may reflect a worker's own intake or transfer.</li>
+<li><strong>Hidden</strong> — global pose, nest vector, obstacle map, source index, unsensed quality, future changes, total colony demand, role labels, best path and all other workers' neural state.</li>
+</ul>
+<h3>A clocked exchange</h3>
+<ol>
+<li>Read the same world snapshot for every worker. Transform antenna offsets by body pose in the world engine. Encode samples into named sensory cells.</li>
+<li>Advance all private neural states. Decode a small, fixed list of neural outputs into forward effort, yaw, feeding, release and marking propensity.</li>
+<li>Integrate tentative motion, resolve collisions and resource conflicts, and collect deposits and transfers. Apply a simultaneous commit so index order cannot give the first worker privileged information.</li>
+<li>Update physical fields and sample telemetry. New marks become visible at the next sensing boundary. Checkpoint with random stream counters, clock and pending events.</li>
+</ol>
+<p><strong>Proof of independence</strong> — duplicate the sensory history, permute worker columns, and intervene on exactly one worker in an isolated world. Identical histories should produce matching states. Other workers can react to an intervention only through a permitted physical change.</p>
+</article><article class="compact" id="p12"><div class="mark">Neural model<b>12 / 25</b></div><h2>How to get from odor to action</h2><p>This is a candidate interface specification. A cell label identifies a place to test a signal. It does not specify the gain, physiological sign or natural firing pattern.</p>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Proposed interface and test</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Smell</td>
+<td>Drive left and right ORN_DM1 groups separately. MaleCNS has 35 and 39. Check DM1 projection neurons, timing and side reversals. <a href="https://doi.org/10.1038/nature07983">Fly attraction</a> and <a href="https://doi.org/10.1038/nature11747">lateralization</a> motivate this probe. Map ant trail and food odors to separate candidate ensembles later.</td>
+</tr>
+<tr>
+<td>Taste and feeding</td>
+<td>Start with LB3c, LB3a and LB1a–d for putative sugar, water and bitter input. Inspect both MN9 cells as proboscis motor proxies. Only physical food contact permits intake. A motor spike alone creates no food.</td>
+</tr>
+<tr>
+<td>Heading</td>
+<td>Test 46 EPG cells, PEN, PEG and Δ7 populations against rotating cues and darkness. Establish anatomical angular order from compartment annotations. <a href="https://doi.org/10.7554/eLife.66039">Central complex evidence</a> motivates a persistent heading signal.</td>
+</tr>
+<tr>
+<td>Travel and goals</td>
+<td>Test PFNd, PFNv and hΔB during sideways motion. Compare FC2 and PFL responses to a goal offset. <a href="https://doi.org/10.1038/s41586-021-04067-0">Travel direction</a> alone cannot store the distance home.</td>
+</tr>
+<tr>
+<td>Movement</td>
+<td>Probe PFL3, DNa02, DNg13 and the 381 candidate leg motor neurons. Check sign by intervention, turning and left–right reflection. Review <a href="https://doi.org/10.1038/s41586-024-07039-2">steering</a> and <a href="https://doi.org/10.1016/j.cell.2024.08.033">walking control</a>.</td>
+</tr>
+<tr>
+<td>Recruitment</td>
+<td>No ant gland is identified in the fly data. Test a bounded, memoryless marking output from a small documented set of motor or modulatory neurons. Record it as an engineered interface. A direct quality-to-deposit rule is a comparison model only.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Version trap</strong> — The historical <a href="https://github.com/philshiu/Drosophila_brain_model">example</a> stimulates 21 IDs. In v783, one is absent and only nine are now LB3c. Five are LB3d. Use historical IDs for replay and <a href="https://github.com/flyconnectome/flywire_annotations/releases/tag/v3.2.0">current modality labels</a> for new tests.</p>
+</article><article class="" id="p13"><div class="mark">Neural model<b>13 / 25</b></div><h2>Two models with different jobs</h2><h3>Fast graph recurrence</h3>
+<p>For each directed count from cell j to i, the test weight is the presynaptic sign times that count divided by total incoming count to i, with a denominator floor of one. Use compressed sparse rows with postsynaptic targets as rows, and a dense array with contiguous worker columns.</p>
+<p><code>X_next = 0.5 X + 0.5 tanh(0.9 W X + U)</code></p>
+<p>Here X is signed activity relative to a baseline. U contains only external inputs. The stress test treats GABA, histamine and glutamate as negative and the rest as positive. This is a reproducible speed test. Receptor-specific effects, cotransmission, electrical coupling and delayed modulation are uncertain. Keep a confidence table and test alternative signs.</p>
+<p><strong>A mathematical limit matters.</strong> The absolute row sums of W are at most one. For the same future drive, the maximum difference between two private states is at most 95% of the previous difference after each step. This network eventually forgets heading and goals. Do not ship it unchanged as the navigation model.</p>
+<h3>Candidate for sustained behavior</h3>
+<p>Preserve every measured edge. Add type-specific time constants, resting activity, gain, adaptation and bounded compartment-specific modulation. Allow calibrated recurrent gain in the heading circuit so persistent activity becomes possible. Check drift, spontaneous firing, saturation and perturbation recovery. Do not fix failure by injecting a correct home vector.</p>
+<p>Use a separate leaky integrate-and-fire model for time-resolved circuit checks. Compare pulse response, latency, sign, recovery and losses after a specific intervention. <a href="https://doi.org/10.1038/s41593-025-02080-4">Connectivity alone underdetermines dynamics</a>. A high-throughput rate model earns a biological interpretation only after independent tests.</p>
+<p><strong>Clock choice</strong> — The trials used a nominal 10 ms rate step. Fit physical time constants first. Compare 5, 10 and 20 ms integration and explicitly test whether coarser sensing changes outcomes. If it does, accept slower simulated time.</p>
+</article><article class="" id="p14"><div class="mark">Neural model<b>14 / 25</b></div><h2>A strong software check and a failed transfer</h2><p>The independent C++ solver reproduced <strong>614,325 of 614,325 downstream spikes</strong>, with zero extras, across two archived stimulus conditions and 30 one-second trials each. It used the original 21 sensory spike trains, the signed v630 graph and published model constants. All other cell identities and 0.1 ms spike times were predicted.</p>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>Archived example</th>
+<th style="text-align:right">Sensory spikes supplied</th>
+<th style="text-align:right">Downstream matches</th>
+<th style="text-align:right">Median CPU time per trial</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lower input</td>
+<td style="text-align:right">62,359</td>
+<td style="text-align:right">226,714</td>
+<td style="text-align:right">22.87 ms</td>
+</tr>
+<tr>
+<td>Higher input</td>
+<td style="text-align:right">123,955</td>
+<td style="text-align:right">387,611</td>
+<td style="text-align:right">42.39 ms</td>
+</tr>
+</tbody>
+</table></div>
+<p>This is conditional replay of <a href="https://doi.org/10.1038/s41586-024-07763-9">Shiu et al.'s computer model</a>. It does not validate the sensory generator or reproduce an animal's recordings. The implementation analytically advances resting periods between events, preserving the threshold grid, 1.8 ms delay and 2.2 ms refractory period.</p>
+<h3>Why the spiking engine stays separate</h3>
+<p>Under new artificial drive, a second of FlyWire v783 activity took about 23 ms for 100 Hz sugar input but 2.50 seconds for unilateral 200 Hz DM1 input. MaleCNS took about 3.05 and 7.87 seconds respectively. These are single-worker CPU medians for different populations. Silent-network speed cannot be extrapolated to a navigating colony.</p>
+<p>Two odor classes activated nearly identical Kenyon cell sets in the unadjusted spiking models. Their mean pairwise Jaccard overlap was 1.00 for MaleCNS and about 0.98 for FlyWire. A targeted attenuation of positive local antennal-lobe outputs reduced overlap, but substantial late activity remained in MaleCNS.</p>
+<p><strong>Decision</strong> — Keep replay as a regression test. Treat persistent post-odor firing as an unresolved model issue. Compare the <a href="https://arxiv.org/abs/2610.33881">published BANC hypothesis</a> across graphs, with measured odor tuning, spontaneous activity and held-out stimuli. Do not tune a gain solely to make simulation cheaper.</p>
+</article><article class="compact" id="p15"><div class="mark">Neural model<b>15 / 25</b></div><h2>Following a trail is too easy a test</h2><p>The pilot placed 32 workers near an existing sinusoidal odor ridge. Each sampled two points in front of its body and moved at 17.7 mm/s for six nominal seconds. Only the simulator could see the ridge equation. Workers did not communicate, create the trail or find food.</p>
+<p>A ridge regression learned a linear readout of eight descending cells using 64 synthetic pairs of concentrations. Its teaching signal was normalized left–right contrast. It saw no trajectories. A separate set of 64 pairs checked static response. Success required at least 80% of samples within 4 mm of the ridge and 80% forward progress.</p>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>Controller</th>
+<th style="text-align:right">MaleCNS successes</th>
+<th style="text-align:right">FlyWire successes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Local contrast directly</td>
+<td style="text-align:right">32 / 32</td>
+<td style="text-align:right">32 / 32</td>
+</tr>
+<tr>
+<td>Sensory input disconnected</td>
+<td style="text-align:right">0 / 32</td>
+<td style="text-align:right">0 / 32</td>
+</tr>
+<tr>
+<td>Uncalibrated DNa02 difference with fitted gain</td>
+<td style="text-align:right">0 / 32</td>
+<td style="text-align:right">0 / 32</td>
+</tr>
+<tr>
+<td>Calibrated neural readout</td>
+<td style="text-align:right">32 / 32</td>
+<td style="text-align:right">32 / 32</td>
+</tr>
+<tr>
+<td>Rewired graph, original readout</td>
+<td style="text-align:right">0 / 32</td>
+<td style="text-align:right">0 / 32</td>
+</tr>
+<tr>
+<td>Rewired graph, refitted readout</td>
+<td style="text-align:right">32 / 32</td>
+<td style="text-align:right">32 / 32</td>
+</tr>
+</tbody>
+</table></div>
+<p>The null shuffles partners within sign and count classes. It preserves weighted sums and edge multiplicity before parallel edges merge. All ten refitted rewires per graph passed both courses with all 32 starts, including an unfamiliar ridge with 5% relative output noise.</p>
+<p><strong>Interpretation</strong> — Breaking a fitted decoder shows it depends on its inputs. An equally trained scrambled graph solving the same task shows the task does not establish special value for the recorded wiring. The fitted MaleCNS readout also used very large gains. Fixed absolute noise of just 0.000001 model units raised expected static error from 0.067 to 0.668.</p>
+<p>Move next to cue loss, delayed choice, learned reversal and targeted lesions. Require equal training budgets and independent transfer tests.</p>
+</article><article class="" id="p16"><div class="mark">Colony behavior<b>16 / 25</b></div><h2>How collective paths should form</h2><p>Use continuous positions in millimetres and angles in radians. A worker samples recent chemical history, follows or leaves a local gradient, responds to touch and can learn. A productive short route can gain more returning markers per minute. This is how distance can matter without being given to the brain.</p>
+<h3>Chemical field</h3>
+<p>Start with a nonnegative surface field on a 1 mm grid. Deposit along the swept path, weighted by a normalized footprint. Use a mass per marking event and event probability <code>1 − exp(−rate × dt)</code>. If calibration gives marks per millimetre, use distance in place of time. This prevents a frame-rate change from doubling the trail.</p>
+<p><code>P_next = decay(P) + sum(new deposits)</code></p>
+<p>Implement exponential decay using half-life h with factor <code>2^(−dt/h)</code>. Compare no decay and 30-minute decay scenarios, then bracket the sensitivity. <a href="https://doi.org/10.1371/journal.pcbi.1002592">Perna et al.</a> inferred fields from past traffic. The true deposit amount, receptor sensitivity and lifetime are confounded. Fix a signal unit before fitting. Separate persistent exploration and short-lived recruitment only if one field fails a held-out test.</p>
+<p>Use zero diffusion for the first surface model. Walls block interpolation and deposition across compartments. For an optional spreading field, implement conservative no-flux boundary faces and substep until <code>D × dt / dx² ≤ 1/4</code> for a 2D explicit five-point stencil. Test grid sizes of 0.5, 1 and 2 mm. Treat airborne food odor as a separate field.</p>
+<h3>Movement and controls</h3>
+<p>For the analytical baseline, yaw follows <code>(L − R) / (k + L + R)</code> with a finite gain, persistence and correlated turning noise. The neural worker receives L and R separately. Clamp acceleration and yaw, integrate swept body motion and resolve contacts locally. Allow pauses, reversals and trail loss. Measure natural straight-ahead bias at clean forks. Shortest-path solvers belong only in the offline scorer.</p>
+</article><article class="" id="p17"><div class="mark">Colony behavior<b>17 / 25</b></div><h2>How workers remember and return</h2><p><strong>A symmetric stripe of pheromone has no arrow.</strong> A worker on it cannot infer the nest direction from its intensity alone. A hidden lookup of the shortest route back would solve the central scientific problem outside the worker.</p>
+<h3>Build orientation in stages</h3>
+<ol>
+<li><strong>First corridor.</strong> Permit a turn at a food contact through the neural response to taste and crop filling. Test turning and heading persistence on a narrow unbranched path. Do not flip the heading by 180 degrees in code.</li>
+<li><strong>Local compass.</strong> Supply body rotation, optic flow and a noisy egocentric landmark or sky cue. The worker receives a bearing it could sense. Remove it in darkness. Test a localized EPG activity peak that follows cue rotation and moves with self-motion when the cue disappears.</li>
+<li><strong>Home estimate.</strong> Compare an explicit noisy displacement integrator as a baseline with a neural hypothesis. On the measured graph, accumulate movement-dependent activity in a candidate set of recurrent or slow cellular traces, convert the return goal to steering through the central complex and reset from local nest cues. Reject any implementation that reads the true nest offset.</li>
+<li><strong>Experience.</strong> Use familiar views and previously rewarded smells to supplement the home estimate. Test displacement away from the trail, rotated landmarks, misleading scent, rewarded-side reversal and novel layouts. Predict the search center and its uncertainty.</li>
+</ol>
+<h3>Constrained learning</h3>
+<p>The primary graph contains <strong>61,210</strong> observed Kenyon-cell to mushroom-body-output-cell pairs. Give only a selected, anatomically supported subset private plastic changes. Maintain a decaying eligibility trace from presynaptic activity and postsynaptic context. Modulate bounded weight changes by compartment-specific reinforcement. Preserve the edge mask and tested sign constraints.</p>
+<p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4674068/">Fly learning</a> and <a href="https://pubmed.ncbi.nlm.nih.gov/32707069/">ant visual navigation</a> motivate this experiment. They do not specify a complete appetitive learning law. Compare no learning, paired reinforcement, unpaired reinforcement and targeted plasticity removal. Require memory to survive a blank interval and remain private to the trained worker.</p>
+</article><article class="" id="p18"><div class="mark">Colony behavior<b>18 / 25</b></div><h2>Resources, labor and negative feedback</h2><p>Treat allocation as three observables. <strong>Who occupies the feeders, how workers spend time, and how much sugar reaches the nest</strong> can give different answers.</p>
+<h3>A conserved ledger</h3>
+<p>Keep volume and sugar amount in each crop and inventory. With volume in microlitres and concentration in mol/L, their product gives micromoles of sucrose. On accepted contact, debit the feeder and credit the crop once. Mixed loads retain total solute and volume. At unloading, debit the sender before crediting a recipient or store. Log consumption separately. For inexhaustible feeders, record refills as external inputs.</p>
+<p><code>initial + added = sources + crops + stored + consumed + lost</code></p>
+<p>Use integer accounting units or track rounding explicitly. Fail on negative balances, double transfers or unexplained mass. Limit intake by free capacity, contact time, available slots, remaining stock and neural feeding command. Reconcile simultaneous claims fairly with per-event random keys independent of iteration order.</p>
+<h3>A local feedback loop</h3>
+<p>Loaded workers can return, mark and encounter nestmates. Compare fixed unloading time with local, capacity-limited exchange. When nearby receivers are full, slow unloading may reduce departures. This transfer hypothesis comes from <a href="https://doi.org/10.7554/eLife.31730">Camponotus work</a>. Test it separately from <a href="https://doi.org/10.1017/S0007485316000201">Argentine ant feeding behavior</a>. Never broadcast a hunger score to the colony.</p>
+<p>Record scouting, trail use, feeding, loaded return, transfer and inactivity as observer classifications after the fact. Estimate worker-seconds per state, trip distributions, switching, inequality of workload, delivered sugar per worker-hour, recruitment latency, waste and queue length. Fixed roles would prejudge the answer.</p>
+<p><strong>Perturbations</strong> — Exhaust a source, alter its quality without moving it, add a more profitable route, remove markers, restrict access or vary receiver capacity. Compare time to switch, delivered sugar lost during adjustment, recovery and hysteresis. Add brood care or construction only after food flows balance and task-specific observations exist.</p>
+</article><article class="compact" id="p19"><div class="mark">Colony behavior<b>19 / 25</b></div><h2>Calibration from real ant observations</h2><p>I processed untreated control data from two independent study designs. These measurements set plausible starting ranges. They are exploratory summaries using the filters below. They do not supply a fit to either the Y-maze or changing-feeder experiments.</p>
+<h3>Movement</h3>
+<p>The <a href="https://doi.org/10.5281/zenodo.10894114">archived trajectories and metadata</a> cover 46 control ants, four donor IDs and 184 recorded visits in the selected subset. One track was missing. Using 0.4-second windows, a 0.95 tracking-confidence threshold, approximate planar calibration, and exclusions for gaps, jumps and edge or feeder proximity retained 31,173 of 169,292 candidate windows.</p>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>Statistic</th>
+<th style="text-align:right">Median across ants</th>
+<th style="text-align:right">Middle half</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Within-ant median displacement speed</td>
+<td style="text-align:right">17.68 mm/s</td>
+<td style="text-align:right">15.03–21.04</td>
+</tr>
+<tr>
+<td>Absolute direction change during movement</td>
+<td style="text-align:right">21.18°</td>
+<td style="text-align:right">19.43–23.44°</td>
+</tr>
+<tr>
+<td>Within-ant median drinking duration</td>
+<td style="text-align:right">72.0 s</td>
+<td style="text-align:right">60.13–81.25</td>
+</tr>
+</tbody>
+</table></div>
+<p>For turns require at least 4 mm displacement in each adjacent window. Tightening confidence to 0.975 lowered the speed summary to 13.24 mm/s. Fit a distribution and repeat with alternative filters. The confidence filter changes which behavior is visible.</p>
+<h3>Colony activity</h3>
+<p>A <a href="https://doi.org/10.5281/zenodo.12073128">different control dataset</a> yielded nine colony fragments and 129,310 paired observations. Median combined feeder occupancy across fragment averages was 21.3 in minutes 10–20, 45.2 in minutes 50–60 and 3.7 in minutes 220–230. The median absolute manual comparison difference was one ant over 180 comparisons. Keep a sensitivity run excluding fragment F because of a recorded disturbance.</p>
+<p>Hold out whole donor groups or fragments, keeping repeated visits together. The number of video windows is not the independent sample size. Use this time series to test rise and decline. Do not fit one universal clock for every apparatus.</p>
+<div class="chart"><svg viewBox="0 0 720 172" width="720" height="172" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Median combined feeder occupancy across nine control fragments with interquartile band."><path d="M50 139.0H695" stroke="#bccfca"/><text x="12" y="144.0" font-size="15" fill="#2c5550">0</text><path d="M50 99.75H695" stroke="#bccfca"/><text x="12" y="104.75" font-size="15" fill="#2c5550">25</text><path d="M50 60.5H695" stroke="#bccfca"/><text x="12" y="65.5" font-size="15" fill="#2c5550">50</text><path d="M50 21.25H695" stroke="#bccfca"/><text x="12" y="26.25" font-size="15" fill="#2c5550">75</text><polygon points="57.0,110.5 86.8,85.9 116.5,78.0 146.3,73.7 176.0,86.6 205.8,93.3 235.6,99.2 265.3,105.3 295.1,108.2 324.9,114.0 354.6,122.2 384.4,121.8 414.1,124.7 443.9,125.4 473.7,128.5 503.4,130.3 533.2,131.5 563.0,132.5 592.7,132.6 622.5,133.1 652.2,132.6 682.0,134.5 682.0,128.0 652.2,125.8 622.5,126.3 592.7,126.8 563.0,117.5 533.2,121.9 503.4,117.4 473.7,116.0 443.9,112.0 414.1,104.6 384.4,101.0 354.6,97.9 324.9,88.5 295.1,78.2 265.3,69.5 235.6,69.4 205.8,61.9 176.0,53.6 146.3,49.9 116.5,43.2 86.8,45.2 57.0,65.8" fill="#c6e2d6" fill-opacity="0.84"/><polyline points="57.0,105.5 86.8,81.4 116.5,69.5 146.3,68.3 176.0,68.0 205.8,74.3 235.6,78.3 265.3,79.8 295.1,84.7 324.9,94.9 354.6,103.2 384.4,109.2 414.1,107.9 443.9,115.6 473.7,117.6 503.4,121.8 533.2,123.8 563.0,126.6 592.7,128.5 622.5,131.3 652.2,130.5 682.0,133.2" stroke="#006a56" stroke-width="3" fill="none"/><circle cx="57.0" cy="105.5249781" r="3" fill="#006a56"/><text x="57.0" y="162" text-anchor="middle" fill="#244943" font-size="14">10</text><circle cx="86.76190476190476" cy="81.40977810000001" r="3" fill="#006a56"/><circle cx="116.52380952380952" cy="69.47517189999999" r="3" fill="#006a56"/><circle cx="146.28571428571428" cy="68.2819719" r="3" fill="#006a56"/><circle cx="176.04761904761904" cy="68.02815" r="3" fill="#006a56"/><text x="176.04761904761904" y="162" text-anchor="middle" fill="#244943" font-size="14">50</text><circle cx="205.8095238095238" cy="74.2793719" r="3" fill="#006a56"/><circle cx="235.57142857142858" cy="78.29857189999998" r="3" fill="#006a56"/><circle cx="265.33333333333337" cy="79.7769781" r="3" fill="#006a56"/><circle cx="295.0952380952381" cy="84.7251" r="3" fill="#006a56"/><text x="295.0952380952381" y="162" text-anchor="middle" fill="#244943" font-size="14">90</text><circle cx="324.85714285714283" cy="94.85945000000001" r="3" fill="#006a56"/><circle cx="354.6190476190476" cy="103.1673719" r="3" fill="#006a56"/><circle cx="384.3809523809524" cy="109.1883219" r="3" fill="#006a56"/><circle cx="414.14285714285717" cy="107.88782810000001" r="3" fill="#006a56"/><text x="414.14285714285717" y="162" text-anchor="middle" fill="#244943" font-size="14">130</text><circle cx="443.9047619047619" cy="115.64625" r="3" fill="#006a56"/><circle cx="473.6666666666667" cy="117.57735" r="3" fill="#006a56"/><circle cx="503.42857142857144" cy="121.81897190000001" r="3" fill="#006a56"/><circle cx="533.1904761904761" cy="123.79455" r="3" fill="#006a56"/><text x="533.1904761904761" y="162" text-anchor="middle" fill="#244943" font-size="14">170</text><circle cx="562.952380952381" cy="126.6153219" r="3" fill="#006a56"/><circle cx="592.7142857142857" cy="128.4600719" r="3" fill="#006a56"/><circle cx="622.4761904761905" cy="131.3436281" r="3" fill="#006a56"/><circle cx="652.2380952380952" cy="130.4932219" r="3" fill="#006a56"/><text x="652.2380952380952" y="162" text-anchor="middle" fill="#244943" font-size="14">210</text><circle cx="682.0" cy="133.2250219" r="3" fill="#006a56"/><text x="682.0" y="162" text-anchor="middle" fill="#244943" font-size="14">220</text></svg></div><p class="caption">Feeding ants by start minute of each 10-minute bin. The line shows the median across fragments and the shaded area shows the middle half.</p></article><article class="compact" id="p20"><div class="mark">Validation<b>20 / 25</b></div><h2>A ladder of behavioral tests</h2><p>Fit only upstream mechanisms before moving to the next level. Preserve the original apparatus, sampling frequency and denominators. A model can reproduce a colony average for the wrong reason.</p>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Perturbation and observation</th>
+<th>Failure signal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Individual motion</td>
+<td>Measure displacement and turning every 0.4 s, at edges and away from them. Compare <a href="https://doi.org/10.1371/journal.pcbi.1002592">relative trail contrast</a> at different absolute strengths.</td>
+<td>Instantaneous perfect turns, constant speed everywhere or no loss of a faint trail.</td>
+</tr>
+<tr>
+<td>Clean fork</td>
+<td>Mirror 30° and 120° branches without markings. <a href="https://doi.org/10.1007/s00265-009-0741-6">Garnier et al.</a> observed 126 versus 66 choices.</td>
+<td>Side bias that survives reflection, or no geometric preference.</td>
+</tr>
+<tr>
+<td>Double bridge</td>
+<td>Test equal branches, unequal branches and introduction of a <a href="https://doi.org/10.1007/BF00462870">late shortcut</a>. Record trajectories and asymmetry across seeds.</td>
+<td>One fixed side always wins or every worker finds a new shortcut immediately.</td>
+</tr>
+<tr>
+<td>Recruitment</td>
+<td>In a separate <a href="https://doi.org/10.1016/j.anbehav.2012.09.036">100-worker marking study</a>, time starts at first discovery. Score entry and exit of a 5 cm window.</td>
+<td>A timer hard-codes early and late behavior.</td>
+</tr>
+<tr>
+<td>Congestion</td>
+<td>Vary bridge width, density and feeding slots separately. Compare <a href="https://doi.org/10.7554/eLife.48945">flux, speed and occupancy</a>.</td>
+<td>A contact solver creates artificial gridlock or permits bodies to pass through each other.</td>
+</tr>
+<tr>
+<td>Detour</td>
+<td>Block a well-used route. Vary prior maze exposure and group size as in <a href="https://doi.org/10.1242/jeb.048173">Reid et al.</a>.</td>
+<td>Route resets, remote knowledge of blockage, or no exploration after failure.</td>
+</tr>
+</tbody>
+</table></div>
+<p>In the marking study's first 20 minutes, nestbound U-turns were 57/177 on the rich arm and 15/92 on the poorer arm. Later they were 96/687 and 17/194. Count same-end exits consistently. Compare marking likelihood and the number of marks including non-markers. Gaster contacts are a proxy. The desired change must emerge without a stage switch in the controller.</p>
+</article><article class="" id="p21"><div class="mark">Validation<b>21 / 25</b></div><h2>The large experiment to earn</h2><p><a href="https://doi.org/10.1242/jeb.144238">Latty et al. (2017)</a> provide a demanding joint test of navigation, labor allocation and changing trail networks. About 1,000 ants per fragment had three hours to follow a moving advantage. Brood and queens were present. The first 50-worker model cannot be assumed to reproduce that colony state.</p>
+<h3>Recreate the observation process</h3>
+<p>Use a circular arena 750 mm across with central nest access. Put three feeders 300 mm from the nest, separated by about 520 mm in the sparse condition or 100 mm in the cluster. Use 120° spacing for the sparse case. For the cluster, adjacent 100 mm chords are a working approximation pending geometry verification. Run sensitivity to that interpretation.</p>
+<p>Randomly assign one 1 M feeder and two 0.5 M feeders. Change quality at 60 and 120 minutes so each location is rich once. Keep trails and private memories. Sample every 10 minutes and score each hour just before a change. The study used 15 clustered and 14 sparse fragments.</p>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>Published pattern</th>
+<th>Model observation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rich share above one third each hour in both layouts</td>
+<td>Feeding ants at rich source divided by total feeding at the three sources</td>
+</tr>
+<tr>
+<td>Mean combined feeder counts 55.3, 39.4, 36.6</td>
+<td>Total occupancy, independent of relative share</td>
+</tr>
+<tr>
+<td>Mean total trails 4.2, 2.4, 1.8</td>
+<td>Complete plus partial trails rooted at the nest</td>
+</tr>
+<tr>
+<td>1.3 versus 0.83 trails and 1.5 versus 0.9 routes</td>
+<td>Rich versus lower quality, allowing routes through another feeder</td>
+</tr>
+</tbody>
+</table></div>
+<p>Composite 20 occupancy snapshots at 30-second intervals over each final ten minutes. Dilate the ant silhouettes by about 4 mm, find connected components and score branches blind to quality. Inspect original silhouettes for widths. A heatmap of the latent chemical field is a different observable.</p>
+<p>The <a href="https://doi.org/10.5061/dryad.t21kq">Dryad record</a> was located but its workbook required authenticated access here. The numbers above are published summaries. Defer raw-data confidence intervals and exact time-course fits until the workbook can be verified.</p>
+</article><article class="" id="p22"><div class="mark">Validation<b>22 / 25</b></div><h2>Fit mechanisms before scaling</h2><h3>Training order</h3>
+<ol>
+<li><strong>Calibrate the interface.</strong> Establish sensory range, delay, saturation and adaptation. Test suppression and laterality with held-out stimuli. Fit a small regularized linear readout only to independently specified motor measurements or clearly labeled synthetic targets. Record its input neurons and coefficients.</li>
+<li><strong>Fit dynamics.</strong> Use type-shared gains and time constants. Constrain sign hypotheses and fit sparse responses, recovery and multiple interventions jointly. Use short windows and a CPU reference. Validate any approximate gradients numerically. A <a href="https://doi.org/10.1038/s41586-024-07939-3">fly visual-system model</a> provides precedent for this strategy in a different circuit.</li>
+<li><strong>Fit individual behavior.</strong> Use a limited design of experiments over sensor reach, angular persistence, reaction delay and mark probability. Optimize robust distances to speed, turns, pauses and observed marking curves. Compare retained parameter sets, including degeneracies such as release amount versus sensitivity.</li>
+<li><strong>Freeze before collective evaluation.</strong> Reserve the 50-worker endpoint, delayed shortcut and changing-quality study for evaluation. Log every look at the holdout. After tuning on a failure, retire that test to development and obtain fresh validation.</li>
+</ol>
+<h3>What would support an anatomical claim?</h3>
+<p>Compare identical observations and action bounds for a local analytical rule, a compact recurrent controller, the intact graph, frozen-readout rewires, equally retrained rewires and a no-feedback motor replay. Match rewires for degree, strength, sign and, in a stricter family, brain region. Include selective and size-matched random lesions.</p>
+<p>Prespecify a small set of primary outcomes and a minimum meaningful difference. Require a reproducible advantage on unfamiliar scenarios and selective predicted changes after perturbations. If equally trained rewires do just as well, the simulator still uses real anatomy. Report the lack of evidence that this anatomy explains the success.</p>
+<p>Use independent colony seeds as evaluation units, paired across interventions. Start with ten pilot seeds to estimate variation, then set the confirmatory sample size from precision and power. Bootstrap colonies or donor groups, never individual frames. Report failure probability, effect sizes and intervals as well as medians.</p>
+</article><article class="" id="p23"><div class="mark">Delivery<b>23 / 25</b></div><h2>Software components and reproducibility</h2><div class="tablebox"><table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Contract and acceptance check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Importer</td>
+<td>Emit immutable ID arrays, exact integer CSR, cell metadata, release identifiers, checksums and data terms. Reject duplicate keys, overflow, unknown schemas, missing endpoints outside the declared selection and unexpected count changes.</td>
+</tr>
+<tr>
+<td>Brain runtime</td>
+<td>Accept only a typed sensory batch and private state. Return a bounded actuator batch, new state and optional probes. Support lesion masks, fixed graph permutations and a reference backend.</td>
+</tr>
+<tr>
+<td>World engine</td>
+<td>Own geometry, sensory sampling, body dynamics, collision resolution, local encounters, pheromone and accounting. Treat world truth as inaccessible to the controller.</td>
+</tr>
+<tr>
+<td>Experiment runner</td>
+<td>Load a versioned scenario, seed and intervention schedule. Run without the UI, pause, restore, fork a control run and export a complete manifest.</td>
+</tr>
+<tr>
+<td>Observer and viewer</td>
+<td>Derive roles and measures after execution. Show the recorded worker, its two sampled concentrations, selected cell activity, actions, crop and loaded path. Toggle inferred trails separately from the hidden simulated field.</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Files per run</h3>
+<p>A manifest contains graph and layout hashes, git revision or source archive digest, parameter file hash, backend, hardware, precision, timestep, random keys, intervention schedule and output hashes. Keep paths relative and reject a checkpoint from a different graph or ordering.</p>
+<p>Store event rows keyed by run, tick, worker and event ID, with typed details for transfers, contacts, decisions and intervention history. Frame records contain pose, speed, crop, action and optional sensory samples. Probe rows join original neuron IDs to activity at selected ticks. Persist checkpoints including both slow and fast state, pending delay queues, field decay times and learning traces.</p>
+<p><strong>Release gates</strong> — One silent input remains silent in the zero-baseline test. Duplicate columns and permuted workers agree. A resumed run matches uninterrupted execution under deterministic settings. Food and signal accounting reconcile. No agent can read an unobserved feeder switch. A tenfold change in viewer speed leaves simulation outputs unchanged.</p>
+</article><article class="compact" id="p24"><div class="mark">Delivery<b>24 / 25</b></div><h2>Implementation roadmap</h2><p>These estimates assume one experienced simulation engineer working full-time, with periodic review by someone familiar with insect neurobiology. They describe engineering effort. Experimental work can fail and require redesign. Scheduled compute is additional.</p>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>Stage</th>
+<th style="text-align:right">Effort</th>
+<th>Deliverable and release gate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Data and runtime</td>
+<td style="text-align:right">1–2 weeks</td>
+<td>Clean rebuild of both graphs. Freeze manifests. Run isolation, replay and CPU/GPU parity tests in continuous integration.</td>
+</tr>
+<tr>
+<td>2. World and observers</td>
+<td style="text-align:right">2–3 weeks</td>
+<td>Fixed-step 2D world, resource ledger and explicit comparison controller. Match tracking summaries and clean-fork behavior within predeclared tolerances.</td>
+</tr>
+<tr>
+<td>3. One worker</td>
+<td style="text-align:right">3–5 weeks</td>
+<td>Stable sensory responses, selective interventions, heading retention, local feeding and return in unseen corridors. No hidden path or role controller.</td>
+</tr>
+<tr>
+<td>4. Recruitment</td>
+<td style="text-align:right">2–4 weeks</td>
+<td>Eight then 32 workers. Discover, mark, recruit, deliver and abandon depleted food. Pass equal-side, mirror, disconnected-input and blockage tests.</td>
+</tr>
+<tr>
+<td>5. First study</td>
+<td style="text-align:right">2–3 weeks</td>
+<td>Freeze the 50-worker study, then measure outcomes, resource balance, latency and variation across seeds. Publish failures along with successful runs.</td>
+</tr>
+<tr>
+<td>6. Scale decision</td>
+<td style="text-align:right">2–4 weeks</td>
+<td>Compare scientific value and cost at 128 and 1,000 workers. Run a short stress test before committing to a full switching study.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Allow <strong>10–17 engineer-weeks</strong> through the first study, before additional validation and scale-up. A full multi-hour scientific campaign can take longer. The first useful deliverable is a single worker whose activity can be inspected and whose turning or feeding changes in the predicted direction after an intervention.</p>
+<h3>Stop or redirect</h3>
+<p>If calibrated dynamics cannot handle a gap in odor, prioritize single-worker memory. If controls solve every test, retain the empirical graph but narrow biological claims. If compute is the only blocker, reduce the number of simultaneous replicates, speed up execution or accept slower simulated time. Changing the anatomy or clock silently would invalidate comparisons.</p>
+</article><article class="" id="p25"><div class="mark">Delivery<b>25 / 25</b></div><h2>First ten engineering days</h2><div class="tablebox"><table>
+<thead>
+<tr>
+<th>Days</th>
+<th>Work and evidence to keep</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1–2</td>
+<td>Turn the importer and placement code into a graph package. Pin ID maps and versioned metadata. Run a clean build and reproduce exact counts and the v630 archived spike replay.</td>
+</tr>
+<tr>
+<td>3–4</td>
+<td>Port the tested rate backend to a C++ library with a Python binding. Make CPU, CUDA and small reference updates interchangeable. Add 1, 8, 32, 50 and padded tests. Record a trace on the target hardware.</td>
+</tr>
+<tr>
+<td>5–6</td>
+<td>Implement the world snapshot, collision bins, contact solver, swept deposition and local samples. Test mirrored arenas, no diffusion through walls, step-size convergence, index-order independence and field decay.</td>
+</tr>
+<tr>
+<td>7–8</td>
+<td>Add finite crop, measured intake and transfer bookkeeping. Implement a baseline corridor with two identical side conditions, plus a no-chemical control. Keep the comparison controller outside the neural path.</td>
+</tr>
+<tr>
+<td>9–10</td>
+<td>Connect a single real graph to local sensors and named outputs. Record raw and calibrated readouts, measured delays, cue loss, forced reversals and zero-input recovery. Save an inspectable replay and decide which mechanism fails first.</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Definition of a useful build</h3>
+<p>One command from a clean environment should recreate the fixed trial and a provenance manifest. A second command should open an offline replay with worker trajectories, selected neural signals, local field samples, transfer history and a timeline of interventions. A reviewer must be able to trace a single turn or feeding action to the recorded input cells, activity and decoded command.</p>
+<p>The accompanying <strong>evidence guide</strong> gives the study-by-study rationale, data credits, access limits and simulator references. The <strong>experiment package</strong> contains the actual audit, solver, benchmarks, controls and saved measurements. Neither is a production simulator. Start by reproducing the recorded results before extending the behavioral model.</p>
+</article><article id="evidence"><div class="mark">Appendix</div><h2>Evidence and source credits</h2><p>Research cutoff <strong>13 December 2026</strong>. This is a decision-oriented literature review with direct checks of data and code. It is not a registered systematic review. The subject is a software model. No organisms are needed. The strongest evidence for one species does not automatically transfer to another.</p>
+<h2>What qualifies as a brain here</h2>
+<p>A candidate release must supply downloadable, versioned cell identifiers, directed synaptic connections, counts, enough annotation for interpretable input and output, and terms allowing the intended use. A client library, a transcriptomic atlas and an average anatomical template answer different questions. A connectome describes structure in a specimen. It does not record moment-to-moment activity or identify all the parameters of a dynamical system.</p>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>Candidate and primary sources</th>
+<th>Decision and evidence boundary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://male-cns.janelia.org/download/">Janelia MaleCNS v1.0 data</a> and <a href="https://doi.org/10.1016/j.cell.2026.08.015">Berg et al., Cell 2026</a></td>
+<td><strong>First build.</strong> Public flat tables, including the adult male fly brain and ventral nerve cord, with explicit CC BY 4.0 terms. Covers more of the motor pathway. One male specimen is a poor proxy for female ant worker biology. Keep all labeled neurons, including those with no selected edge. Inspect the authors' methods before using totals from a paper as import checks.</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.5281/zenodo.10676866">FlyWire consortium, FAFB v783</a>, <a href="https://doi.org/10.1038/s41586-024-07558-y">Dorkenwald et al., Nature 2024</a> and <a href="https://github.com/flyconnectome/flywire_annotations/releases/tag/v3.2.0">versioned annotations</a></td>
+<td><strong>Second implementation and reference.</strong> Adult female fly brain. Closest to the Princeton example and a strong base for a published model. No complete cord. Use its own cell registry. Check the version and license of each product separately.</td>
+</tr>
+<tr>
+<td><a href="https://social-evolution-and-behavior.github.io/crantpy/datasets.html">CRANTpy releases</a>, <a href="https://flyconnectome.github.io/crantr/">CRANTr</a> and <a href="https://flyconnectome.github.io/tools/index.html">connectome tools catalog</a></td>
+<td><strong>Watch list.</strong> A clonal raider ant brain project exists. The client documentation reports a changing dataset with no static releases yet, and the catalog indicates restricted access. No suitable public, pinned, licensed graph was verified. An announced release year is not a release. Check these sources again at each new data freeze.</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1016/j.cub.2025.11.018">Frank et al., Current Biology 2026</a> and <a href="https://doi.org/10.1038/s41559-022-01784-1">Li et al., Nature Ecology &amp; Evolution 2022</a></td>
+<td>Valuable ant reference anatomy and single-cell gene expression, respectively. Neither supplies the requisite individual neuron-to-neuron weight table. Do not generate fictional edges from proximity or cell type.</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.64898/2026.07.26.740564">Sayre et al., 2026 preprint</a>, <a href="https://github.com/Heinze-lab/Sayre_et_al_2026_HD/tree/main/model/code">model code</a> and <a href="https://elifesciences.org/reviewed-preprints/110789">regional reconstruction methods</a></td>
+<td>Cross-species evidence for head-direction motifs in flies, bees and ants. Partial regions, differences between species and extrapolation in models limit direct substitution. Use to compare a proposed circuit with ant anatomy. Do not represent a regional model as a complete ant brain.</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1038/s41586-026-10735-w">Bates et al., Nature 2026</a> and <a href="https://doi.org/10.7910/DVN/7WTH1N">BANC data</a></td>
+<td>Adult female brain and cord, useful for descending and motor circuit checks. Retain the distinction between proofread and rough traces. Completeness and connectedness depend on the precise segment and synapse versions. Do not splice a second individual's cord into the primary data silently.</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1126/science.add9330">Winding et al., Science 2023</a> and <a href="https://virtualflybrain.org/docs/data/download-connectomes/">Virtual Fly Brain inventory</a></td>
+<td>A 3,016-neuron larval fly brain is attractive for small-machine code tests. A larva's sensors and locomotion pose different problems. A change to this graph would be a different model.</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Required credits and provenance</h3>
+<ul>
+<li>MaleCNS comes from the FlyEM project at HHMI Janelia Research Campus and collaborators. Cite <a href="https://doi.org/10.1016/j.cell.2026.08.015">Berg et al.</a> and the <a href="https://male-cns.janelia.org/download/">data provider</a>. Keep <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> attribution, a link to the license, the source version and an indication of changes with derived releases. This package reports aggregate statistics and experiments and supplies code to retrieve original data separately.</li>
+<li>For the FlyWire Consortium's <a href="https://zenodo.org/records/10676866">v783 connectivity</a> and <a href="https://github.com/flyconnectome/flywire_annotations/tree/v3.2.0#how-to-cite">annotation maintainers' citation instructions</a>, credit <a href="https://doi.org/10.1038/s41586-024-07558-y">Dorkenwald et al. 2024</a>, <a href="https://doi.org/10.1038/s41586-024-07686-5">Schlegel et al. 2024</a>, <a href="https://doi.org/10.1038/s41586-024-07981-1">Matsliah et al. 2024</a>, <a href="https://doi.org/10.1016/j.cell.2026.08.015">Berg et al. 2026</a> and <a href="https://doi.org/10.1016/j.cell.2026.08.016">Tastekin et al. 2026</a>. The latter two support the updated matching and taste labels. The cross-checked annotations also mean the two graph analyses are not completely independent replications.</li>
+<li>Upstream contributions include <a href="https://doi.org/10.1016/j.cell.2018.06.019">Zheng et al. 2018, EM volume</a>, <a href="https://doi.org/10.1007/978-3-030-00934-2_36">Heinrich et al. 2018, clefts</a>, <a href="https://doi.org/10.1038/s41592-021-01183-7">Buhmann et al. 2021, synaptic partners</a> and <a href="https://doi.org/10.1016/j.cell.2024.03.016">Eckstein, Bates et al. 2024, transmitter classification</a>. A predicted transmitter is evidence, not a measured postsynaptic sign.</li>
+<li>The <a href="https://zenodo.org/records/10676866">specific Zenodo record</a> lists CC BY 4.0. The broader <a href="https://flywire.ai/guidelines">FlyWire guidelines</a> discuss noncommercial terms. The v3.2.0 label supplement is a separate artifact. Preserve the metadata and confirm applicable permissions for each input and downstream product before bundling, commercial use or distributing learned weights. The license of analysis software does not decide the terms of a third party's data.</li>
+<li>Changes made locally include a documented cell selection, integer remapping, regional count aggregation, label joins, optional filtering, hypothetical sign assignment and dynamics, and rewired experimental controls. Input URLs and SHA-256 digests are in <code>experiments/inputs.py</code>. No source graph, cell annotation dump or raw animal trajectory file is embedded in the portable report.</li>
+</ul>
+<h2>Which ants and which behaviors</h2>
+<p>The reference species is the Argentine ant, <em>Linepithema humile</em>. Its workers use chemical trails and also learn. The fit targets below refer to separate designs. Their denominators, apparatus and timing must travel with the numeric values.</p>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>Evidence</th>
+<th>Decision for the simulator</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://doi.org/10.1371/journal.pcbi.1002592">Perna et al., PLOS Computational Biology 2012</a></td>
+<td>Use local differences in estimated trail strength normalized by combined signal as a transparent steering baseline. Test the response at 0.4-second intervals and check speed separately. The study inferred marking from past traffic in an unbaited arena. Its sampling sectors and decay assumptions are not direct measurements of receptor reach or chemical lifetime.</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1007/s00265-009-0741-6">Garnier et al., Behavioral Ecology and Sociobiology 2009</a></td>
+<td>Straightness bias exists even without a laid trail. In the 30° versus 120° choice, 126 chose the shallower turn and 66 the sharper one. Match approach direction and side randomization before crediting reinforcement for a preference.</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1007/BF00462870">Goss et al., Naturwissenschaften 1989</a></td>
+<td>Run equal, unequal and delayed-shortcut bridges. A route can gain an advantage through faster return traffic. A long route can persist after a new shortcut appears. Reliable global optimality would be suspicious.</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1242/jeb.048173">Reid, Sumpter and Beekman, Journal of Experimental Biology 2011</a> and <a href="https://pubmed.ncbi.nlm.nih.gov/22575583/">dynamic maze modelling</a></td>
+<td>Record prior exposure, colony size and whether a trail can be defined. Block a used route and score recovery and abandonment. Minimum-path percentages conditional on a detectable trail cannot be applied to all replicates.</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1016/j.anbehav.2012.09.036">Reid, Latty and Beekman, Animal Behaviour 2012</a></td>
+<td>First allocation benchmark. The 27 groups of 50 workers were used to check food discrimination. Separate groups of 100 were filmed to study U-turns and marking. Preserve those distinctions. Early returns from the richer food produced more reversals and enhanced marking. A gaster contact is a deposition proxy, not a calibrated mass.</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1242/jeb.144238">Latty et al., Journal of Experimental Biology 2017</a> and <a href="https://doi.org/10.5061/dryad.t21kq">data record</a></td>
+<td>Main scale-up test. Three feeders of changing quality, two spatial arrangements, three hours. More routes to rich food and fewer trails overall with time can coexist. Compare the experimental occupancy composites with simulated occupancy composites. The workbook was not accessible anonymously during this study.</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.7554/eLife.48945">Poissonnier et al., eLife 2019</a></td>
+<td>Compare bridge flux, speed, occupancy, encounters and entry decisions under crowding. High occupancy need not produce a total traffic collapse. Do not equate feeding-site queues with bridge congestion.</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1371/journal.pone.0070888">Flanagan et al., PLOS ONE 2013</a></td>
+<td>Workers can recruit from traffic near an existing trail. Allow recruitment at intersections and test distance from a busy path. A centralized list of idle workers would eliminate this mechanism.</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1016/j.anbehav.2023.06.012">Wagner et al., Animal Behaviour 2023</a> and <a href="https://doi.org/10.3758/s13420-025-00697-w">Freas et al., Learning &amp; Behavior 2026</a></td>
+<td>Test repeated trips and conflicts between private memory and a social cue. The review spans species. Do not give every worker the same learned map.</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1017/S0007485316000201">Sola and Josens, 2016</a></td>
+<td>Distinguish solution concentration, intake, time spent feeding and subsequent contact behavior. A crowd at food does not by itself establish the amount delivered.</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Independent observations used in the feasibility work</h3>
+<ul>
+<li><a href="https://doi.org/10.5281/zenodo.10894114">Galante et al., 2024 data and analysis</a> and <a href="https://doi.org/10.1016/j.isci.2024.109935">associated iScience study</a> supplied control trajectories and metadata. The derived 0.4-second movement estimates use our own filters and approximate spatial calibration. They are exploratory priors. Keep all visits for a worker together when splitting data.</li>
+<li><a href="https://doi.org/10.5281/zenodo.12073128">Galante et al., separate 2024 data and analysis</a> and <a href="https://doi.org/10.1101/2024.06.20.599949">associated preprint</a> supplied a control time series of collective feeder counts and manual comparisons. This is a second protocol, not the three-feeder switch study. Both Zenodo records list <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The original creators retain credit. We selected controls, aggregated tracks or counts and tested sensitivity to exclusions. No raw tracks are redistributed.</li>
+</ul>
+<h3>Hypotheses imported from other species</h3>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>Transfer source</th>
+<th>How to test the transfer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://doi.org/10.1371/journal.pone.0044501">Grüter et al., PLOS ONE 2012</a></td>
+<td><em>Lasius</em> feeder crowding as negative feedback. Vary free feeding slots independently of travel time and quality.</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.7554/eLife.31730">Greenwald et al., eLife 2018</a> and <a href="https://doi.org/10.7554/eLife.77659">follow-up on return decisions</a></td>
+<td><em>Camponotus</em> crop load, local transfers and nest movement. Compare a local unloading model with a fixed nest service time. Fit new parameters if Argentine ant measurements become available.</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1086/339461">Gordon, American Naturalist 2002</a></td>
+<td>Harvester ant encounters can regulate worker activation. Delete contact inputs or delay successful arrivals. Do not make a species-general rule about a particular contact count.</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1371/journal.pbio.3001269">Ulrich et al., PLOS Biology 2021</a></td>
+<td>Fixed response thresholds alone have limits in clonal raider ant division of labor. Measure conditional specialization, switching and inactivity before assigning roles.</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1146/annurev-ento-012326-114544">Kronauer, Annual Review of Entomology</a> and <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8179172/">group raid research</a></td>
+<td>A future clonal raider graph deserves its own experiments on this ant's ecology. Argentine ant sugar routing and a clonal raider's recruitment dynamics are different scientific targets.</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1007/s00359-024-01725-2">Voegeli et al., Journal of Comparative Physiology A 2024</a> and <a href="https://doi.org/10.1038/s41467-025-67545-3">Wystrach et al., Nature Communications 2026</a></td>
+<td>Use displacement, cue conflict and visual memory as transfer tests. Desert ant navigation evidence motivates a proposed computation. It does not fix a universal weight for path integration in a trail-following species.</td>
+</tr>
+</tbody>
+</table></div>
+<h2>From fixed wiring to neural function</h2>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>Evidence and status</th>
+<th>What it licenses us to test</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://doi.org/10.1038/s41586-024-07763-9">Shiu et al., Nature 2024</a>, <a href="https://github.com/philshiu/Drosophila_brain_model/tree/91bdd1e7dcf193f3e7ca5a8933497fcef63b7960">Shiu and Spiller example and code</a> and <a href="https://doi.org/10.17617/3.CZODIW">model outputs archive</a></td>
+<td>A comparatively simple spiking model can probe specified pathways including sugar afferents to MN9, with experimental comparisons. Its v630 paper graph and its v783 option are different data. Use the repository example for simulator regression tests. Matching its output is not validation against a live animal.</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1038/s41593-025-02080-4">Beiran and Litwin-Kumar, Nature Neuroscience 2025</a></td>
+<td>Dynamics are underdetermined by connectivity. Constrain the model with activity and held-out predictions. A good behavioral trace cannot by itself identify a particular circuit mechanism.</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1038/s41586-024-07939-3">Lappalainen et al., Nature 2024</a></td>
+<td>Anatomical constraints plus task optimization can yield testable responses in the visual system. Share parameters by neuron type and hold out physiology. This precedent does not demonstrate whole-brain foraging.</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.64898/2026.08.21.745055">Li et al., 2026 preprint</a></td>
+<td>Data-constrained spontaneous activity is an active research direction. Avoid a generic random background chosen only to make an otherwise silent output fire.</td>
+</tr>
+<tr>
+<td><a href="https://eon.systems/updates/embodied-brain-emulation">Eon technical report</a> and <a href="https://github.com/eonsystemspbc/fly-brain">public simulator comparisons</a></td>
+<td>Examples of coupling neural simulation to a body, the need to inspect sensory and motor adapters and the variety of backend choices. Project reports and code are engineering precedents. Benchmark locally.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2610.33881">Minnick et al., 2026 preprint</a> and <a href="https://arxiv.org/html/2610.33881v1">methods</a></td>
+<td>Particularly relevant null controls for a BANC model, whole olfactory drive, leg pools, learned reversal and limitations of weak pathways. Compare against degree-preserving rewires and motor replay. Their stimulation, filtering and body differ from this proposal.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/mingderwang/antputer">Antputer repository</a></td>
+<td>A useful check on what an ant-themed app can actually ship. It describes a gated CRANTb path and an offline stand-in. Reject unannounced stand-ins in this project.</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Sensory, navigational and learning hypotheses</h3>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Primary evidence and proposed boundary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Odor and taste</td>
+<td><a href="https://doi.org/10.1038/nature07983">Semmelhack and Wang 2009</a> implicate selected fly glomeruli in attraction. <a href="https://doi.org/10.1038/nature11747">Gaudry et al.</a> show rapid bilateral odor localization and asymmetric release. <a href="https://doi.org/10.1016/j.cell.2026.08.016">Tastekin et al. 2026</a> and <a href="https://github.com/flyconnectome/flywire_annotations/releases">label revisions</a> inform labellar modalities. DM1 is a test channel for attractive odor, not a known ant pheromone detector.</td>
+</tr>
+<tr>
+<td>Heading</td>
+<td><a href="https://doi.org/10.7554/eLife.66039">Hulse et al., eLife 2021</a> give a circuit atlas. <a href="https://doi.org/10.1038/s41586-026-11144-9">Lanz et al., Nature 2026</a> address rapid writing of navigational goals. Test EPG heading and goal-dependent signals independently. Labels and counts alone do not order cells around the compass.</td>
+</tr>
+<tr>
+<td>Travel direction and home vector</td>
+<td><a href="https://doi.org/10.1038/s41586-021-04067-0">Lyu et al. 2021</a> and <a href="https://doi.org/10.1038/s41586-021-04191-x">Lu et al. 2021</a> motivate testing PFN and hΔB signals when movement differs from facing direction. <a href="https://pubmed.ncbi.nlm.nih.gov/28988858/">Stone et al. 2017</a> provide a bee path-integration model. A travel-direction code is not evidence that a specific neuron stores journey length or a home vector.</td>
+</tr>
+<tr>
+<td>Steering</td>
+<td><a href="https://doi.org/10.1038/s41586-024-07039-2">Westeinde et al. 2024</a>, <a href="https://doi.org/10.1038/s41586-023-07006-3">Mussells Pires et al. 2024</a> and <a href="https://doi.org/10.1016/j.cell.2024.08.033">Yang et al. 2024</a> support testing goal-dependent steering, PFL outputs and descending neurons including DNa02 and DNg13. Soma side, nerve entry side, target leg and turn direction are distinct.</td>
+</tr>
+<tr>
+<td>Odor memory</td>
+<td><a href="https://doi.org/10.1038/s41467-026-75945-2">Kathman et al. 2026</a> motivate testing odor history, blank intervals and evidence accumulation. An instantaneous gradient-only response is an inadequate test of memory.</td>
+</tr>
+<tr>
+<td>Mushroom body</td>
+<td><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7909955/">Li et al. 2020, mushroom-body connectome</a> and <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4674068/">Hige et al. 2015</a> motivate restricting candidate plastic changes to identified Kenyon cell to output cell contacts and matching modulation to compartments. Aversive plasticity does not specify the sign of every appetitive learning rule.</td>
+</tr>
+<tr>
+<td>Private visual memory</td>
+<td><a href="https://pubmed.ncbi.nlm.nih.gov/32707069/">Ant visual navigation experiments</a>, <a href="https://doi.org/10.1371/journal.pcbi.1004683">Ardin et al.'s route-memory model</a> and <a href="https://pubmed.ncbi.nlm.nih.gov/38841209/">a spiking model</a> motivate familiar versus novel views, reversals and memory ablations. The simulations are models of a candidate mechanism. They are distinct from the reconstructed worker graph.</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Software and experimental practice</h2>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>Reference</th>
+<th>Use in this project</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://doi.org/10.1126/science.1116681">Grimm et al., Science 2005</a> and <a href="https://www.jasss.org/23/2/7.html">ODD protocol update, 2020</a></td>
+<td>Require several patterns at different scales and document entities, state, schedule, initialization, input data, decision rules and evaluation. Multiple parameterizations can fit one aggregate. Publish failures as well as successful runs.</td>
+</tr>
+<tr>
+<td><a href="https://arrow.apache.org/docs/python/ipc.html">Apache Arrow IPC</a>, <a href="https://duckdb.org/docs/stable/guides/python/sql_on_arrow">DuckDB on Arrow</a> and <a href="https://arrow.apache.org/docs/python/parquet.html">Parquet</a></td>
+<td>Read typed record batches, join 64-bit neuron identifiers without floating conversion, store long-form trial metrics and query them independently of the simulator.</td>
+</tr>
+<tr>
+<td><a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.sparse.csr_matrix.html">SciPy CSR</a>, <a href="https://docs.cupy.dev/en/stable/install.html">CuPy installation</a> and <a href="https://docs.nvidia.com/cuda/cusparse/index.html">NVIDIA cuSPARSE</a></td>
+<td>Reproducible CPU reference and accelerated sparse rate updates. Validate layout and runtime explicitly. An API's defaults do not settle the performance of an algorithm on this graph.</td>
+</tr>
+<tr>
+<td><a href="https://brian2.readthedocs.io/en/stable/user/running.html">Brian2 scheduling</a> and <a href="https://brian2.readthedocs.io/en/stable/user/refractoriness.html">refractoriness</a></td>
+<td>Source semantics for the spiking reference. Refractory clamping, delivery phase, threshold and delay quantization affect exact event parity.</td>
+</tr>
+<tr>
+<td><a href="https://genn-team.github.io/">GeNN</a> and <a href="https://nest-simulator.readthedocs.io/en/stable/">NEST</a></td>
+<td>Alternative spiking engines to profile if sustained activity dominates. Require the same input trains, update schedule, neuron parameters and outputs before comparing times.</td>
+</tr>
+<tr>
+<td><a href="https://docs.pytorch.org/docs/stable/generated/torch.sparse.mm">PyTorch sparse multiplication</a> and <a href="https://docs.jax.dev/en/latest/jax.experimental.sparse.html">JAX experimental sparse</a></td>
+<td>Candidates for targeted differentiable fits. Test the chosen version, gradients, storage and timing for the exact operation on a small subproblem. No demonstrated advantage here for fitting every individual synapse.</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1038/s41592-024-02497-y">NeuroMechFly v2 and FlyGym</a></td>
+<td>Independent single-fly embodiment for a motor-control study. Preserve its species and physics assumptions and compare costly leg mechanics only after the simple body yields a meaningful hypothesis.</td>
+</tr>
+</tbody>
+</table></div>
+<h3>How to keep the review current</h3>
+<p>At a data or model release, recheck the project websites and cited repositories, then record permanent version, upstream checksum, license, reference specimen, selected cell universe and count semantics. Repeat ID, edge and sensor-to-motor checks before opening held-out behavioral scenarios. Keep configuration and evidence tied to that data freeze. Separate peer-reviewed results, preprints, project claims, local calculations and proposed tests in every release.</p>
+<h2>Additional performance references</h2>
+<ul>
+<li><a href="https://sc20.supercomputing.org/proceedings/tech_paper/tech_paper_pages/pap341.html">GE-SpMM at SC20</a> and <a href="https://d1qx31qr3h6wln.cloudfront.net/publications/ISPASS_2021_Sparse_Row_Permutations.pdf">row permutation research</a> motivate testing how threads load neighboring elements and reuse input activity. The timings here come from the supplied experiments on the actual fly graphs.</li>
+<li><a href="https://documen.tician.de/pymetis/functionality.html">PyMETIS graph partitioning</a> supplies the fixed-seed partitioner. Placement is an execution choice, not a reconstruction of biological compartments. <a href="https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/index.html">NVIDIA's CUDA recommendations</a> inform coalescing, transfer and profiling decisions.</li>
+<li><a href="https://doi.org/10.3389/fninf.2023.941696">GeNN and NEST calibration study</a> explains the case for comparing GPU batched spiking runs on a matched workload. Its benchmark network differs from the connectomes here. <a href="https://pybind11.readthedocs.io/en/stable/advanced/misc.html">pybind11's threading notes</a> are relevant to the planned native extension.</li>
+</ul>
+<h2>Local measurement index</h2>
+<p>See the experiment README for exact commands. Intake and reachability results are in the audit and CPU reports. The probe and trail reports retain controls and saved trajectories. The robustness reports show the 10 refitted rewires per graph. Spike replay, transfer, gain and lobe results test distinct hypotheses. Batch and precision reports distinguish isolated neural speed from the cost of a synthetic closed loop. None of the colony targets is a measured outcome of this software.</p>
+</article></main></div><script>const data={"male": {"gpu": {"8": 0.0027908333333333335, "32": 0.007042833333333333, "50": 0.012337, "1000": 0.1822801823916677}, "cpu": {"8": 0.008043666666666666, "32": 0.021672666666666666, "50": 0.03918016666666666}, "csr": 205330308, "neurons": 166700, "rows": [{"width": 8, "method": "fused", "median_ms": 2.62298, "p90_ms": 2.67859}, {"width": 32, "method": "fused", "median_ms": 6.99293, "p90_ms": 7.13311}, {"width": 64, "method": "fused", "median_ms": 13.07183, "p90_ms": 13.31117}, {"width": 128, "method": "fused", "median_ms": 26.70369, "p90_ms": 27.00673}, {"width": 1024, "method": "row", "median_ms": 218.62122, "p90_ms": 219.90996}]}, "fafb": {"gpu": {"8": 0.0017643333333333332, "32": 0.004285166666666666, "50": 0.0077339999999999996, "1000": 0.11235140612499966}, "cpu": {"8": 0.0053615, "32": 0.014272333333333333, "50": 0.026144333333333335}, "csr": 121292888, "neurons": 139255, "rows": [{"width": 8, "method": "fused", "median_ms": 1.66483, "p90_ms": 1.69568}, {"width": 32, "method": "fused", "median_ms": 4.21541, "p90_ms": 4.30284}, {"width": 64, "method": "fused", "median_ms": 7.9043, "p90_ms": 8.1385}, {"width": 128, "method": "fused", "median_ms": 15.53198, "p90_ms": 16.26282}, {"width": 1024, "method": "row", "median_ms": 127.52819, "p90_ms": 129.53619}]}};
+const get=id=>document.getElementById(id);
+function duration(hours){
+ if(hours<1/60)return (hours*3600).toFixed(1)+' s';
+ if(hours<1)return (hours*60).toFixed(1)+' min';
+ return hours.toLocaleString('en-US',{maximumFractionDigits:2})+' h';
+}
+function forecast(){
+ const controls=Array.from(document.querySelectorAll('.controls input'));
+ if(controls.some(x=>!x.checkValidity()||x.value==='')){
+    ['single','total','speed','memory'].forEach(id=>get(id).textContent='—');
+    get('basis').textContent="Enter a valid positive value for each field.";
+    get("motion").textContent="";return;
+ }
+ const source=data[get('dataset').value],n=Number(get('workers').value);
+ const width=n===50?64:n===1000?1024:n;
+ const row=source.rows.find(r=>r.width===width);
+ const ms=row[get('stat').value],hz=Number(get('hz').value),minutes=Number(get('minutes').value);
+ const runs=Number(get('replicates').value);
+ const times=minutes/60*hz*runs;
+ let note='Movement timing was not measured at this active population.';
+ if(source.gpu[n]){
+    const gpu=duration(source.gpu[n]*times);
+    const cpu=source.cpu[n]?(' and '+duration(source.cpu[n]*times)+' on CPU'):'';
+    const layout=n===1000?'sixteen 64-column batches':n===50?'paired FP32 loads':'the fused kernel';
+    note='For all trials, the short steering test projects to '+gpu+' on GPU with '+layout+cpu+'. This separate estimate uses mean per-step wall time with sensing and movement, independent of the timing statistic above. It excludes social interactions, learning and rendering.';
+ }
+ get('motion').textContent=note;
+ const hours=minutes/60*hz*ms/1000;
+ get('single').textContent=duration(hours);
+ get('total').textContent=duration(hours*Number(get('replicates').value));
+ const speed=1000/(ms*hz);
+ get('speed').textContent=speed.toFixed(speed<0.1?3:2)+'×';
+ get('memory').textContent=Math.ceil((source.csr+12*width*source.neurons)/1048576).toLocaleString('en-US')+' MiB';
+ get('basis').textContent=ms.toFixed(2)+' ms per population update at '+width+' columns using '+(row.method==='row'?'row-major cuSPARSE.':'the fused CUDA kernel.')+(width>n?' This assumes '+(width-n)+' padded columns.':'');
+}
+document.querySelectorAll('.controls input,.controls select').forEach(el=>el.addEventListener('input',forecast));
+document.querySelectorAll('button[data-preset]').forEach(el=>el.addEventListener('click',()=>{
+ const values=el.dataset.preset.split(',');
+ ['workers','hz','minutes','replicates'].forEach((id,i)=>get(id).value=values[i]);
+ forecast();
+}));
+forecast();
+const size=window.matchMedia('(max-width:980px)');
+const menu=document.querySelector('details');
+function adapt(){menu.open=!size.matches;}
+size.addEventListener('change',adapt);
+adapt();
+const anchors=Array.from(document.querySelectorAll('aside a'));
+anchors.forEach(a=>a.addEventListener('click',()=>{if(size.matches)menu.open=false;}));
+if('IntersectionObserver' in window){
+ const watch=new IntersectionObserver(entries=>{
+   for(const e of entries) if(e.isIntersecting){
+     anchors.forEach(a=>a.classList.toggle('current',a.hash==='#'+e.target.id));
+   }
+ },{rootMargin:'-10% 0px -70% 0px'});
+ document.querySelectorAll('main article[id],#calculator').forEach(el=>watch.observe(el));
+}
+</script></body></html>

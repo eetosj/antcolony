@@ -1,0 +1,5 @@
+# Tested on Linux x86_64 with Python 3.14
+-r experiments/requirements.txt
+cmake==4.5.1
+ninja==1.13.2
+pybind11==3.1.0

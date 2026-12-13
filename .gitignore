@@ -1,0 +1,20 @@
+.research/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+.ruff_cache/
+build*/
+.colony/
+colony/_native*.so
+
+# Local release bundles duplicate the source and reports.
+/Colony-*.zip
+
+# Local environment and credentials
+.env
+.env.*
+!.env.example
+*.key
+*.pem

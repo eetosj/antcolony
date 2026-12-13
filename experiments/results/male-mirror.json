@@ -1,0 +1,359 @@
+[
+  {
+    "method": "paired32",
+    "max_one_step_error": 5.960464477539063e-08,
+    "isolated": {
+      "steps_per_block": 2,
+      "median_ms": 12.37268,
+      "p10_ms": 12.15793,
+      "p90_ms": 12.63693,
+      "samples_ms": [
+        13.70388,
+        12.04611,
+        12.51275,
+        12.31357,
+        12.37268,
+        12.33726,
+        12.45145,
+        12.66501,
+        12.30913,
+        12.27786,
+        12.59481,
+        12.07798,
+        12.32948,
+        12.53067,
+        12.46715
+      ]
+    },
+    "trials": [
+      {
+        "seed": 71403,
+        "steps": 600,
+        "successes": 50,
+        "elapsed_s": 7.3821,
+        "max_position_error_mm": 0.0,
+        "max_inside_error": 0.0,
+        "max_advance_error": 0.0,
+        "p50_p95_p99_ms": [
+          12.17599,
+          13.75496,
+          14.03925
+        ],
+        "short_equivalence": true
+      },
+      {
+        "seed": 71404,
+        "steps": 600,
+        "successes": 50,
+        "elapsed_s": 7.367,
+        "max_position_error_mm": 0.0,
+        "max_inside_error": 0.0,
+        "max_advance_error": 0.0,
+        "p50_p95_p99_ms": [
+          12.26423,
+          13.71084,
+          13.94111
+        ],
+        "short_equivalence": true
+      },
+      {
+        "seed": 71405,
+        "steps": 600,
+        "successes": 50,
+        "elapsed_s": 7.2987,
+        "max_position_error_mm": 0.0,
+        "max_inside_error": 0.0,
+        "max_advance_error": 0.0,
+        "p50_p95_p99_ms": [
+          12.10421,
+          13.52327,
+          13.86438
+        ],
+        "short_equivalence": true
+      },
+      {
+        "seed": 71503,
+        "steps": 600,
+        "successes": 50,
+        "elapsed_s": 7.4298,
+        "max_position_error_mm": 0.0,
+        "max_inside_error": 0.0,
+        "max_advance_error": 0.0,
+        "p50_p95_p99_ms": [
+          12.35095,
+          13.57533,
+          13.84473
+        ],
+        "short_equivalence": true
+      },
+      {
+        "seed": 71504,
+        "steps": 600,
+        "successes": 50,
+        "elapsed_s": 7.4223,
+        "max_position_error_mm": 0.0,
+        "max_inside_error": 0.0,
+        "max_advance_error": 0.0,
+        "p50_p95_p99_ms": [
+          12.41313,
+          13.52621,
+          13.86616
+        ],
+        "short_equivalence": true
+      },
+      {
+        "seed": 71505,
+        "steps": 600,
+        "successes": 50,
+        "elapsed_s": 7.4584,
+        "max_position_error_mm": 0.0,
+        "max_inside_error": 0.0,
+        "max_advance_error": 0.0,
+        "p50_p95_p99_ms": [
+          12.41919,
+          13.67565,
+          14.02564
+        ],
+        "short_equivalence": true
+      }
+    ]
+  },
+  {
+    "method": "mirror",
+    "max_one_step_error": 2.709031105041504e-05,
+    "isolated": {
+      "steps_per_block": 4,
+      "median_ms": 9.62153,
+      "p10_ms": 9.48607,
+      "p90_ms": 9.8345,
+      "samples_ms": [
+        9.83869,
+        9.48642,
+        9.96344,
+        9.63359,
+        9.50552,
+        9.82821,
+        9.50474,
+        9.82815,
+        9.69877,
+        9.512,
+        9.31825,
+        9.48584,
+        9.56717,
+        9.62153,
+        9.80067
+      ]
+    },
+    "trials": [
+      {
+        "seed": 71403,
+        "steps": 600,
+        "successes": 50,
+        "elapsed_s": 5.8637,
+        "max_position_error_mm": 0.034990390475838656,
+        "max_inside_error": 0.0,
+        "max_advance_error": 0.0001300000000000745,
+        "p50_p95_p99_ms": [
+          9.55589,
+          11.12405,
+          11.3314
+        ],
+        "short_equivalence": true
+      },
+      {
+        "seed": 71404,
+        "steps": 600,
+        "successes": 50,
+        "elapsed_s": 5.9051,
+        "max_position_error_mm": 0.03607592605009529,
+        "max_inside_error": 0.0,
+        "max_advance_error": 0.000140000000000029,
+        "p50_p95_p99_ms": [
+          9.66617,
+          11.26802,
+          11.51673
+        ],
+        "short_equivalence": true
+      },
+      {
+        "seed": 71405,
+        "steps": 600,
+        "successes": 50,
+        "elapsed_s": 5.9104,
+        "max_position_error_mm": 0.036649653107286094,
+        "max_inside_error": 0.0,
+        "max_advance_error": 0.000180000000000069,
+        "p50_p95_p99_ms": [
+          9.68311,
+          11.24178,
+          11.60003
+        ],
+        "short_equivalence": true
+      },
+      {
+        "seed": 71503,
+        "steps": 600,
+        "successes": 50,
+        "elapsed_s": 5.725,
+        "max_position_error_mm": 0.0410515411378907,
+        "max_inside_error": 0.0016699999999999493,
+        "max_advance_error": 0.00014999999999998348,
+        "p50_p95_p99_ms": [
+          9.47137,
+          10.7036,
+          11.28091
+        ],
+        "short_equivalence": true
+      },
+      {
+        "seed": 71504,
+        "steps": 600,
+        "successes": 50,
+        "elapsed_s": 5.805,
+        "max_position_error_mm": 0.03768457930507545,
+        "max_inside_error": 0.0,
+        "max_advance_error": 0.00015999999999993797,
+        "p50_p95_p99_ms": [
+          9.6359,
+          11.05041,
+          11.23008
+        ],
+        "short_equivalence": true
+      },
+      {
+        "seed": 71505,
+        "steps": 600,
+        "successes": 50,
+        "elapsed_s": 5.8396,
+        "max_position_error_mm": 0.03297623254858552,
+        "max_inside_error": 0.0,
+        "max_advance_error": 0.0001300000000000745,
+        "p50_p95_p99_ms": [
+          9.60718,
+          11.05862,
+          11.18043
+        ],
+        "short_equivalence": true
+      }
+    ]
+  },
+  {
+    "method": "feedback",
+    "max_one_step_error": 2.709031105041504e-05,
+    "isolated": {
+      "steps_per_block": 3,
+      "median_ms": 10.15655,
+      "p10_ms": 10.00263,
+      "p90_ms": 10.41861,
+      "samples_ms": [
+        10.04959,
+        9.97133,
+        10.25315,
+        10.09129,
+        10.32458,
+        10.32763,
+        10.40911,
+        10.42495,
+        10.15655,
+        10.13114,
+        10.12494,
+        10.10365,
+        10.1647,
+        10.70061,
+        9.50917
+      ]
+    },
+    "trials": [
+      {
+        "seed": 71403,
+        "steps": 600,
+        "successes": 50,
+        "elapsed_s": 6.2065,
+        "max_position_error_mm": 0.0006914971961181814,
+        "max_inside_error": 0.0,
+        "max_advance_error": 1.0000000000065512e-05,
+        "p50_p95_p99_ms": [
+          10.23598,
+          11.58716,
+          11.70548
+        ],
+        "short_equivalence": true
+      },
+      {
+        "seed": 71404,
+        "steps": 600,
+        "successes": 50,
+        "elapsed_s": 6.2451,
+        "max_position_error_mm": 0.00095426706397625,
+        "max_inside_error": 0.0,
+        "max_advance_error": 1.0000000000065512e-05,
+        "p50_p95_p99_ms": [
+          10.28354,
+          11.72343,
+          11.88148
+        ],
+        "short_equivalence": true
+      },
+      {
+        "seed": 71405,
+        "steps": 600,
+        "successes": 50,
+        "elapsed_s": 6.2516,
+        "max_position_error_mm": 0.0006808975776192474,
+        "max_inside_error": 0.0,
+        "max_advance_error": 1.0000000000065512e-05,
+        "p50_p95_p99_ms": [
+          10.21436,
+          11.78781,
+          11.91159
+        ],
+        "short_equivalence": true
+      },
+      {
+        "seed": 71503,
+        "steps": 600,
+        "successes": 50,
+        "elapsed_s": 6.2392,
+        "max_position_error_mm": 0.0008103252918483786,
+        "max_inside_error": 0.0,
+        "max_advance_error": 1.0000000000065512e-05,
+        "p50_p95_p99_ms": [
+          10.23649,
+          11.79522,
+          12.05843
+        ],
+        "short_equivalence": true
+      },
+      {
+        "seed": 71504,
+        "steps": 600,
+        "successes": 50,
+        "elapsed_s": 6.2319,
+        "max_position_error_mm": 0.000886004775882781,
+        "max_inside_error": 0.0,
+        "max_advance_error": 1.0000000000065512e-05,
+        "p50_p95_p99_ms": [
+          10.35451,
+          11.71781,
+          11.94526
+        ],
+        "short_equivalence": true
+      },
+      {
+        "seed": 71505,
+        "steps": 600,
+        "successes": 50,
+        "elapsed_s": 6.2073,
+        "max_position_error_mm": 0.0007307977029825713,
+        "max_inside_error": 0.0,
+        "max_advance_error": 9.99999999995449e-06,
+        "p50_p95_p99_ms": [
+          10.33773,
+          11.60808,
+          11.80512
+        ],
+        "short_equivalence": true
+      }
+    ]
+  }
+]

@@ -1,0 +1,3948 @@
+{
+  "metadata": {
+    "dataset": "male",
+    "groups": {
+      "sugar": 23,
+      "water": 17,
+      "bitter": 38,
+      "dm1": 74,
+      "olfactory": 2639,
+      "sensory": 17336,
+      "MN9": 2,
+      "DN": 1314,
+      "KC": 4064,
+      "MBON": 97,
+      "DAN": 340,
+      "CX": 2950,
+      "legs": 381,
+      "fl": 135,
+      "ml": 116,
+      "hl": 130,
+      "DNa01": 2,
+      "DNa02": 2,
+      "DNg13": 2,
+      "DNa03": 2,
+      "PFL3": 24,
+      "EPG": 46,
+      "DM1_lPN": 2,
+      "PFNd": 40,
+      "PFNv": 20,
+      "PEG": 18,
+      "hDeltaB": 19,
+      "PEN_a(PEN1)": 20,
+      "PEN_b(PEN2)": 22,
+      "Delta7": 42,
+      "FC2A": 18,
+      "FC2B": 27,
+      "FC2C": 47,
+      "MN9_L": 1,
+      "MN9_R": 1,
+      "dm1_L": 35,
+      "dm1_R": 39,
+      "olfactory_L": 884,
+      "olfactory_R": 1344,
+      "PFL3_L": 12,
+      "PFL3_R": 12,
+      "DNa01_L": 1,
+      "DNa01_R": 1,
+      "DNa02_L": 1,
+      "DNa02_R": 1,
+      "DNg13_L": 1,
+      "DNg13_R": 1,
+      "DNa03_L": 1,
+      "DNa03_R": 1,
+      "legs_L": 192,
+      "legs_R": 189,
+      "fl_L": 68,
+      "fl_R": 67,
+      "ml_L": 58,
+      "ml_R": 58,
+      "hl_L": 66,
+      "hl_R": 64
+    },
+    "sign": "-1 for gaba, histamine, glutamate and +1 otherwise",
+    "sugar_row_sign_counts": {
+      "positive": 23,
+      "negative": 0,
+      "zero": 0
+    },
+    "bitter_row_sign_counts": {
+      "positive": 38,
+      "negative": 0,
+      "zero": 0
+    },
+    "water_row_sign_counts": {
+      "positive": 17,
+      "negative": 0,
+      "zero": 0
+    },
+    "dm1_row_sign_counts": {
+      "positive": 74,
+      "negative": 0,
+      "zero": 0
+    },
+    "olfactory_row_sign_counts": {
+      "positive": 2639,
+      "negative": 0,
+      "zero": 0
+    },
+    "KC_to_MBON": {
+      "pairs": 61210,
+      "contacts": 463640,
+      "KC_with_edges": 4063,
+      "MBON_with_edges": 97
+    }
+  },
+  "runs": [
+    {
+      "name": "sugar_100",
+      "inputs": [
+        [
+          "sugar",
+          100
+        ]
+      ],
+      "gain": 0.35,
+      "trials": [
+        {
+          "seed": 591218,
+          "n_in": 261,
+          "spikes_each_100ms": [
+            114,
+            13,
+            0,
+            0
+          ],
+          "first_200ms": {
+            "MN9": 0,
+            "KC": 0,
+            "MBON": 0,
+            "DN": 11,
+            "DNa02_L": 0,
+            "DNa02_R": 0,
+            "legs": 0,
+            "EPG": 0
+          },
+          "edge_visits": 49238,
+          "ms": 1.24707
+        },
+        {
+          "seed": 591219,
+          "n_in": 220,
+          "spikes_each_100ms": [
+            82,
+            1,
+            0,
+            0
+          ],
+          "first_200ms": {
+            "MN9": 0,
+            "KC": 0,
+            "MBON": 0,
+            "DN": 3,
+            "DNa02_L": 0,
+            "DNa02_R": 0,
+            "legs": 0,
+            "EPG": 0
+          },
+          "edge_visits": 34468,
+          "ms": 0.91788
+        },
+        {
+          "seed": 591220,
+          "n_in": 219,
+          "spikes_each_100ms": [
+            66,
+            10,
+            0,
+            0
+          ],
+          "first_200ms": {
+            "MN9": 0,
+            "KC": 0,
+            "MBON": 0,
+            "DN": 3,
+            "DNa02_L": 0,
+            "DNa02_R": 0,
+            "legs": 0,
+            "EPG": 0
+          },
+          "edge_visits": 32506,
+          "ms": 0.90639
+        }
+      ]
+    },
+    {
+      "name": "sugar_100",
+      "inputs": [
+        [
+          "sugar",
+          100
+        ]
+      ],
+      "gain": 0.42,
+      "trials": [
+        {
+          "seed": 591218,
+          "n_in": 261,
+          "spikes_each_100ms": [
+            166,
+            7,
+            0,
+            0
+          ],
+          "first_200ms": {
+            "MN9": 0,
+            "KC": 0,
+            "MBON": 0,
+            "DN": 20,
+            "DNa02_L": 0,
+            "DNa02_R": 0,
+            "legs": 0,
+            "EPG": 0
+          },
+          "edge_visits": 60988,
+          "ms": 1.47643
+        },
+        {
+          "seed": 591219,
+          "n_in": 220,
+          "spikes_each_100ms": [
+            119,
+            21,
+            0,
+            0
+          ],
+          "first_200ms": {
+            "MN9": 0,
+            "KC": 0,
+            "MBON": 0,
+            "DN": 13,
+            "DNa02_L": 0,
+            "DNa02_R": 0,
+            "legs": 0,
+            "EPG": 0
+          },
+          "edge_visits": 49623,
+          "ms": 1.18306
+        },
+        {
+          "seed": 591220,
+          "n_in": 219,
+          "spikes_each_100ms": [
+            138,
+            6,
+            0,
+            0
+          ],
+          "first_200ms": {
+            "MN9": 0,
+            "KC": 0,
+            "MBON": 0,
+            "DN": 15,
+            "DNa02_L": 0,
+            "DNa02_R": 0,
+            "legs": 0,
+            "EPG": 0
+          },
+          "edge_visits": 50611,
+          "ms": 1.15442
+        }
+      ]
+    },
+    {
+      "name": "sugar_100",
+      "inputs": [
+        [
+          "sugar",
+          100
+        ]
+      ],
+      "gain": 0.5,
+      "trials": [
+        {
+          "seed": 591218,
+          "n_in": 261,
+          "spikes_each_100ms": [
+            224,
+            12,
+            0,
+            0
+          ],
+          "first_200ms": {
+            "MN9": 0,
+            "KC": 0,
+            "MBON": 0,
+            "DN": 30,
+            "DNa02_L": 0,
+            "DNa02_R": 0,
+            "legs": 0,
+            "EPG": 0
+          },
+          "edge_visits": 79974,
+          "ms": 1.75696
+        },
+        {
+          "seed": 591219,
+          "n_in": 220,
+          "spikes_each_100ms": [
+            214,
+            26,
+            0,
+            0
+          ],
+          "first_200ms": {
+            "MN9": 0,
+            "KC": 0,
+            "MBON": 0,
+            "DN": 33,
+            "DNa02_L": 0,
+            "DNa02_R": 0,
+            "legs": 0,
+            "EPG": 0
+          },
+          "edge_visits": 76728,
+          "ms": 1.52794
+        },
+        {
+          "seed": 591220,
+          "n_in": 219,
+          "spikes_each_100ms": [
+            210,
+            6,
+            0,
+            0
+          ],
+          "first_200ms": {
+            "MN9": 0,
+            "KC": 0,
+            "MBON": 0,
+            "DN": 30,
+            "DNa02_L": 0,
+            "DNa02_R": 0,
+            "legs": 0,
+            "EPG": 0
+          },
+          "edge_visits": 69776,
+          "ms": 1.41698
+        }
+      ]
+    },
+    {
+      "name": "sugar_100",
+      "inputs": [
+        [
+          "sugar",
+          100
+        ]
+      ],
+      "gain": 0.595,
+      "trials": [
+        {
+          "seed": 591218,
+          "n_in": 261,
+          "spikes_each_100ms": [
+            368,
+            30,
+            0,
+            0
+          ],
+          "first_200ms": {
+            "MN9": 0,
+            "KC": 0,
+            "MBON": 0,
+            "DN": 55,
+            "DNa02_L": 0,
+            "DNa02_R": 0,
+            "legs": 0,
+            "EPG": 0
+          },
+          "edge_visits": 123989,
+          "ms": 2.34303
+        },
+        {
+          "seed": 591219,
+          "n_in": 220,
+          "spikes_each_100ms": [
+            412,
+            71,
+            0,
+            0
+          ],
+          "first_200ms": {
+            "MN9": 1,
+            "KC": 0,
+            "MBON": 0,
+            "DN": 81,
+            "DNa02_L": 0,
+            "DNa02_R": 0,
+            "legs": 3,
+            "EPG": 0
+          },
+          "edge_visits": 152751,
+          "ms": 2.72453
+        },
+        {
+          "seed": 591220,
+          "n_in": 219,
+          "spikes_each_100ms": [
+            269,
+            57,
+            0,
+            0
+          ],
+          "first_200ms": {
+            "MN9": 1,
+            "KC": 0,
+            "MBON": 0,
+            "DN": 52,
+            "DNa02_L": 0,
+            "DNa02_R": 0,
+            "legs": 2,
+            "EPG": 0
+          },
+          "edge_visits": 106617,
+          "ms": 1.97772
+        }
+      ]
+    },
+    {
+      "name": "sugar_100",
+      "inputs": [
+        [
+          "sugar",
+          100
+        ]
+      ],
+      "gain": 0.707,
+      "trials": [
+        {
+          "seed": 591218,
+          "n_in": 261,
+          "spikes_each_100ms": [
+            840,
+            917,
+            27,
+            0
+          ],
+          "first_200ms": {
+            "MN9": 6,
+            "KC": 0,
+            "MBON": 0,
+            "DN": 254,
+            "DNa02_L": 0,
+            "DNa02_R": 0,
+            "legs": 55,
+            "EPG": 0
+          },
+          "edge_visits": 1005839,
+          "ms": 16.4048
+        },
+        {
+          "seed": 591219,
+          "n_in": 220,
+          "spikes_each_100ms": [
+            839,
+            264,
+            0,
+            0
+          ],
+          "first_200ms": {
+            "MN9": 5,
+            "KC": 0,
+            "MBON": 0,
+            "DN": 149,
+            "DNa02_L": 0,
+            "DNa02_R": 0,
+            "legs": 27,
+            "EPG": 0
+          },
+          "edge_visits": 666585,
+          "ms": 10.50969
+        },
+        {
+          "seed": 591220,
+          "n_in": 219,
+          "spikes_each_100ms": [
+            640,
+            884,
+            0,
+            0
+          ],
+          "first_200ms": {
+            "MN9": 6,
+            "KC": 0,
+            "MBON": 0,
+            "DN": 219,
+            "DNa02_L": 0,
+            "DNa02_R": 0,
+            "legs": 35,
+            "EPG": 0
+          },
+          "edge_visits": 847141,
+          "ms": 13.71
+        }
+      ]
+    },
+    {
+      "name": "sugar_100",
+      "inputs": [
+        [
+          "sugar",
+          100
+        ]
+      ],
+      "gain": 0.84,
+      "trials": [
+        {
+          "seed": 591218,
+          "n_in": 261,
+          "spikes_each_100ms": [
+            2944,
+            11260,
+            12313,
+            9989
+          ],
+          "first_200ms": {
+            "MN9": 25,
+            "KC": 0,
+            "MBON": 47,
+            "DN": 1069,
+            "DNa02_L": 1,
+            "DNa02_R": 0,
+            "legs": 182,
+            "EPG": 161
+          },
+          "edge_visits": 22001925,
+          "ms": 382.46447
+        },
+        {
+          "seed": 591219,
+          "n_in": 220,
+          "spikes_each_100ms": [
+            4364,
+            14461,
+            12223,
+            12510
+          ],
+          "first_200ms": {
+            "MN9": 26,
+            "KC": 0,
+            "MBON": 60,
+            "DN": 1243,
+            "DNa02_L": 0,
+            "DNa02_R": 0,
+            "legs": 191,
+            "EPG": 316
+          },
+          "edge_visits": 23330783,
+          "ms": 407.13491
+        },
+        {
+          "seed": 591220,
+          "n_in": 219,
+          "spikes_each_100ms": [
+            3014,
+            13750,
+            12497,
+            13990
+          ],
+          "first_200ms": {
+            "MN9": 24,
+            "KC": 0,
+            "MBON": 48,
+            "DN": 1013,
+            "DNa02_L": 1,
+            "DNa02_R": 0,
+            "legs": 178,
+            "EPG": 266
+          },
+          "edge_visits": 21595995,
+          "ms": 374.20362
+        }
+      ]
+    },
+    {
+      "name": "sugar_100",
+      "inputs": [
+        [
+          "sugar",
+          100
+        ]
+      ],
+      "gain": 1.0,
+      "trials": [
+        {
+          "seed": 591218,
+          "n_in": 261,
+          "spikes_each_100ms": [
+            10675,
+            106927,
+            118456,
+            118987
+          ],
+          "first_200ms": {
+            "MN9": 27,
+            "KC": 43687,
+            "MBON": 1970,
+            "DN": 2066,
+            "DNa02_L": 0,
+            "DNa02_R": 0,
+            "legs": 309,
+            "EPG": 350
+          },
+          "edge_visits": 130039665,
+          "ms": 2533.63562
+        },
+        {
+          "seed": 591219,
+          "n_in": 220,
+          "spikes_each_100ms": [
+            11815,
+            62163,
+            120562,
+            120536
+          ],
+          "first_200ms": {
+            "MN9": 26,
+            "KC": 19465,
+            "MBON": 953,
+            "DN": 1866,
+            "DNa02_L": 2,
+            "DNa02_R": 0,
+            "legs": 314,
+            "EPG": 377
+          },
+          "edge_visits": 116480852,
+          "ms": 2274.00128
+        },
+        {
+          "seed": 591220,
+          "n_in": 219,
+          "spikes_each_100ms": [
+            7991,
+            50895,
+            119228,
+            120028
+          ],
+          "first_200ms": {
+            "MN9": 32,
+            "KC": 13157,
+            "MBON": 700,
+            "DN": 1675,
+            "DNa02_L": 0,
+            "DNa02_R": 0,
+            "legs": 295,
+            "EPG": 288
+          },
+          "edge_visits": 110421179,
+          "ms": 2102.21121
+        }
+      ]
+    },
+    {
+      "name": "sugar_200",
+      "inputs": [
+        [
+          "sugar",
+          200
+        ]
+      ],
+      "gain": 0.35,
+      "trials": [
+        {
+          "seed": 591218,
+          "n_in": 505,
+          "spikes_each_100ms": [
+            247,
+            22,
+            0,
+            0
+          ],
+          "first_200ms": {
+            "MN9": 0,
+            "KC": 0,
+            "MBON": 0,
+            "DN": 30,
+            "DNa02_L": 0,
+            "DNa02_R": 0,
+            "legs": 0,
+            "EPG": 0
+          },
+          "edge_visits": 103768,
+          "ms": 1.96872
+        },
+        {
+          "seed": 591219,
+          "n_in": 454,
+          "spikes_each_100ms": [
+            215,
+            27,
+            0,
+            0
+          ],
+          "first_200ms": {
+            "MN9": 0,
+            "KC": 0,
+            "MBON": 0,
+            "DN": 27,
+            "DNa02_L": 0,
+            "DNa02_R": 0,
+            "legs": 0,
+            "EPG": 0
+          },
+          "edge_visits": 93786,
+          "ms": 1.95162
+        },
+        {
+          "seed": 591220,
+          "n_in": 427,
+          "spikes_each_100ms": [
+            187,
+            14,
+            0,
+            0
+          ],
+          "first_200ms": {
+            "MN9": 0,
+            "KC": 0,
+            "MBON": 0,
+            "DN": 22,
+            "DNa02_L": 0,
+            "DNa02_R": 0,
+            "legs": 0,
+            "EPG": 0
+          },
+          "edge_visits": 80128,
+          "ms": 1.57518
+        }
+      ]
+    },
+    {
+      "name": "sugar_200",
+      "inputs": [
+        [
+          "sugar",
+          200
+        ]
+      ],
+      "gain": 0.42,
+      "trials": [
+        {
+          "seed": 591218,
+          "n_in": 505,
+          "spikes_each_100ms": [
+            337,
+            25,
+            0,
+            0
+          ],
+          "first_200ms": {
+            "MN9": 0,
+            "KC": 0,
+            "MBON": 0,
+            "DN": 48,
+            "DNa02_L": 0,
+            "DNa02_R": 0,
+            "legs": 0,
+            "EPG": 0
+          },
+          "edge_visits": 130861,
+          "ms": 2.53988
+        },
+        {
+          "seed": 591219,
+          "n_in": 454,
+          "spikes_each_100ms": [
+            307,
+            35,
+            0,
+            0
+          ],
+          "first_200ms": {
+            "MN9": 0,
+            "KC": 0,
+            "MBON": 0,
+            "DN": 48,
+            "DNa02_L": 0,
+            "DNa02_R": 0,
+            "legs": 0,
+            "EPG": 0
+          },
+          "edge_visits": 120842,
+          "ms": 2.10562
+        },
+        {
+          "seed": 591220,
+          "n_in": 427,
+          "spikes_each_100ms": [
+            253,
+            19,
+            0,
+            0
+          ],
+          "first_200ms": {
+            "MN9": 0,
+            "KC": 0,
+            "MBON": 0,
+            "DN": 33,
+            "DNa02_L": 0,
+            "DNa02_R": 0,
+            "legs": 0,
+            "EPG": 0
+          },
+          "edge_visits": 100674,
+          "ms": 1.81634
+        }
+      ]
+    },
+    {
+      "name": "sugar_200",
+      "inputs": [
+        [
+          "sugar",
+          200
+        ]
+      ],
+      "gain": 0.5,
+      "trials": [
+        {
+          "seed": 591218,
+          "n_in": 505,
+          "spikes_each_100ms": [
+            597,
+            42,
+            0,
+            0
+          ],
+          "first_200ms": {
+            "MN9": 4,
+            "KC": 0,
+            "MBON": 0,
+            "DN": 112,
+            "DNa02_L": 0,
+            "DNa02_R": 0,
+            "legs": 4,
+            "EPG": 0
+          },
+          "edge_visits": 219129,
+          "ms": 3.78541
+        },
+        {
+          "seed": 591219,
+          "n_in": 454,
+          "spikes_each_100ms": [
+            507,
+            81,
+            0,
+            0
+          ],
+          "first_200ms": {
+            "MN9": 2,
+            "KC": 0,
+            "MBON": 0,
+            "DN": 98,
+            "DNa02_L": 0,
+            "DNa02_R": 0,
+            "legs": 3,
+            "EPG": 0
+          },
+          "edge_visits": 199475,
+          "ms": 3.31448
+        },
+        {
+          "seed": 591220,
+          "n_in": 427,
+          "spikes_each_100ms": [
+            491,
+            49,
+            0,
+            0
+          ],
+          "first_200ms": {
+            "MN9": 3,
+            "KC": 0,
+            "MBON": 0,
+            "DN": 90,
+            "DNa02_L": 0,
+            "DNa02_R": 0,
+            "legs": 3,
+            "EPG": 0
+          },
+          "edge_visits": 185163,
+          "ms": 3.11334
+        }
+      ]
+    },
+    {
+      "name": "sugar_200",
+      "inputs": [
+        [
+          "sugar",
+          200
+        ]
+      ],
+      "gain": 0.595,
+      "trials": [
+        {
+          "seed": 591218,
+          "n_in": 505,
+          "spikes_each_100ms": [
+            1507,
+            309,
+            0,
+            0
+          ],
+          "first_200ms": {
+            "MN9": 9,
+            "KC": 0,
+            "MBON": 1,
+            "DN": 286,
+            "DNa02_L": 0,
+            "DNa02_R": 0,
+            "legs": 30,
+            "EPG": 0
+          },
+          "edge_visits": 849767,
+          "ms": 13.62133
+        },
+        {
+          "seed": 591219,
+          "n_in": 454,
+          "spikes_each_100ms": [
+            978,
+            340,
+            0,
+            0
+          ],
+          "first_200ms": {
+            "MN9": 6,
+            "KC": 0,
+            "MBON": 0,
+            "DN": 222,
+            "DNa02_L": 0,
+            "DNa02_R": 0,
+            "legs": 27,
+            "EPG": 0
+          },
+          "edge_visits": 452893,
+          "ms": 7.13043
+        },
+        {
+          "seed": 591220,
+          "n_in": 427,
+          "spikes_each_100ms": [
+            959,
+            480,
+            0,
+            0
+          ],
+          "first_200ms": {
+            "MN9": 6,
+            "KC": 0,
+            "MBON": 0,
+            "DN": 244,
+            "DNa02_L": 0,
+            "DNa02_R": 0,
+            "legs": 26,
+            "EPG": 0
+          },
+          "edge_visits": 624008,
+          "ms": 9.77065
+        }
+      ]
+    },
+    {
+      "name": "sugar_200",
+      "inputs": [
+        [
+          "sugar",
+          200
+        ]
+      ],
+      "gain": 0.707,
+      "trials": [
+        {
+          "seed": 591218,
+          "n_in": 505,
+          "spikes_each_100ms": [
+            2735,
+            1792,
+            0,
+            0
+          ],
+          "first_200ms": {
+            "MN9": 18,
+            "KC": 0,
+            "MBON": 4,
+            "DN": 592,
+            "DNa02_L": 0,
+            "DNa02_R": 0,
+            "legs": 89,
+            "EPG": 0
+          },
+          "edge_visits": 2005095,
+          "ms": 31.79182
+        },
+        {
+          "seed": 591219,
+          "n_in": 454,
+          "spikes_each_100ms": [
+            2598,
+            40593,
+            68775,
+            68448
+          ],
+          "first_200ms": {
+            "MN9": 23,
+            "KC": 12915,
+            "MBON": 700,
+            "DN": 1082,
+            "DNa02_L": 1,
+            "DNa02_R": 0,
+            "legs": 144,
+            "EPG": 66
+          },
+          "edge_visits": 74514744,
+          "ms": 1312.7106
+        },
+        {
+          "seed": 591220,
+          "n_in": 427,
+          "spikes_each_100ms": [
+            2774,
+            3253,
+            2899,
+            1833
+          ],
+          "first_200ms": {
+            "MN9": 22,
+            "KC": 0,
+            "MBON": 9,
+            "DN": 798,
+            "DNa02_L": 0,
+            "DNa02_R": 0,
+            "legs": 118,
+            "EPG": 0
+          },
+          "edge_visits": 5502324,
+          "ms": 83.84608
+        }
+      ]
+    },
+    {
+      "name": "sugar_200",
+      "inputs": [
+        [
+          "sugar",
+          200
+        ]
+      ],
+      "gain": 0.84,
+      "trials": [
+        {
+          "seed": 591218,
+          "n_in": 505,
+          "spikes_each_100ms": [
+            16748,
+            91081,
+            96539,
+            98461
+          ],
+          "first_200ms": {
+            "MN9": 23,
+            "KC": 38502,
+            "MBON": 1874,
+            "DN": 1799,
+            "DNa02_L": 0,
+            "DNa02_R": 1,
+            "legs": 236,
+            "EPG": 312
+          },
+          "edge_visits": 115615931,
+          "ms": 2097.34347
+        },
+        {
+          "seed": 591219,
+          "n_in": 454,
+          "spikes_each_100ms": [
+            6384,
+            86728,
+            94391,
+            95936
+          ],
+          "first_200ms": {
+            "MN9": 25,
+            "KC": 32077,
+            "MBON": 1551,
+            "DN": 1668,
+            "DNa02_L": 3,
+            "DNa02_R": 0,
+            "legs": 220,
+            "EPG": 206
+          },
+          "edge_visits": 108189912,
+          "ms": 1961.5672
+        },
+        {
+          "seed": 591220,
+          "n_in": 427,
+          "spikes_each_100ms": [
+            13964,
+            89669,
+            96259,
+            97732
+          ],
+          "first_200ms": {
+            "MN9": 23,
+            "KC": 35964,
+            "MBON": 1721,
+            "DN": 1816,
+            "DNa02_L": 1,
+            "DNa02_R": 0,
+            "legs": 245,
+            "EPG": 278
+          },
+          "edge_visits": 114551345,
+          "ms": 2125.39212
+        }
+      ]
+    },
+    {
+      "name": "sugar_200",
+      "inputs": [
+        [
+          "sugar",
+          200
+        ]
+      ],
+      "gain": 1.0,
+      "trials": [
+        {
+          "seed": 591218,
+          "n_in": 505,
+          "spikes_each_100ms": [
+            36628,
+            119434,
+            121308,
+            122218
+          ],
+          "first_200ms": {
+            "MN9": 26,
+            "KC": 60639,
+            "MBON": 2703,
+            "DN": 2280,
+            "DNa02_L": 1,
+            "DNa02_R": 0,
+            "legs": 353,
+            "EPG": 351
+          },
+          "edge_visits": 144452881,
+          "ms": 2691.13998
+        },
+        {
+          "seed": 591219,
+          "n_in": 454,
+          "spikes_each_100ms": [
+            37402,
+            119917,
+            120219,
+            121365
+          ],
+          "first_200ms": {
+            "MN9": 27,
+            "KC": 59977,
+            "MBON": 2679,
+            "DN": 2401,
+            "DNa02_L": 2,
+            "DNa02_R": 0,
+            "legs": 356,
+            "EPG": 341
+          },
+          "edge_visits": 144593530,
+          "ms": 2722.62296
+        },
+        {
+          "seed": 591220,
+          "n_in": 427,
+          "spikes_each_100ms": [
+            33653,
+            118722,
+            117032,
+            118550
+          ],
+          "first_200ms": {
+            "MN9": 31,
+            "KC": 57356,
+            "MBON": 2564,
+            "DN": 2370,
+            "DNa02_L": 2,
+            "DNa02_R": 0,
+            "legs": 381,
+            "EPG": 345
+          },
+          "edge_visits": 141726301,
+          "ms": 2689.43259
+        }
+      ]
+    },
+    {
+      "name": "bitter",
+      "inputs": [
+        [
+          "bitter",
+          200
+        ]
+      ],
+      "gain": 0.35,
+      "trials": [
+        {
+          "seed": 591218,
+          "n_in": 799,
+          "spikes_each_100ms": [
+            572,
+            34,
+            0,
+            0
+          ],
+          "first_200ms": {
+            "MN9": 0,
+            "KC": 0,
+            "MBON": 0,
+            "DN": 39,
+            "DNa02_L": 0,
+            "DNa02_R": 0,
+            "legs": 0,
+            "EPG": 0
+          },
+          "edge_visits": 295755,
+          "ms": 4.60401
+        },
+        {
+          "seed": 591219,
+          "n_in": 764,
+          "spikes_each_100ms": [
+            548,
+            43,
+            0,
+            0
+          ],
+          "first_200ms": {
+            "MN9": 0,
+            "KC": 0,
+            "MBON": 0,
+            "DN": 35,
+            "DNa02_L": 0,
+            "DNa02_R": 0,
+            "legs": 0,
+            "EPG": 0
+          },
+          "edge_visits": 283611,
+          "ms": 4.77593
+        },
+        {
+          "seed": 591220,
+          "n_in": 713,
+          "spikes_each_100ms": [
+            524,
+            38,
+            0,
+            0
+          ],
+          "first_200ms": {
+            "MN9": 0,
+            "KC": 0,
+            "MBON": 0,
+            "DN": 35,
+            "DNa02_L": 0,
+            "DNa02_R": 0,
+            "legs": 0,
+            "EPG": 0
+          },
+          "edge_visits": 271101,
+          "ms": 4.61551
+        }
+      ]
+    },
+    {
+      "name": "bitter",
+      "inputs": [
+        [
+          "bitter",
+          200
+        ]
+      ],
+      "gain": 0.42,
+      "trials": [
+        {
+          "seed": 591218,
+          "n_in": 799,
+          "spikes_each_100ms": [
+            775,
+            87,
+            0,
+            0
+          ],
+          "first_200ms": {
+            "MN9": 0,
+            "KC": 0,
+            "MBON": 4,
+            "DN": 48,
+            "DNa02_L": 0,
+            "DNa02_R": 0,
+            "legs": 0,
+            "EPG": 0
+          },
+          "edge_visits": 387323,
+          "ms": 6.70773
+        },
+        {
+          "seed": 591219,
+          "n_in": 764,
+          "spikes_each_100ms": [
+            744,
+            59,
+            0,
+            0
+          ],
+          "first_200ms": {
+            "MN9": 0,
+            "KC": 0,
+            "MBON": 4,
+            "DN": 48,
+            "DNa02_L": 0,
+            "DNa02_R": 0,
+            "legs": 0,
+            "EPG": 0
+          },
+          "edge_visits": 369103,
+          "ms": 6.17155
+        },
+        {
+          "seed": 591220,
+          "n_in": 713,
+          "spikes_each_100ms": [
+            720,
+            57,
+            0,
+            0
+          ],
+          "first_200ms": {
+            "MN9": 0,
+            "KC": 0,
+            "MBON": 4,
+            "DN": 44,
+            "DNa02_L": 0,
+            "DNa02_R": 0,
+            "legs": 0,
+            "EPG": 0
+          },
+          "edge_visits": 351147,
+          "ms": 5.86058
+        }
+      ]
+    },
+    {
+      "name": "bitter",
+      "inputs": [
+        [
+          "bitter",
+          200
+        ]
+      ],
+      "gain": 0.5,
+      "trials": [
+        {
+          "seed": 591218,
+          "n_in": 799,
+          "spikes_each_100ms": [
+            1261,
+            215,
+            0,
+            0
+          ],
+          "first_200ms": {
+            "MN9": 0,
+            "KC": 0,
+            "MBON": 9,
+            "DN": 72,
+            "DNa02_L": 0,
+            "DNa02_R": 0,
+            "legs": 0,
+            "EPG": 0
+          },
+          "edge_visits": 632807,
+          "ms": 10.59699
+        },
+        {
+          "seed": 591219,
+          "n_in": 764,
+          "spikes_each_100ms": [
+            1241,
+            320,
+            0,
+            0
+          ],
+          "first_200ms": {
+            "MN9": 0,
+            "KC": 0,
+            "MBON": 8,
+            "DN": 71,
+            "DNa02_L": 0,
+            "DNa02_R": 0,
+            "legs": 0,
+            "EPG": 0
+          },
+          "edge_visits": 623642,
+          "ms": 11.37003
+        },
+        {
+          "seed": 591220,
+          "n_in": 713,
+          "spikes_each_100ms": [
+            1205,
+            363,
+            0,
+            0
+          ],
+          "first_200ms": {
+            "MN9": 0,
+            "KC": 0,
+            "MBON": 12,
+            "DN": 67,
+            "DNa02_L": 0,
+            "DNa02_R": 0,
+            "legs": 0,
+            "EPG": 0
+          },
+          "edge_visits": 686295,
+          "ms": 13.15975
+        }
+      ]
+    },
+    {
+      "name": "bitter",
+      "inputs": [
+        [
+          "bitter",
+          200
+        ]
+      ],
+      "gain": 0.595,
+      "trials": [
+        {
+          "seed": 591218,
+          "n_in": 799,
+          "spikes_each_100ms": [
+            2167,
+            934,
+            639,
+            631
+          ],
+          "first_200ms": {
+            "MN9": 0,
+            "KC": 0,
+            "MBON": 40,
+            "DN": 117,
+            "DNa02_L": 0,
+            "DNa02_R": 0,
+            "legs": 0,
+            "EPG": 0
+          },
+          "edge_visits": 2272972,
+          "ms": 36.17876
+        },
+        {
+          "seed": 591219,
+          "n_in": 764,
+          "spikes_each_100ms": [
+            2055,
+            1280,
+            750,
+            698
+          ],
+          "first_200ms": {
+            "MN9": 0,
+            "KC": 0,
+            "MBON": 46,
+            "DN": 116,
+            "DNa02_L": 0,
+            "DNa02_R": 0,
+            "legs": 0,
+            "EPG": 0
+          },
+          "edge_visits": 2423793,
+          "ms": 37.70863
+        },
+        {
+          "seed": 591220,
+          "n_in": 713,
+          "spikes_each_100ms": [
+            2088,
+            1148,
+            723,
+            586
+          ],
+          "first_200ms": {
+            "MN9": 0,
+            "KC": 0,
+            "MBON": 41,
+            "DN": 115,
+            "DNa02_L": 0,
+            "DNa02_R": 0,
+            "legs": 0,
+            "EPG": 0
+          },
+          "edge_visits": 2294574,
+          "ms": 36.36595
+        }
+      ]
+    },
+    {
+      "name": "bitter",
+      "inputs": [
+        [
+          "bitter",
+          200
+        ]
+      ],
+      "gain": 0.707,
+      "trials": [
+        {
+          "seed": 591218,
+          "n_in": 799,
+          "spikes_each_100ms": [
+            3524,
+            48515,
+            68985,
+            68969
+          ],
+          "first_200ms": {
+            "MN9": 0,
+            "KC": 15712,
+            "MBON": 931,
+            "DN": 762,
+            "DNa02_L": 0,
+            "DNa02_R": 0,
+            "legs": 79,
+            "EPG": 97
+          },
+          "edge_visits": 79253321,
+          "ms": 1504.56866
+        },
+        {
+          "seed": 591219,
+          "n_in": 764,
+          "spikes_each_100ms": [
+            3415,
+            45409,
+            68893,
+            68847
+          ],
+          "first_200ms": {
+            "MN9": 0,
+            "KC": 15849,
+            "MBON": 900,
+            "DN": 648,
+            "DNa02_L": 0,
+            "DNa02_R": 0,
+            "legs": 68,
+            "EPG": 92
+          },
+          "edge_visits": 77068616,
+          "ms": 1464.39313
+        },
+        {
+          "seed": 591220,
+          "n_in": 713,
+          "spikes_each_100ms": [
+            3224,
+            4454,
+            64373,
+            68635
+          ],
+          "first_200ms": {
+            "MN9": 0,
+            "KC": 414,
+            "MBON": 104,
+            "DN": 244,
+            "DNa02_L": 0,
+            "DNa02_R": 0,
+            "legs": 5,
+            "EPG": 0
+          },
+          "edge_visits": 58606627,
+          "ms": 1111.94525
+        }
+      ]
+    },
+    {
+      "name": "bitter",
+      "inputs": [
+        [
+          "bitter",
+          200
+        ]
+      ],
+      "gain": 0.84,
+      "trials": [
+        {
+          "seed": 591218,
+          "n_in": 799,
+          "spikes_each_100ms": [
+            5161,
+            40216,
+            96824,
+            97007
+          ],
+          "first_200ms": {
+            "MN9": 0,
+            "KC": 15182,
+            "MBON": 855,
+            "DN": 767,
+            "DNa02_L": 0,
+            "DNa02_R": 0,
+            "legs": 84,
+            "EPG": 72
+          },
+          "edge_visits": 90413152,
+          "ms": 1755.07972
+        },
+        {
+          "seed": 591219,
+          "n_in": 764,
+          "spikes_each_100ms": [
+            5677,
+            78506,
+            95653,
+            97115
+          ],
+          "first_200ms": {
+            "MN9": 0,
+            "KC": 29092,
+            "MBON": 1492,
+            "DN": 1136,
+            "DNa02_L": 0,
+            "DNa02_R": 0,
+            "legs": 125,
+            "EPG": 145
+          },
+          "edge_visits": 105977645,
+          "ms": 2136.68095
+        },
+        {
+          "seed": 591220,
+          "n_in": 713,
+          "spikes_each_100ms": [
+            5065,
+            70437,
+            95125,
+            96642
+          ],
+          "first_200ms": {
+            "MN9": 0,
+            "KC": 25624,
+            "MBON": 1319,
+            "DN": 1018,
+            "DNa02_L": 0,
+            "DNa02_R": 0,
+            "legs": 113,
+            "EPG": 91
+          },
+          "edge_visits": 101995137,
+          "ms": 1986.76332
+        }
+      ]
+    },
+    {
+      "name": "bitter",
+      "inputs": [
+        [
+          "bitter",
+          200
+        ]
+      ],
+      "gain": 1.0,
+      "trials": [
+        {
+          "seed": 591218,
+          "n_in": 799,
+          "spikes_each_100ms": [
+            7765,
+            81757,
+            118233,
+            119670
+          ],
+          "first_200ms": {
+            "MN9": 1,
+            "KC": 30668,
+            "MBON": 1549,
+            "DN": 1349,
+            "DNa02_L": 0,
+            "DNa02_R": 0,
+            "legs": 187,
+            "EPG": 154
+          },
+          "edge_visits": 120591866,
+          "ms": 2302.58672
+        },
+        {
+          "seed": 591219,
+          "n_in": 764,
+          "spikes_each_100ms": [
+            27594,
+            118154,
+            119701,
+            118555
+          ],
+          "first_200ms": {
+            "MN9": 0,
+            "KC": 57140,
+            "MBON": 2648,
+            "DN": 1748,
+            "DNa02_L": 0,
+            "DNa02_R": 0,
+            "legs": 249,
+            "EPG": 267
+          },
+          "edge_visits": 139829767,
+          "ms": 2796.6339
+        },
+        {
+          "seed": 591220,
+          "n_in": 713,
+          "spikes_each_100ms": [
+            24063,
+            115663,
+            118501,
+            118843
+          ],
+          "first_200ms": {
+            "MN9": 0,
+            "KC": 53081,
+            "MBON": 2480,
+            "DN": 1762,
+            "DNa02_L": 2,
+            "DNa02_R": 0,
+            "legs": 221,
+            "EPG": 345
+          },
+          "edge_visits": 138140855,
+          "ms": 2726.32784
+        }
+      ]
+    },
+    {
+      "name": "water",
+      "inputs": [
+        [
+          "water",
+          200
+        ]
+      ],
+      "gain": 0.35,
+      "trials": [
+        {
+          "seed": 591218,
+          "n_in": 366,
+          "spikes_each_100ms": [
+            71,
+            3,
+            0,
+            0
+          ],
+          "first_200ms": {
+            "MN9": 0,
+            "KC": 0,
+            "MBON": 0,
+            "DN": 15,
+            "DNa02_L": 0,
+            "DNa02_R": 0,
+            "legs": 0,
+            "EPG": 0
+          },
+          "edge_visits": 42465,
+          "ms": 1.18763
+        },
+        {
+          "seed": 591219,
+          "n_in": 337,
+          "spikes_each_100ms": [
+            61,
+            2,
+            0,
+            0
+          ],
+          "first_200ms": {
+            "MN9": 0,
+            "KC": 0,
+            "MBON": 0,
+            "DN": 13,
+            "DNa02_L": 0,
+            "DNa02_R": 0,
+            "legs": 0,
+            "EPG": 0
+          },
+          "edge_visits": 36662,
+          "ms": 0.95347
+        },
+        {
+          "seed": 591220,
+          "n_in": 314,
+          "spikes_each_100ms": [
+            57,
+            1,
+            0,
+            0
+          ],
+          "first_200ms": {
+            "MN9": 0,
+            "KC": 0,
+            "MBON": 0,
+            "DN": 13,
+            "DNa02_L": 0,
+            "DNa02_R": 0,
+            "legs": 0,
+            "EPG": 0
+          },
+          "edge_visits": 34381,
+          "ms": 0.90397
+        }
+      ]
+    },
+    {
+      "name": "water",
+      "inputs": [
+        [
+          "water",
+          200
+        ]
+      ],
+      "gain": 0.42,
+      "trials": [
+        {
+          "seed": 591218,
+          "n_in": 366,
+          "spikes_each_100ms": [
+            91,
+            10,
+            0,
+            0
+          ],
+          "first_200ms": {
+            "MN9": 0,
+            "KC": 0,
+            "MBON": 0,
+            "DN": 20,
+            "DNa02_L": 0,
+            "DNa02_R": 0,
+            "legs": 0,
+            "EPG": 0
+          },
+          "edge_visits": 58315,
+          "ms": 1.68824
+        },
+        {
+          "seed": 591219,
+          "n_in": 337,
+          "spikes_each_100ms": [
+            73,
+            6,
+            0,
+            0
+          ],
+          "first_200ms": {
+            "MN9": 0,
+            "KC": 0,
+            "MBON": 0,
+            "DN": 15,
+            "DNa02_L": 0,
+            "DNa02_R": 0,
+            "legs": 0,
+            "EPG": 0
+          },
+          "edge_visits": 42371,
+          "ms": 1.03337
+        },
+        {
+          "seed": 591220,
+          "n_in": 314,
+          "spikes_each_100ms": [
+            73,
+            0,
+            0,
+            0
+          ],
+          "first_200ms": {
+            "MN9": 0,
+            "KC": 0,
+            "MBON": 0,
+            "DN": 15,
+            "DNa02_L": 0,
+            "DNa02_R": 0,
+            "legs": 0,
+            "EPG": 0
+          },
+          "edge_visits": 38518,
+          "ms": 0.96975
+        }
+      ]
+    },
+    {
+      "name": "water",
+      "inputs": [
+        [
+          "water",
+          200
+        ]
+      ],
+      "gain": 0.5,
+      "trials": [
+        {
+          "seed": 591218,
+          "n_in": 366,
+          "spikes_each_100ms": [
+            117,
+            5,
+            0,
+            0
+          ],
+          "first_200ms": {
+            "MN9": 0,
+            "KC": 0,
+            "MBON": 0,
+            "DN": 22,
+            "DNa02_L": 0,
+            "DNa02_R": 0,
+            "legs": 0,
+            "EPG": 0
+          },
+          "edge_visits": 65171,
+          "ms": 1.44599
+        },
+        {
+          "seed": 591219,
+          "n_in": 337,
+          "spikes_each_100ms": [
+            107,
+            4,
+            0,
+            0
+          ],
+          "first_200ms": {
+            "MN9": 0,
+            "KC": 0,
+            "MBON": 0,
+            "DN": 21,
+            "DNa02_L": 0,
+            "DNa02_R": 0,
+            "legs": 0,
+            "EPG": 0
+          },
+          "edge_visits": 60284,
+          "ms": 1.27203
+        },
+        {
+          "seed": 591220,
+          "n_in": 314,
+          "spikes_each_100ms": [
+            95,
+            5,
+            0,
+            0
+          ],
+          "first_200ms": {
+            "MN9": 0,
+            "KC": 0,
+            "MBON": 0,
+            "DN": 19,
+            "DNa02_L": 0,
+            "DNa02_R": 0,
+            "legs": 0,
+            "EPG": 0
+          },
+          "edge_visits": 52655,
+          "ms": 1.18658
+        }
+      ]
+    },
+    {
+      "name": "water",
+      "inputs": [
+        [
+          "water",
+          200
+        ]
+      ],
+      "gain": 0.595,
+      "trials": [
+        {
+          "seed": 591218,
+          "n_in": 366,
+          "spikes_each_100ms": [
+            156,
+            10,
+            0,
+            0
+          ],
+          "first_200ms": {
+            "MN9": 0,
+            "KC": 0,
+            "MBON": 0,
+            "DN": 27,
+            "DNa02_L": 0,
+            "DNa02_R": 0,
+            "legs": 0,
+            "EPG": 0
+          },
+          "edge_visits": 87138,
+          "ms": 1.79592
+        },
+        {
+          "seed": 591219,
+          "n_in": 337,
+          "spikes_each_100ms": [
+            141,
+            4,
+            0,
+            0
+          ],
+          "first_200ms": {
+            "MN9": 0,
+            "KC": 0,
+            "MBON": 0,
+            "DN": 24,
+            "DNa02_L": 0,
+            "DNa02_R": 0,
+            "legs": 0,
+            "EPG": 0
+          },
+          "edge_visits": 72577,
+          "ms": 1.4531
+        },
+        {
+          "seed": 591220,
+          "n_in": 314,
+          "spikes_each_100ms": [
+            128,
+            4,
+            0,
+            0
+          ],
+          "first_200ms": {
+            "MN9": 0,
+            "KC": 0,
+            "MBON": 0,
+            "DN": 23,
+            "DNa02_L": 0,
+            "DNa02_R": 0,
+            "legs": 0,
+            "EPG": 0
+          },
+          "edge_visits": 67791,
+          "ms": 1.38623
+        }
+      ]
+    },
+    {
+      "name": "water",
+      "inputs": [
+        [
+          "water",
+          200
+        ]
+      ],
+      "gain": 0.707,
+      "trials": [
+        {
+          "seed": 591218,
+          "n_in": 366,
+          "spikes_each_100ms": [
+            213,
+            16,
+            0,
+            0
+          ],
+          "first_200ms": {
+            "MN9": 0,
+            "KC": 0,
+            "MBON": 0,
+            "DN": 38,
+            "DNa02_L": 0,
+            "DNa02_R": 0,
+            "legs": 0,
+            "EPG": 0
+          },
+          "edge_visits": 121632,
+          "ms": 2.25035
+        },
+        {
+          "seed": 591219,
+          "n_in": 337,
+          "spikes_each_100ms": [
+            196,
+            13,
+            0,
+            0
+          ],
+          "first_200ms": {
+            "MN9": 0,
+            "KC": 0,
+            "MBON": 0,
+            "DN": 32,
+            "DNa02_L": 0,
+            "DNa02_R": 0,
+            "legs": 0,
+            "EPG": 0
+          },
+          "edge_visits": 103764,
+          "ms": 1.8581
+        },
+        {
+          "seed": 591220,
+          "n_in": 314,
+          "spikes_each_100ms": [
+            184,
+            9,
+            0,
+            0
+          ],
+          "first_200ms": {
+            "MN9": 0,
+            "KC": 0,
+            "MBON": 0,
+            "DN": 33,
+            "DNa02_L": 0,
+            "DNa02_R": 0,
+            "legs": 0,
+            "EPG": 0
+          },
+          "edge_visits": 100475,
+          "ms": 1.82173
+        }
+      ]
+    },
+    {
+      "name": "water",
+      "inputs": [
+        [
+          "water",
+          200
+        ]
+      ],
+      "gain": 0.84,
+      "trials": [
+        {
+          "seed": 591218,
+          "n_in": 366,
+          "spikes_each_100ms": [
+            791,
+            1121,
+            4,
+            0
+          ],
+          "first_200ms": {
+            "MN9": 0,
+            "KC": 0,
+            "MBON": 5,
+            "DN": 202,
+            "DNa02_L": 0,
+            "DNa02_R": 0,
+            "legs": 34,
+            "EPG": 0
+          },
+          "edge_visits": 1378189,
+          "ms": 20.26545
+        },
+        {
+          "seed": 591219,
+          "n_in": 337,
+          "spikes_each_100ms": [
+            380,
+            1002,
+            0,
+            0
+          ],
+          "first_200ms": {
+            "MN9": 0,
+            "KC": 0,
+            "MBON": 9,
+            "DN": 149,
+            "DNa02_L": 0,
+            "DNa02_R": 0,
+            "legs": 15,
+            "EPG": 0
+          },
+          "edge_visits": 778604,
+          "ms": 11.24631
+        },
+        {
+          "seed": 591220,
+          "n_in": 314,
+          "spikes_each_100ms": [
+            335,
+            41,
+            0,
+            0
+          ],
+          "first_200ms": {
+            "MN9": 0,
+            "KC": 0,
+            "MBON": 0,
+            "DN": 56,
+            "DNa02_L": 0,
+            "DNa02_R": 0,
+            "legs": 0,
+            "EPG": 0
+          },
+          "edge_visits": 196515,
+          "ms": 3.18909
+        }
+      ]
+    },
+    {
+      "name": "water",
+      "inputs": [
+        [
+          "water",
+          200
+        ]
+      ],
+      "gain": 1.0,
+      "trials": [
+        {
+          "seed": 591218,
+          "n_in": 366,
+          "spikes_each_100ms": [
+            4701,
+            19522,
+            21799,
+            19196
+          ],
+          "first_200ms": {
+            "MN9": 18,
+            "KC": 17,
+            "MBON": 115,
+            "DN": 1293,
+            "DNa02_L": 5,
+            "DNa02_R": 1,
+            "legs": 176,
+            "EPG": 246
+          },
+          "edge_visits": 36155497,
+          "ms": 604.27393
+        },
+        {
+          "seed": 591219,
+          "n_in": 337,
+          "spikes_each_100ms": [
+            3536,
+            18321,
+            17333,
+            18750
+          ],
+          "first_200ms": {
+            "MN9": 15,
+            "KC": 16,
+            "MBON": 126,
+            "DN": 1194,
+            "DNa02_L": 0,
+            "DNa02_R": 1,
+            "legs": 169,
+            "EPG": 196
+          },
+          "edge_visits": 31408382,
+          "ms": 524.1712
+        },
+        {
+          "seed": 591220,
+          "n_in": 314,
+          "spikes_each_100ms": [
+            2107,
+            18385,
+            16597,
+            19481
+          ],
+          "first_200ms": {
+            "MN9": 19,
+            "KC": 13,
+            "MBON": 99,
+            "DN": 1155,
+            "DNa02_L": 0,
+            "DNa02_R": 0,
+            "legs": 129,
+            "EPG": 166
+          },
+          "edge_visits": 30103864,
+          "ms": 544.52792
+        }
+      ]
+    },
+    {
+      "name": "sugar_bitter",
+      "inputs": [
+        [
+          "sugar",
+          200
+        ],
+        [
+          "bitter",
+          200
+        ]
+      ],
+      "gain": 0.35,
+      "trials": [
+        {
+          "seed": 591218,
+          "n_in": 1206,
+          "spikes_each_100ms": [
+            714,
+            43,
+            0,
+            0
+          ],
+          "first_200ms": {
+            "MN9": 0,
+            "KC": 0,
+            "MBON": 0,
+            "DN": 58,
+            "DNa02_L": 0,
+            "DNa02_R": 0,
+            "legs": 0,
+            "EPG": 0
+          },
+          "edge_visits": 353583,
+          "ms": 6.61933
+        },
+        {
+          "seed": 591219,
+          "n_in": 1241,
+          "spikes_each_100ms": [
+            720,
+            49,
+            0,
+            0
+          ],
+          "first_200ms": {
+            "MN9": 0,
+            "KC": 0,
+            "MBON": 0,
+            "DN": 55,
+            "DNa02_L": 0,
+            "DNa02_R": 0,
+            "legs": 0,
+            "EPG": 0
+          },
+          "edge_visits": 364724,
+          "ms": 6.26578
+        },
+        {
+          "seed": 591220,
+          "n_in": 1202,
+          "spikes_each_100ms": [
+            701,
+            32,
+            0,
+            0
+          ],
+          "first_200ms": {
+            "MN9": 0,
+            "KC": 0,
+            "MBON": 0,
+            "DN": 53,
+            "DNa02_L": 0,
+            "DNa02_R": 0,
+            "legs": 0,
+            "EPG": 0
+          },
+          "edge_visits": 352478,
+          "ms": 5.7938
+        }
+      ]
+    },
+    {
+      "name": "sugar_bitter",
+      "inputs": [
+        [
+          "sugar",
+          200
+        ],
+        [
+          "bitter",
+          200
+        ]
+      ],
+      "gain": 0.42,
+      "trials": [
+        {
+          "seed": 591218,
+          "n_in": 1206,
+          "spikes_each_100ms": [
+            974,
+            78,
+            0,
+            0
+          ],
+          "first_200ms": {
+            "MN9": 0,
+            "KC": 0,
+            "MBON": 4,
+            "DN": 82,
+            "DNa02_L": 0,
+            "DNa02_R": 0,
+            "legs": 0,
+            "EPG": 0
+          },
+          "edge_visits": 454214,
+          "ms": 7.86503
+        },
+        {
+          "seed": 591219,
+          "n_in": 1241,
+          "spikes_each_100ms": [
+            985,
+            129,
+            0,
+            0
+          ],
+          "first_200ms": {
+            "MN9": 0,
+            "KC": 0,
+            "MBON": 4,
+            "DN": 89,
+            "DNa02_L": 0,
+            "DNa02_R": 0,
+            "legs": 0,
+            "EPG": 0
+          },
+          "edge_visits": 481152,
+          "ms": 8.04742
+        },
+        {
+          "seed": 591220,
+          "n_in": 1202,
+          "spikes_each_100ms": [
+            941,
+            59,
+            0,
+            0
+          ],
+          "first_200ms": {
+            "MN9": 0,
+            "KC": 0,
+            "MBON": 4,
+            "DN": 73,
+            "DNa02_L": 0,
+            "DNa02_R": 0,
+            "legs": 0,
+            "EPG": 0
+          },
+          "edge_visits": 445372,
+          "ms": 7.41591
+        }
+      ]
+    },
+    {
+      "name": "sugar_bitter",
+      "inputs": [
+        [
+          "sugar",
+          200
+        ],
+        [
+          "bitter",
+          200
+        ]
+      ],
+      "gain": 0.5,
+      "trials": [
+        {
+          "seed": 591218,
+          "n_in": 1206,
+          "spikes_each_100ms": [
+            1499,
+            286,
+            0,
+            0
+          ],
+          "first_200ms": {
+            "MN9": 0,
+            "KC": 0,
+            "MBON": 10,
+            "DN": 114,
+            "DNa02_L": 0,
+            "DNa02_R": 0,
+            "legs": 0,
+            "EPG": 0
+          },
+          "edge_visits": 756939,
+          "ms": 13.12153
+        },
+        {
+          "seed": 591219,
+          "n_in": 1241,
+          "spikes_each_100ms": [
+            1566,
+            509,
+            0,
+            0
+          ],
+          "first_200ms": {
+            "MN9": 0,
+            "KC": 0,
+            "MBON": 10,
+            "DN": 127,
+            "DNa02_L": 0,
+            "DNa02_R": 0,
+            "legs": 0,
+            "EPG": 0
+          },
+          "edge_visits": 776455,
+          "ms": 12.79859
+        },
+        {
+          "seed": 591220,
+          "n_in": 1202,
+          "spikes_each_100ms": [
+            1436,
+            504,
+            292,
+            0
+          ],
+          "first_200ms": {
+            "MN9": 0,
+            "KC": 0,
+            "MBON": 9,
+            "DN": 104,
+            "DNa02_L": 0,
+            "DNa02_R": 0,
+            "legs": 0,
+            "EPG": 0
+          },
+          "edge_visits": 812693,
+          "ms": 13.36972
+        }
+      ]
+    },
+    {
+      "name": "sugar_bitter",
+      "inputs": [
+        [
+          "sugar",
+          200
+        ],
+        [
+          "bitter",
+          200
+        ]
+      ],
+      "gain": 0.595,
+      "trials": [
+        {
+          "seed": 591218,
+          "n_in": 1206,
+          "spikes_each_100ms": [
+            2625,
+            612,
+            0,
+            0
+          ],
+          "first_200ms": {
+            "MN9": 0,
+            "KC": 0,
+            "MBON": 38,
+            "DN": 171,
+            "DNa02_L": 0,
+            "DNa02_R": 0,
+            "legs": 0,
+            "EPG": 0
+          },
+          "edge_visits": 1522001,
+          "ms": 25.24433
+        },
+        {
+          "seed": 591219,
+          "n_in": 1241,
+          "spikes_each_100ms": [
+            2690,
+            1178,
+            615,
+            749
+          ],
+          "first_200ms": {
+            "MN9": 0,
+            "KC": 0,
+            "MBON": 41,
+            "DN": 188,
+            "DNa02_L": 0,
+            "DNa02_R": 0,
+            "legs": 0,
+            "EPG": 0
+          },
+          "edge_visits": 2577118,
+          "ms": 41.35419
+        },
+        {
+          "seed": 591220,
+          "n_in": 1202,
+          "spikes_each_100ms": [
+            2624,
+            1043,
+            715,
+            528
+          ],
+          "first_200ms": {
+            "MN9": 0,
+            "KC": 0,
+            "MBON": 38,
+            "DN": 178,
+            "DNa02_L": 0,
+            "DNa02_R": 0,
+            "legs": 0,
+            "EPG": 0
+          },
+          "edge_visits": 2330525,
+          "ms": 37.10455
+        }
+      ]
+    },
+    {
+      "name": "sugar_bitter",
+      "inputs": [
+        [
+          "sugar",
+          200
+        ],
+        [
+          "bitter",
+          200
+        ]
+      ],
+      "gain": 0.707,
+      "trials": [
+        {
+          "seed": 591218,
+          "n_in": 1206,
+          "spikes_each_100ms": [
+            3692,
+            2097,
+            34724,
+            68771
+          ],
+          "first_200ms": {
+            "MN9": 0,
+            "KC": 0,
+            "MBON": 78,
+            "DN": 266,
+            "DNa02_L": 0,
+            "DNa02_R": 0,
+            "legs": 2,
+            "EPG": 0
+          },
+          "edge_visits": 45584240,
+          "ms": 856.31741
+        },
+        {
+          "seed": 591219,
+          "n_in": 1241,
+          "spikes_each_100ms": [
+            4164,
+            41683,
+            68544,
+            69191
+          ],
+          "first_200ms": {
+            "MN9": 0,
+            "KC": 14165,
+            "MBON": 840,
+            "DN": 728,
+            "DNa02_L": 0,
+            "DNa02_R": 0,
+            "legs": 75,
+            "EPG": 48
+          },
+          "edge_visits": 76008602,
+          "ms": 1444.99245
+        },
+        {
+          "seed": 591220,
+          "n_in": 1202,
+          "spikes_each_100ms": [
+            4102,
+            21344,
+            67973,
+            67999
+          ],
+          "first_200ms": {
+            "MN9": 0,
+            "KC": 6565,
+            "MBON": 432,
+            "DN": 528,
+            "DNa02_L": 0,
+            "DNa02_R": 0,
+            "legs": 37,
+            "EPG": 39
+          },
+          "edge_visits": 67101374,
+          "ms": 1273.35096
+        }
+      ]
+    },
+    {
+      "name": "sugar_bitter",
+      "inputs": [
+        [
+          "sugar",
+          200
+        ],
+        [
+          "bitter",
+          200
+        ]
+      ],
+      "gain": 0.84,
+      "trials": [
+        {
+          "seed": 591218,
+          "n_in": 1206,
+          "spikes_each_100ms": [
+            6206,
+            72131,
+            95788,
+            96240
+          ],
+          "first_200ms": {
+            "MN9": 0,
+            "KC": 25567,
+            "MBON": 1343,
+            "DN": 1127,
+            "DNa02_L": 1,
+            "DNa02_R": 0,
+            "legs": 104,
+            "EPG": 124
+          },
+          "edge_visits": 103721497,
+          "ms": 2012.39498
+        },
+        {
+          "seed": 591219,
+          "n_in": 1241,
+          "spikes_each_100ms": [
+            8471,
+            82823,
+            96206,
+            96853
+          ],
+          "first_200ms": {
+            "MN9": 1,
+            "KC": 30895,
+            "MBON": 1587,
+            "DN": 1314,
+            "DNa02_L": 0,
+            "DNa02_R": 0,
+            "legs": 142,
+            "EPG": 156
+          },
+          "edge_visits": 108775837,
+          "ms": 2116.30274
+        },
+        {
+          "seed": 591220,
+          "n_in": 1202,
+          "spikes_each_100ms": [
+            9345,
+            87790,
+            97696,
+            96921
+          ],
+          "first_200ms": {
+            "MN9": 0,
+            "KC": 33681,
+            "MBON": 1700,
+            "DN": 1375,
+            "DNa02_L": 0,
+            "DNa02_R": 0,
+            "legs": 149,
+            "EPG": 197
+          },
+          "edge_visits": 111346440,
+          "ms": 2179.62506
+        }
+      ]
+    },
+    {
+      "name": "sugar_bitter",
+      "inputs": [
+        [
+          "sugar",
+          200
+        ],
+        [
+          "bitter",
+          200
+        ]
+      ],
+      "gain": 1.0,
+      "trials": [
+        {
+          "seed": 591218,
+          "n_in": 1206,
+          "spikes_each_100ms": [
+            21199,
+            115220,
+            118974,
+            120210
+          ],
+          "first_200ms": {
+            "MN9": 0,
+            "KC": 47968,
+            "MBON": 2280,
+            "DN": 1986,
+            "DNa02_L": 0,
+            "DNa02_R": 0,
+            "legs": 242,
+            "EPG": 347
+          },
+          "edge_visits": 139365512,
+          "ms": 2661.16458
+        },
+        {
+          "seed": 591219,
+          "n_in": 1241,
+          "spikes_each_100ms": [
+            23998,
+            116708,
+            118184,
+            119111
+          ],
+          "first_200ms": {
+            "MN9": 0,
+            "KC": 50367,
+            "MBON": 2375,
+            "DN": 2001,
+            "DNa02_L": 0,
+            "DNa02_R": 0,
+            "legs": 272,
+            "EPG": 373
+          },
+          "edge_visits": 139945862,
+          "ms": 2742.13864
+        },
+        {
+          "seed": 591220,
+          "n_in": 1202,
+          "spikes_each_100ms": [
+            31497,
+            117651,
+            118529,
+            119825
+          ],
+          "first_200ms": {
+            "MN9": 0,
+            "KC": 55971,
+            "MBON": 2607,
+            "DN": 2054,
+            "DNa02_L": 1,
+            "DNa02_R": 0,
+            "legs": 262,
+            "EPG": 314
+          },
+          "edge_visits": 142528879,
+          "ms": 2776.08531
+        }
+      ]
+    },
+    {
+      "name": "dm1",
+      "inputs": [
+        [
+          "dm1",
+          200
+        ]
+      ],
+      "gain": 0.35,
+      "trials": [
+        {
+          "seed": 591218,
+          "n_in": 1515,
+          "spikes_each_100ms": [
+            9719,
+            13833,
+            13833,
+            13737
+          ],
+          "first_200ms": {
+            "MN9": 0,
+            "KC": 710,
+            "MBON": 39,
+            "DN": 292,
+            "DNa02_L": 0,
+            "DNa02_R": 0,
+            "legs": 9,
+            "EPG": 0
+          },
+          "edge_visits": 27330973,
+          "ms": 429.64168
+        },
+        {
+          "seed": 591219,
+          "n_in": 1468,
+          "spikes_each_100ms": [
+            10283,
+            13661,
+            13670,
+            13730
+          ],
+          "first_200ms": {
+            "MN9": 0,
+            "KC": 664,
+            "MBON": 34,
+            "DN": 290,
+            "DNa02_L": 0,
+            "DNa02_R": 0,
+            "legs": 9,
+            "EPG": 0
+          },
+          "edge_visits": 27480463,
+          "ms": 433.95615
+        },
+        {
+          "seed": 591220,
+          "n_in": 1457,
+          "spikes_each_100ms": [
+            9912,
+            13792,
+            13759,
+            13918
+          ],
+          "first_200ms": {
+            "MN9": 0,
+            "KC": 730,
+            "MBON": 37,
+            "DN": 285,
+            "DNa02_L": 0,
+            "DNa02_R": 0,
+            "legs": 7,
+            "EPG": 0
+          },
+          "edge_visits": 27434401,
+          "ms": 433.89381
+        }
+      ]
+    },
+    {
+      "name": "dm1",
+      "inputs": [
+        [
+          "dm1",
+          200
+        ]
+      ],
+      "gain": 0.42,
+      "trials": [
+        {
+          "seed": 591218,
+          "n_in": 1515,
+          "spikes_each_100ms": [
+            13896,
+            18356,
+            18372,
+            18334
+          ],
+          "first_200ms": {
+            "MN9": 2,
+            "KC": 2024,
+            "MBON": 147,
+            "DN": 456,
+            "DNa02_L": 0,
+            "DNa02_R": 0,
+            "legs": 56,
+            "EPG": 0
+          },
+          "edge_visits": 34729311,
+          "ms": 580.8018
+        },
+        {
+          "seed": 591219,
+          "n_in": 1468,
+          "spikes_each_100ms": [
+            14098,
+            18510,
+            18508,
+            18491
+          ],
+          "first_200ms": {
+            "MN9": 2,
+            "KC": 2080,
+            "MBON": 153,
+            "DN": 491,
+            "DNa02_L": 1,
+            "DNa02_R": 0,
+            "legs": 60,
+            "EPG": 0
+          },
+          "edge_visits": 35150859,
+          "ms": 586.5328
+        },
+        {
+          "seed": 591220,
+          "n_in": 1457,
+          "spikes_each_100ms": [
+            13719,
+            18371,
+            18441,
+            18442
+          ],
+          "first_200ms": {
+            "MN9": 2,
+            "KC": 1921,
+            "MBON": 144,
+            "DN": 485,
+            "DNa02_L": 1,
+            "DNa02_R": 0,
+            "legs": 60,
+            "EPG": 0
+          },
+          "edge_visits": 34783853,
+          "ms": 565.6435
+        }
+      ]
+    },
+    {
+      "name": "dm1",
+      "inputs": [
+        [
+          "dm1",
+          200
+        ]
+      ],
+      "gain": 0.5,
+      "trials": [
+        {
+          "seed": 591218,
+          "n_in": 1515,
+          "spikes_each_100ms": [
+            22871,
+            32597,
+            32034,
+            32654
+          ],
+          "first_200ms": {
+            "MN9": 7,
+            "KC": 13105,
+            "MBON": 1048,
+            "DN": 742,
+            "DNa02_L": 1,
+            "DNa02_R": 0,
+            "legs": 108,
+            "EPG": 17
+          },
+          "edge_visits": 57449903,
+          "ms": 973.55625
+        },
+        {
+          "seed": 591219,
+          "n_in": 1468,
+          "spikes_each_100ms": [
+            22547,
+            32394,
+            32116,
+            32343
+          ],
+          "first_200ms": {
+            "MN9": 6,
+            "KC": 12689,
+            "MBON": 1040,
+            "DN": 754,
+            "DNa02_L": 0,
+            "DNa02_R": 0,
+            "legs": 111,
+            "EPG": 16
+          },
+          "edge_visits": 57823964,
+          "ms": 975.99133
+        },
+        {
+          "seed": 591220,
+          "n_in": 1457,
+          "spikes_each_100ms": [
+            21405,
+            32142,
+            31970,
+            31680
+          ],
+          "first_200ms": {
+            "MN9": 9,
+            "KC": 12612,
+            "MBON": 1017,
+            "DN": 702,
+            "DNa02_L": 1,
+            "DNa02_R": 0,
+            "legs": 99,
+            "EPG": 3
+          },
+          "edge_visits": 56256018,
+          "ms": 978.91556
+        }
+      ]
+    },
+    {
+      "name": "dm1",
+      "inputs": [
+        [
+          "dm1",
+          200
+        ]
+      ],
+      "gain": 0.595,
+      "trials": [
+        {
+          "seed": 591218,
+          "n_in": 1515,
+          "spikes_each_100ms": [
+            36000,
+            51135,
+            50424,
+            50852
+          ],
+          "first_200ms": {
+            "MN9": 7,
+            "KC": 28533,
+            "MBON": 1775,
+            "DN": 1085,
+            "DNa02_L": 0,
+            "DNa02_R": 0,
+            "legs": 175,
+            "EPG": 239
+          },
+          "edge_visits": 82590219,
+          "ms": 1447.11285
+        },
+        {
+          "seed": 591219,
+          "n_in": 1468,
+          "spikes_each_100ms": [
+            36642,
+            50696,
+            50793,
+            51468
+          ],
+          "first_200ms": {
+            "MN9": 6,
+            "KC": 28542,
+            "MBON": 1789,
+            "DN": 1068,
+            "DNa02_L": 1,
+            "DNa02_R": 0,
+            "legs": 160,
+            "EPG": 219
+          },
+          "edge_visits": 83035389,
+          "ms": 1461.40525
+        },
+        {
+          "seed": 591220,
+          "n_in": 1457,
+          "spikes_each_100ms": [
+            36539,
+            51434,
+            50682,
+            51354
+          ],
+          "first_200ms": {
+            "MN9": 8,
+            "KC": 28545,
+            "MBON": 1786,
+            "DN": 1095,
+            "DNa02_L": 2,
+            "DNa02_R": 0,
+            "legs": 159,
+            "EPG": 270
+          },
+          "edge_visits": 82903776,
+          "ms": 1472.50923
+        }
+      ]
+    },
+    {
+      "name": "dm1",
+      "inputs": [
+        [
+          "dm1",
+          200
+        ]
+      ],
+      "gain": 0.707,
+      "trials": [
+        {
+          "seed": 591218,
+          "n_in": 1515,
+          "spikes_each_100ms": [
+            51270,
+            68257,
+            68122,
+            68046
+          ],
+          "first_200ms": {
+            "MN9": 8,
+            "KC": 42721,
+            "MBON": 2271,
+            "DN": 1456,
+            "DNa02_L": 1,
+            "DNa02_R": 0,
+            "legs": 180,
+            "EPG": 334
+          },
+          "edge_visits": 106198008,
+          "ms": 1946.57383
+        },
+        {
+          "seed": 591219,
+          "n_in": 1468,
+          "spikes_each_100ms": [
+            51273,
+            68314,
+            68529,
+            67394
+          ],
+          "first_200ms": {
+            "MN9": 7,
+            "KC": 42821,
+            "MBON": 2281,
+            "DN": 1433,
+            "DNa02_L": 0,
+            "DNa02_R": 0,
+            "legs": 184,
+            "EPG": 354
+          },
+          "edge_visits": 105848994,
+          "ms": 2003.30009
+        },
+        {
+          "seed": 591220,
+          "n_in": 1457,
+          "spikes_each_100ms": [
+            52092,
+            67932,
+            68167,
+            67562
+          ],
+          "first_200ms": {
+            "MN9": 8,
+            "KC": 42993,
+            "MBON": 2286,
+            "DN": 1454,
+            "DNa02_L": 0,
+            "DNa02_R": 0,
+            "legs": 201,
+            "EPG": 303
+          },
+          "edge_visits": 105960664,
+          "ms": 1917.01207
+        }
+      ]
+    },
+    {
+      "name": "dm1",
+      "inputs": [
+        [
+          "dm1",
+          200
+        ]
+      ],
+      "gain": 0.84,
+      "trials": [
+        {
+          "seed": 591218,
+          "n_in": 1515,
+          "spikes_each_100ms": [
+            68933,
+            95796,
+            98399,
+            97480
+          ],
+          "first_200ms": {
+            "MN9": 10,
+            "KC": 66561,
+            "MBON": 3240,
+            "DN": 1826,
+            "DNa02_L": 1,
+            "DNa02_R": 0,
+            "legs": 243,
+            "EPG": 365
+          },
+          "edge_visits": 136852979,
+          "ms": 2558.49113
+        },
+        {
+          "seed": 591219,
+          "n_in": 1468,
+          "spikes_each_100ms": [
+            67927,
+            95221,
+            96512,
+            96939
+          ],
+          "first_200ms": {
+            "MN9": 9,
+            "KC": 66029,
+            "MBON": 3198,
+            "DN": 1822,
+            "DNa02_L": 0,
+            "DNa02_R": 0,
+            "legs": 233,
+            "EPG": 394
+          },
+          "edge_visits": 134975132,
+          "ms": 2556.99887
+        },
+        {
+          "seed": 591220,
+          "n_in": 1457,
+          "spikes_each_100ms": [
+            68835,
+            96869,
+            96972,
+            97432
+          ],
+          "first_200ms": {
+            "MN9": 6,
+            "KC": 66788,
+            "MBON": 3230,
+            "DN": 1879,
+            "DNa02_L": 0,
+            "DNa02_R": 0,
+            "legs": 242,
+            "EPG": 373
+          },
+          "edge_visits": 136206620,
+          "ms": 2465.37
+        }
+      ]
+    },
+    {
+      "name": "dm1",
+      "inputs": [
+        [
+          "dm1",
+          200
+        ]
+      ],
+      "gain": 1.0,
+      "trials": [
+        {
+          "seed": 591218,
+          "n_in": 1515,
+          "spikes_each_100ms": [
+            91183,
+            117904,
+            119179,
+            119777
+          ],
+          "first_200ms": {
+            "MN9": 3,
+            "KC": 85869,
+            "MBON": 3826,
+            "DN": 2244,
+            "DNa02_L": 0,
+            "DNa02_R": 0,
+            "legs": 349,
+            "EPG": 416
+          },
+          "edge_visits": 162946807,
+          "ms": 3048.324
+        },
+        {
+          "seed": 591219,
+          "n_in": 1468,
+          "spikes_each_100ms": [
+            91256,
+            119239,
+            119127,
+            118737
+          ],
+          "first_200ms": {
+            "MN9": 4,
+            "KC": 85659,
+            "MBON": 3813,
+            "DN": 2345,
+            "DNa02_L": 2,
+            "DNa02_R": 0,
+            "legs": 360,
+            "EPG": 432
+          },
+          "edge_visits": 163425661,
+          "ms": 3098.8338
+        },
+        {
+          "seed": 591220,
+          "n_in": 1457,
+          "spikes_each_100ms": [
+            91555,
+            119717,
+            118957,
+            119108
+          ],
+          "first_200ms": {
+            "MN9": 4,
+            "KC": 85868,
+            "MBON": 3816,
+            "DN": 2302,
+            "DNa02_L": 1,
+            "DNa02_R": 0,
+            "legs": 343,
+            "EPG": 476
+          },
+          "edge_visits": 163623456,
+          "ms": 3101.50911
+        }
+      ]
+    },
+    {
+      "name": "olfactory_L",
+      "inputs": [
+        [
+          "olfactory_L",
+          20
+        ]
+      ],
+      "gain": 0.35,
+      "trials": [
+        {
+          "seed": 591218,
+          "n_in": 1805,
+          "spikes_each_100ms": [
+            9162,
+            13835,
+            13717,
+            13566
+          ],
+          "first_200ms": {
+            "MN9": 0,
+            "KC": 655,
+            "MBON": 38,
+            "DN": 283,
+            "DNa02_L": 0,
+            "DNa02_R": 0,
+            "legs": 10,
+            "EPG": 0
+          },
+          "edge_visits": 26854381,
+          "ms": 459.345
+        },
+        {
+          "seed": 591219,
+          "n_in": 1758,
+          "spikes_each_100ms": [
+            10304,
+            13671,
+            13703,
+            13799
+          ],
+          "first_200ms": {
+            "MN9": 0,
+            "KC": 678,
+            "MBON": 40,
+            "DN": 298,
+            "DNa02_L": 0,
+            "DNa02_R": 0,
+            "legs": 11,
+            "EPG": 0
+          },
+          "edge_visits": 27471625,
+          "ms": 470.17893
+        },
+        {
+          "seed": 591220,
+          "n_in": 1749,
+          "spikes_each_100ms": [
+            10385,
+            13861,
+            13727,
+            13737
+          ],
+          "first_200ms": {
+            "MN9": 0,
+            "KC": 679,
+            "MBON": 40,
+            "DN": 302,
+            "DNa02_L": 0,
+            "DNa02_R": 0,
+            "legs": 11,
+            "EPG": 0
+          },
+          "edge_visits": 27576307,
+          "ms": 471.81743
+        }
+      ]
+    },
+    {
+      "name": "olfactory_L",
+      "inputs": [
+        [
+          "olfactory_L",
+          20
+        ]
+      ],
+      "gain": 0.42,
+      "trials": [
+        {
+          "seed": 591218,
+          "n_in": 1805,
+          "spikes_each_100ms": [
+            12906,
+            18368,
+            18540,
+            18231
+          ],
+          "first_200ms": {
+            "MN9": 2,
+            "KC": 1823,
+            "MBON": 148,
+            "DN": 473,
+            "DNa02_L": 2,
+            "DNa02_R": 0,
+            "legs": 48,
+            "EPG": 0
+          },
+          "edge_visits": 34313401,
+          "ms": 605.07596
+        },
+        {
+          "seed": 591219,
+          "n_in": 1758,
+          "spikes_each_100ms": [
+            14177,
+            18358,
+            18254,
+            18129
+          ],
+          "first_200ms": {
+            "MN9": 2,
+            "KC": 1952,
+            "MBON": 160,
+            "DN": 492,
+            "DNa02_L": 2,
+            "DNa02_R": 0,
+            "legs": 59,
+            "EPG": 0
+          },
+          "edge_visits": 34699250,
+          "ms": 610.81011
+        },
+        {
+          "seed": 591220,
+          "n_in": 1749,
+          "spikes_each_100ms": [
+            14240,
+            18119,
+            18273,
+            18382
+          ],
+          "first_200ms": {
+            "MN9": 2,
+            "KC": 1792,
+            "MBON": 143,
+            "DN": 475,
+            "DNa02_L": 1,
+            "DNa02_R": 0,
+            "legs": 62,
+            "EPG": 0
+          },
+          "edge_visits": 34848366,
+          "ms": 615.29737
+        }
+      ]
+    },
+    {
+      "name": "olfactory_L",
+      "inputs": [
+        [
+          "olfactory_L",
+          20
+        ]
+      ],
+      "gain": 0.5,
+      "trials": [
+        {
+          "seed": 591218,
+          "n_in": 1805,
+          "spikes_each_100ms": [
+            21496,
+            32191,
+            32014,
+            32102
+          ],
+          "first_200ms": {
+            "MN9": 7,
+            "KC": 12869,
+            "MBON": 1030,
+            "DN": 693,
+            "DNa02_L": 0,
+            "DNa02_R": 0,
+            "legs": 102,
+            "EPG": 17
+          },
+          "edge_visits": 56226159,
+          "ms": 1035.50472
+        },
+        {
+          "seed": 591219,
+          "n_in": 1758,
+          "spikes_each_100ms": [
+            22535,
+            32276,
+            32001,
+            32226
+          ],
+          "first_200ms": {
+            "MN9": 8,
+            "KC": 12809,
+            "MBON": 1036,
+            "DN": 728,
+            "DNa02_L": 2,
+            "DNa02_R": 0,
+            "legs": 106,
+            "EPG": 30
+          },
+          "edge_visits": 57250309,
+          "ms": 1011.81266
+        },
+        {
+          "seed": 591220,
+          "n_in": 1749,
+          "spikes_each_100ms": [
+            22519,
+            32079,
+            32209,
+            31615
+          ],
+          "first_200ms": {
+            "MN9": 7,
+            "KC": 12413,
+            "MBON": 1012,
+            "DN": 735,
+            "DNa02_L": 1,
+            "DNa02_R": 0,
+            "legs": 116,
+            "EPG": 11
+          },
+          "edge_visits": 56820961,
+          "ms": 1010.6091
+        }
+      ]
+    },
+    {
+      "name": "olfactory_L",
+      "inputs": [
+        [
+          "olfactory_L",
+          20
+        ]
+      ],
+      "gain": 0.595,
+      "trials": [
+        {
+          "seed": 591218,
+          "n_in": 1805,
+          "spikes_each_100ms": [
+            34525,
+            50854,
+            51066,
+            50693
+          ],
+          "first_200ms": {
+            "MN9": 7,
+            "KC": 27938,
+            "MBON": 1748,
+            "DN": 1053,
+            "DNa02_L": 0,
+            "DNa02_R": 0,
+            "legs": 144,
+            "EPG": 213
+          },
+          "edge_visits": 82104882,
+          "ms": 1464.2768
+        },
+        {
+          "seed": 591219,
+          "n_in": 1758,
+          "spikes_each_100ms": [
+            35498,
+            50865,
+            50960,
+            50250
+          ],
+          "first_200ms": {
+            "MN9": 6,
+            "KC": 28020,
+            "MBON": 1747,
+            "DN": 1073,
+            "DNa02_L": 1,
+            "DNa02_R": 0,
+            "legs": 150,
+            "EPG": 230
+          },
+          "edge_visits": 82567847,
+          "ms": 1482.15395
+        },
+        {
+          "seed": 591220,
+          "n_in": 1749,
+          "spikes_each_100ms": [
+            35789,
+            50517,
+            51001,
+            50948
+          ],
+          "first_200ms": {
+            "MN9": 7,
+            "KC": 27933,
+            "MBON": 1740,
+            "DN": 1095,
+            "DNa02_L": 2,
+            "DNa02_R": 0,
+            "legs": 163,
+            "EPG": 240
+          },
+          "edge_visits": 82486028,
+          "ms": 1476.25874
+        }
+      ]
+    },
+    {
+      "name": "olfactory_L",
+      "inputs": [
+        [
+          "olfactory_L",
+          20
+        ]
+      ],
+      "gain": 0.707,
+      "trials": [
+        {
+          "seed": 591218,
+          "n_in": 1805,
+          "spikes_each_100ms": [
+            49295,
+            67499,
+            66986,
+            67585
+          ],
+          "first_200ms": {
+            "MN9": 10,
+            "KC": 41830,
+            "MBON": 2213,
+            "DN": 1365,
+            "DNa02_L": 1,
+            "DNa02_R": 0,
+            "legs": 168,
+            "EPG": 353
+          },
+          "edge_visits": 104472939,
+          "ms": 2141.70105
+        },
+        {
+          "seed": 591219,
+          "n_in": 1758,
+          "spikes_each_100ms": [
+            49879,
+            67496,
+            66942,
+            67882
+          ],
+          "first_200ms": {
+            "MN9": 6,
+            "KC": 42012,
+            "MBON": 2222,
+            "DN": 1403,
+            "DNa02_L": 1,
+            "DNa02_R": 0,
+            "legs": 183,
+            "EPG": 315
+          },
+          "edge_visits": 104672854,
+          "ms": 2473.14811
+        },
+        {
+          "seed": 591220,
+          "n_in": 1749,
+          "spikes_each_100ms": [
+            50956,
+            68124,
+            68004,
+            67630
+          ],
+          "first_200ms": {
+            "MN9": 7,
+            "KC": 42582,
+            "MBON": 2243,
+            "DN": 1454,
+            "DNa02_L": 2,
+            "DNa02_R": 0,
+            "legs": 181,
+            "EPG": 338
+          },
+          "edge_visits": 105813298,
+          "ms": 2425.04988
+        }
+      ]
+    },
+    {
+      "name": "olfactory_L",
+      "inputs": [
+        [
+          "olfactory_L",
+          20
+        ]
+      ],
+      "gain": 0.84,
+      "trials": [
+        {
+          "seed": 591218,
+          "n_in": 1805,
+          "spikes_each_100ms": [
+            66090,
+            95301,
+            95949,
+            96891
+          ],
+          "first_200ms": {
+            "MN9": 7,
+            "KC": 64917,
+            "MBON": 3140,
+            "DN": 1803,
+            "DNa02_L": 1,
+            "DNa02_R": 0,
+            "legs": 225,
+            "EPG": 401
+          },
+          "edge_visits": 134351819,
+          "ms": 3132.2333
+        },
+        {
+          "seed": 591219,
+          "n_in": 1758,
+          "spikes_each_100ms": [
+            67001,
+            94870,
+            96821,
+            96671
+          ],
+          "first_200ms": {
+            "MN9": 10,
+            "KC": 65068,
+            "MBON": 3166,
+            "DN": 1826,
+            "DNa02_L": 2,
+            "DNa02_R": 0,
+            "legs": 249,
+            "EPG": 413
+          },
+          "edge_visits": 135132964,
+          "ms": 2826.99874
+        },
+        {
+          "seed": 591220,
+          "n_in": 1749,
+          "spikes_each_100ms": [
+            66742,
+            93029,
+            96265,
+            96455
+          ],
+          "first_200ms": {
+            "MN9": 7,
+            "KC": 64391,
+            "MBON": 3108,
+            "DN": 1803,
+            "DNa02_L": 2,
+            "DNa02_R": 0,
+            "legs": 240,
+            "EPG": 398
+          },
+          "edge_visits": 133949270,
+          "ms": 2867.4597
+        }
+      ]
+    },
+    {
+      "name": "olfactory_L",
+      "inputs": [
+        [
+          "olfactory_L",
+          20
+        ]
+      ],
+      "gain": 1.0,
+      "trials": [
+        {
+          "seed": 591218,
+          "n_in": 1805,
+          "spikes_each_100ms": [
+            86318,
+            118045,
+            117551,
+            118151
+          ],
+          "first_200ms": {
+            "MN9": 4,
+            "KC": 82781,
+            "MBON": 3682,
+            "DN": 2284,
+            "DNa02_L": 5,
+            "DNa02_R": 0,
+            "legs": 336,
+            "EPG": 450
+          },
+          "edge_visits": 161042274,
+          "ms": 3600.27081
+        },
+        {
+          "seed": 591219,
+          "n_in": 1758,
+          "spikes_each_100ms": [
+            88729,
+            117054,
+            117604,
+            117985
+          ],
+          "first_200ms": {
+            "MN9": 6,
+            "KC": 83781,
+            "MBON": 3727,
+            "DN": 2299,
+            "DNa02_L": 4,
+            "DNa02_R": 0,
+            "legs": 330,
+            "EPG": 467
+          },
+          "edge_visits": 161032446,
+          "ms": 3821.35662
+        },
+        {
+          "seed": 591220,
+          "n_in": 1749,
+          "spikes_each_100ms": [
+            87707,
+            117748,
+            117228,
+            117095
+          ],
+          "first_200ms": {
+            "MN9": 4,
+            "KC": 84065,
+            "MBON": 3731,
+            "DN": 2278,
+            "DNa02_L": 1,
+            "DNa02_R": 0,
+            "legs": 331,
+            "EPG": 442
+          },
+          "edge_visits": 160768402,
+          "ms": 3818.42778
+        }
+      ]
+    }
+  ]
+}
