@@ -1,0 +1,1513 @@
+{
+  "best": {
+    "completion": 0.984375,
+    "loss": 0.36068230865394674,
+    "metrics": {
+      "drink": 72.625,
+      "shallow": 0.6571428571428571,
+      "speed": 16.825423254570072,
+      "speed_p95": 31.152240033214326,
+      "turn": 21.192794036131733,
+      "turn_p95": 72.55324804779147
+    },
+    "mirrored": [
+      0.6825396825396826,
+      0.6317460317460317
+    ],
+    "parameters": {
+      "baseline": {
+        "burst": 0.28,
+        "cruise": 18.5,
+        "edge_gain": 16.0,
+        "edge_tau": 0.18,
+        "noise": 1.95,
+        "noise_tau": 0.18,
+        "reversal_rate": 0.018,
+        "speed_sigma": 0.39,
+        "wall_gain": 10.0
+      },
+      "physics": {
+        "flank": 2.0,
+        "lateral": 1.2,
+        "touch": 2.3
+      },
+      "variation": {
+        "drink": 0.2,
+        "speed": 0.225,
+        "turn": 0.117
+      }
+    }
+  },
+  "fork": {
+    "seed": 150201,
+    "surface": "clean",
+    "workers": 640
+  },
+  "rows": [
+    {
+      "completion": 0.98125,
+      "loss": 11.891464421059764,
+      "metrics": {
+        "drink": 72.625,
+        "shallow": 0.7197452229299363,
+        "speed": 17.14675319530053,
+        "speed_p95": 30.91568461597588,
+        "turn": 18.43412610468951,
+        "turn_p95": 55.10866342148523
+      },
+      "mirrored": [
+        0.7350157728706624,
+        0.7041800643086816
+      ],
+      "parameters": {
+        "baseline": {
+          "burst": 0.0,
+          "cruise": 18.5,
+          "edge_gain": 12.0,
+          "edge_tau": 0.18,
+          "noise": 1.8,
+          "noise_tau": 0.18,
+          "reversal_rate": 0.018,
+          "speed_sigma": 0.39,
+          "wall_gain": 10.0
+        },
+        "physics": {
+          "flank": 2.0,
+          "lateral": 1.2,
+          "touch": 2.3
+        },
+        "variation": {
+          "drink": 0.2,
+          "speed": 0.225,
+          "turn": 0.117
+        }
+      }
+    },
+    {
+      "completion": 0.98125,
+      "loss": 11.543950880793766,
+      "metrics": {
+        "drink": 72.625,
+        "shallow": 0.6815286624203821,
+        "speed": 17.205331335274398,
+        "speed_p95": 30.4629375639401,
+        "turn": 18.120043379636687,
+        "turn_p95": 53.96689369213513
+      },
+      "mirrored": [
+        0.7025316455696202,
+        0.6602564102564102
+      ],
+      "parameters": {
+        "baseline": {
+          "burst": 0.0,
+          "cruise": 18.5,
+          "edge_gain": 12.0,
+          "edge_tau": 0.18,
+          "noise": 1.8,
+          "noise_tau": 0.18,
+          "reversal_rate": 0.018,
+          "speed_sigma": 0.39,
+          "wall_gain": 10.0
+        },
+        "physics": {
+          "flank": 2.8,
+          "lateral": 1.2,
+          "touch": 2.3
+        },
+        "variation": {
+          "drink": 0.2,
+          "speed": 0.225,
+          "turn": 0.117
+        }
+      }
+    },
+    {
+      "completion": 0.984375,
+      "loss": 8.793991168151917,
+      "metrics": {
+        "drink": 72.625,
+        "shallow": 0.6571428571428571,
+        "speed": 17.196862003509292,
+        "speed_p95": 31.016033168487155,
+        "turn": 18.753037891562798,
+        "turn_p95": 54.324221834551466
+      },
+      "mirrored": [
+        0.6782334384858044,
+        0.6357827476038339
+      ],
+      "parameters": {
+        "baseline": {
+          "burst": 0.0,
+          "cruise": 18.5,
+          "edge_gain": 16.0,
+          "edge_tau": 0.18,
+          "noise": 1.8,
+          "noise_tau": 0.18,
+          "reversal_rate": 0.018,
+          "speed_sigma": 0.39,
+          "wall_gain": 10.0
+        },
+        "physics": {
+          "flank": 2.0,
+          "lateral": 1.2,
+          "touch": 2.3
+        },
+        "variation": {
+          "drink": 0.2,
+          "speed": 0.225,
+          "turn": 0.117
+        }
+      }
+    },
+    {
+      "completion": 0.9859375,
+      "loss": 10.531455586032061,
+      "metrics": {
+        "drink": 72.625,
+        "shallow": 0.6133122028526149,
+        "speed": 16.833744488714316,
+        "speed_p95": 30.385961563583493,
+        "turn": 18.629216543141844,
+        "turn_p95": 54.507102977785806
+      },
+      "mirrored": [
+        0.6309148264984227,
+        0.5955414012738853
+      ],
+      "parameters": {
+        "baseline": {
+          "burst": 0.0,
+          "cruise": 18.5,
+          "edge_gain": 16.0,
+          "edge_tau": 0.18,
+          "noise": 1.8,
+          "noise_tau": 0.18,
+          "reversal_rate": 0.018,
+          "speed_sigma": 0.39,
+          "wall_gain": 10.0
+        },
+        "physics": {
+          "flank": 2.8,
+          "lateral": 1.2,
+          "touch": 2.3
+        },
+        "variation": {
+          "drink": 0.2,
+          "speed": 0.225,
+          "turn": 0.117
+        }
+      }
+    },
+    {
+      "completion": 0.978125,
+      "loss": 4.544880805032616,
+      "metrics": {
+        "drink": 72.625,
+        "shallow": 0.7044728434504792,
+        "speed": 16.753088269947966,
+        "speed_p95": 31.228099892768068,
+        "turn": 19.32749052723453,
+        "turn_p95": 66.05800448689887
+      },
+      "mirrored": [
+        0.7133757961783439,
+        0.6955128205128205
+      ],
+      "parameters": {
+        "baseline": {
+          "burst": 0.28,
+          "cruise": 18.5,
+          "edge_gain": 12.0,
+          "edge_tau": 0.18,
+          "noise": 1.8,
+          "noise_tau": 0.18,
+          "reversal_rate": 0.018,
+          "speed_sigma": 0.39,
+          "wall_gain": 10.0
+        },
+        "physics": {
+          "flank": 2.0,
+          "lateral": 1.2,
+          "touch": 2.3
+        },
+        "variation": {
+          "drink": 0.2,
+          "speed": 0.225,
+          "turn": 0.117
+        }
+      }
+    },
+    {
+      "completion": 0.98125,
+      "loss": 2.644123930640141,
+      "metrics": {
+        "drink": 72.625,
+        "shallow": 0.6735668789808917,
+        "speed": 16.852348291159203,
+        "speed_p95": 31.37757928284002,
+        "turn": 19.708865098112135,
+        "turn_p95": 65.10230777447686
+      },
+      "mirrored": [
+        0.6984126984126984,
+        0.6485623003194888
+      ],
+      "parameters": {
+        "baseline": {
+          "burst": 0.28,
+          "cruise": 18.5,
+          "edge_gain": 12.0,
+          "edge_tau": 0.18,
+          "noise": 1.8,
+          "noise_tau": 0.18,
+          "reversal_rate": 0.018,
+          "speed_sigma": 0.39,
+          "wall_gain": 10.0
+        },
+        "physics": {
+          "flank": 2.8,
+          "lateral": 1.2,
+          "touch": 2.3
+        },
+        "variation": {
+          "drink": 0.2,
+          "speed": 0.225,
+          "turn": 0.117
+        }
+      }
+    },
+    {
+      "completion": 0.984375,
+      "loss": 1.8276256854688682,
+      "metrics": {
+        "drink": 72.625,
+        "shallow": 0.653968253968254,
+        "speed": 16.61430259943701,
+        "speed_p95": 30.852397545078567,
+        "turn": 20.138876243054042,
+        "turn_p95": 66.26615328573403
+      },
+      "mirrored": [
+        0.6835443037974683,
+        0.6242038216560509
+      ],
+      "parameters": {
+        "baseline": {
+          "burst": 0.28,
+          "cruise": 18.5,
+          "edge_gain": 16.0,
+          "edge_tau": 0.18,
+          "noise": 1.8,
+          "noise_tau": 0.18,
+          "reversal_rate": 0.018,
+          "speed_sigma": 0.39,
+          "wall_gain": 10.0
+        },
+        "physics": {
+          "flank": 2.0,
+          "lateral": 1.2,
+          "touch": 2.3
+        },
+        "variation": {
+          "drink": 0.2,
+          "speed": 0.225,
+          "turn": 0.117
+        }
+      }
+    },
+    {
+      "completion": 0.984375,
+      "loss": 3.644067984600778,
+      "metrics": {
+        "drink": 72.625,
+        "shallow": 0.6063492063492063,
+        "speed": 16.85809665446586,
+        "speed_p95": 30.917727277507062,
+        "turn": 19.895977141475417,
+        "turn_p95": 65.57175702897985
+      },
+      "mirrored": [
+        0.6329113924050633,
+        0.5796178343949044
+      ],
+      "parameters": {
+        "baseline": {
+          "burst": 0.28,
+          "cruise": 18.5,
+          "edge_gain": 16.0,
+          "edge_tau": 0.18,
+          "noise": 1.8,
+          "noise_tau": 0.18,
+          "reversal_rate": 0.018,
+          "speed_sigma": 0.39,
+          "wall_gain": 10.0
+        },
+        "physics": {
+          "flank": 2.8,
+          "lateral": 1.2,
+          "touch": 2.3
+        },
+        "variation": {
+          "drink": 0.2,
+          "speed": 0.225,
+          "turn": 0.117
+        }
+      }
+    },
+    {
+      "completion": 0.9703125,
+      "loss": 2.009249858090575,
+      "metrics": {
+        "drink": 72.625,
+        "shallow": 0.6908212560386473,
+        "speed": 16.333027450087542,
+        "speed_p95": 29.836634453351525,
+        "turn": 20.985346557411464,
+        "turn_p95": 75.2987339321014
+      },
+      "mirrored": [
+        0.7019230769230769,
+        0.6796116504854369
+      ],
+      "parameters": {
+        "baseline": {
+          "burst": 0.55,
+          "cruise": 18.5,
+          "edge_gain": 12.0,
+          "edge_tau": 0.18,
+          "noise": 1.8,
+          "noise_tau": 0.18,
+          "reversal_rate": 0.018,
+          "speed_sigma": 0.39,
+          "wall_gain": 10.0
+        },
+        "physics": {
+          "flank": 2.0,
+          "lateral": 1.2,
+          "touch": 2.3
+        },
+        "variation": {
+          "drink": 0.2,
+          "speed": 0.225,
+          "turn": 0.117
+        }
+      }
+    },
+    {
+      "completion": 0.978125,
+      "loss": 0.5346568502230624,
+      "metrics": {
+        "drink": 72.625,
+        "shallow": 0.6597444089456869,
+        "speed": 16.84603205618183,
+        "speed_p95": 31.057378117089854,
+        "turn": 21.4481421881491,
+        "turn_p95": 75.36294649974428
+      },
+      "mirrored": [
+        0.6869009584664537,
+        0.6325878594249201
+      ],
+      "parameters": {
+        "baseline": {
+          "burst": 0.55,
+          "cruise": 18.5,
+          "edge_gain": 12.0,
+          "edge_tau": 0.18,
+          "noise": 1.8,
+          "noise_tau": 0.18,
+          "reversal_rate": 0.018,
+          "speed_sigma": 0.39,
+          "wall_gain": 10.0
+        },
+        "physics": {
+          "flank": 2.8,
+          "lateral": 1.2,
+          "touch": 2.3
+        },
+        "variation": {
+          "drink": 0.2,
+          "speed": 0.225,
+          "turn": 0.117
+        }
+      }
+    },
+    {
+      "completion": 0.9734375,
+      "loss": 1.0549576913898782,
+      "metrics": {
+        "drink": 72.625,
+        "shallow": 0.6500802568218299,
+        "speed": 16.65817370364893,
+        "speed_p95": 30.858315486896274,
+        "turn": 21.93763287453495,
+        "turn_p95": 75.66010054542363
+      },
+      "mirrored": [
+        0.6720257234726688,
+        0.6282051282051282
+      ],
+      "parameters": {
+        "baseline": {
+          "burst": 0.55,
+          "cruise": 18.5,
+          "edge_gain": 16.0,
+          "edge_tau": 0.18,
+          "noise": 1.8,
+          "noise_tau": 0.18,
+          "reversal_rate": 0.018,
+          "speed_sigma": 0.39,
+          "wall_gain": 10.0
+        },
+        "physics": {
+          "flank": 2.0,
+          "lateral": 1.2,
+          "touch": 2.3
+        },
+        "variation": {
+          "drink": 0.2,
+          "speed": 0.225,
+          "turn": 0.117
+        }
+      }
+    },
+    {
+      "completion": 0.9765625,
+      "loss": 2.0626529735539596,
+      "metrics": {
+        "drink": 72.625,
+        "shallow": 0.6064,
+        "speed": 16.772583935459352,
+        "speed_p95": 31.207792305900053,
+        "turn": 20.98524815449688,
+        "turn_p95": 74.8653996679091
+      },
+      "mirrored": [
+        0.6178343949044586,
+        0.594855305466238
+      ],
+      "parameters": {
+        "baseline": {
+          "burst": 0.55,
+          "cruise": 18.5,
+          "edge_gain": 16.0,
+          "edge_tau": 0.18,
+          "noise": 1.8,
+          "noise_tau": 0.18,
+          "reversal_rate": 0.018,
+          "speed_sigma": 0.39,
+          "wall_gain": 10.0
+        },
+        "physics": {
+          "flank": 2.8,
+          "lateral": 1.2,
+          "touch": 2.3
+        },
+        "variation": {
+          "drink": 0.2,
+          "speed": 0.225,
+          "turn": 0.117
+        }
+      }
+    },
+    {
+      "completion": 0.978125,
+      "loss": 7.5475598237742085,
+      "metrics": {
+        "drink": 72.625,
+        "shallow": 0.7188498402555911,
+        "speed": 16.997362644010927,
+        "speed_p95": 30.64394288849745,
+        "turn": 19.496269398351647,
+        "turn_p95": 58.38298344607868
+      },
+      "mirrored": [
+        0.7333333333333333,
+        0.7041800643086816
+      ],
+      "parameters": {
+        "baseline": {
+          "burst": 0.0,
+          "cruise": 18.5,
+          "edge_gain": 12.0,
+          "edge_tau": 0.18,
+          "noise": 1.95,
+          "noise_tau": 0.18,
+          "reversal_rate": 0.018,
+          "speed_sigma": 0.39,
+          "wall_gain": 10.0
+        },
+        "physics": {
+          "flank": 2.0,
+          "lateral": 1.2,
+          "touch": 2.3
+        },
+        "variation": {
+          "drink": 0.2,
+          "speed": 0.225,
+          "turn": 0.117
+        }
+      }
+    },
+    {
+      "completion": 0.98125,
+      "loss": 5.405106711739845,
+      "metrics": {
+        "drink": 72.625,
+        "shallow": 0.6847133757961783,
+        "speed": 16.942158361757073,
+        "speed_p95": 30.899628257134587,
+        "turn": 19.712002566258054,
+        "turn_p95": 57.91359174482701
+      },
+      "mirrored": [
+        0.7088607594936709,
+        0.6602564102564102
+      ],
+      "parameters": {
+        "baseline": {
+          "burst": 0.0,
+          "cruise": 18.5,
+          "edge_gain": 12.0,
+          "edge_tau": 0.18,
+          "noise": 1.95,
+          "noise_tau": 0.18,
+          "reversal_rate": 0.018,
+          "speed_sigma": 0.39,
+          "wall_gain": 10.0
+        },
+        "physics": {
+          "flank": 2.8,
+          "lateral": 1.2,
+          "touch": 2.3
+        },
+        "variation": {
+          "drink": 0.2,
+          "speed": 0.225,
+          "turn": 0.117
+        }
+      }
+    },
+    {
+      "completion": 0.98125,
+      "loss": 4.579759307392718,
+      "metrics": {
+        "drink": 72.625,
+        "shallow": 0.6592356687898089,
+        "speed": 17.038035343029602,
+        "speed_p95": 30.903076387575844,
+        "turn": 19.887786247969323,
+        "turn_p95": 57.8636995744572
+      },
+      "mirrored": [
+        0.6857142857142857,
+        0.6325878594249201
+      ],
+      "parameters": {
+        "baseline": {
+          "burst": 0.0,
+          "cruise": 18.5,
+          "edge_gain": 16.0,
+          "edge_tau": 0.18,
+          "noise": 1.95,
+          "noise_tau": 0.18,
+          "reversal_rate": 0.018,
+          "speed_sigma": 0.39,
+          "wall_gain": 10.0
+        },
+        "physics": {
+          "flank": 2.0,
+          "lateral": 1.2,
+          "touch": 2.3
+        },
+        "variation": {
+          "drink": 0.2,
+          "speed": 0.225,
+          "turn": 0.117
+        }
+      }
+    },
+    {
+      "completion": 0.9828125,
+      "loss": 5.837225142529327,
+      "metrics": {
+        "drink": 72.625,
+        "shallow": 0.6120826709062003,
+        "speed": 16.482726309479617,
+        "speed_p95": 29.97920396436676,
+        "turn": 19.89386828530984,
+        "turn_p95": 59.243368710542235
+      },
+      "mirrored": [
+        0.6277602523659306,
+        0.5961538461538461
+      ],
+      "parameters": {
+        "baseline": {
+          "burst": 0.0,
+          "cruise": 18.5,
+          "edge_gain": 16.0,
+          "edge_tau": 0.18,
+          "noise": 1.95,
+          "noise_tau": 0.18,
+          "reversal_rate": 0.018,
+          "speed_sigma": 0.39,
+          "wall_gain": 10.0
+        },
+        "physics": {
+          "flank": 2.8,
+          "lateral": 1.2,
+          "touch": 2.3
+        },
+        "variation": {
+          "drink": 0.2,
+          "speed": 0.225,
+          "turn": 0.117
+        }
+      }
+    },
+    {
+      "completion": 0.9765625,
+      "loss": 1.4238916705430535,
+      "metrics": {
+        "drink": 72.625,
+        "shallow": 0.6976,
+        "speed": 17.004742544355135,
+        "speed_p95": 30.685940098925514,
+        "turn": 21.383509954900575,
+        "turn_p95": 71.08278982731319
+      },
+      "mirrored": [
+        0.7133757961783439,
+        0.6816720257234726
+      ],
+      "parameters": {
+        "baseline": {
+          "burst": 0.28,
+          "cruise": 18.5,
+          "edge_gain": 12.0,
+          "edge_tau": 0.18,
+          "noise": 1.95,
+          "noise_tau": 0.18,
+          "reversal_rate": 0.018,
+          "speed_sigma": 0.39,
+          "wall_gain": 10.0
+        },
+        "physics": {
+          "flank": 2.0,
+          "lateral": 1.2,
+          "touch": 2.3
+        },
+        "variation": {
+          "drink": 0.2,
+          "speed": 0.225,
+          "turn": 0.117
+        }
+      }
+    },
+    {
+      "completion": 0.984375,
+      "loss": 0.6892844801498208,
+      "metrics": {
+        "drink": 72.625,
+        "shallow": 0.6698412698412698,
+        "speed": 16.711324350496817,
+        "speed_p95": 31.20546594805397,
+        "turn": 21.584701783853184,
+        "turn_p95": 71.05100142668881
+      },
+      "mirrored": [
+        0.6952380952380952,
+        0.6444444444444445
+      ],
+      "parameters": {
+        "baseline": {
+          "burst": 0.28,
+          "cruise": 18.5,
+          "edge_gain": 12.0,
+          "edge_tau": 0.18,
+          "noise": 1.95,
+          "noise_tau": 0.18,
+          "reversal_rate": 0.018,
+          "speed_sigma": 0.39,
+          "wall_gain": 10.0
+        },
+        "physics": {
+          "flank": 2.8,
+          "lateral": 1.2,
+          "touch": 2.3
+        },
+        "variation": {
+          "drink": 0.2,
+          "speed": 0.225,
+          "turn": 0.117
+        }
+      }
+    },
+    {
+      "completion": 0.984375,
+      "loss": 0.36068230865394674,
+      "metrics": {
+        "drink": 72.625,
+        "shallow": 0.6571428571428571,
+        "speed": 16.825423254570072,
+        "speed_p95": 31.152240033214326,
+        "turn": 21.192794036131733,
+        "turn_p95": 72.55324804779147
+      },
+      "mirrored": [
+        0.6825396825396826,
+        0.6317460317460317
+      ],
+      "parameters": {
+        "baseline": {
+          "burst": 0.28,
+          "cruise": 18.5,
+          "edge_gain": 16.0,
+          "edge_tau": 0.18,
+          "noise": 1.95,
+          "noise_tau": 0.18,
+          "reversal_rate": 0.018,
+          "speed_sigma": 0.39,
+          "wall_gain": 10.0
+        },
+        "physics": {
+          "flank": 2.0,
+          "lateral": 1.2,
+          "touch": 2.3
+        },
+        "variation": {
+          "drink": 0.2,
+          "speed": 0.225,
+          "turn": 0.117
+        }
+      }
+    },
+    {
+      "completion": 0.978125,
+      "loss": 2.017050038219989,
+      "metrics": {
+        "drink": 72.625,
+        "shallow": 0.6054313099041534,
+        "speed": 16.965549675914232,
+        "speed_p95": 30.51097583674367,
+        "turn": 21.42948042741542,
+        "turn_p95": 71.74356377856621
+      },
+      "mirrored": [
+        0.6242038216560509,
+        0.5865384615384616
+      ],
+      "parameters": {
+        "baseline": {
+          "burst": 0.28,
+          "cruise": 18.5,
+          "edge_gain": 16.0,
+          "edge_tau": 0.18,
+          "noise": 1.95,
+          "noise_tau": 0.18,
+          "reversal_rate": 0.018,
+          "speed_sigma": 0.39,
+          "wall_gain": 10.0
+        },
+        "physics": {
+          "flank": 2.8,
+          "lateral": 1.2,
+          "touch": 2.3
+        },
+        "variation": {
+          "drink": 0.2,
+          "speed": 0.225,
+          "turn": 0.117
+        }
+      }
+    },
+    {
+      "completion": 0.9703125,
+      "loss": 4.475703701620583,
+      "metrics": {
+        "drink": 72.625,
+        "shallow": 0.6811594202898551,
+        "speed": 16.82759831199291,
+        "speed_p95": 30.7908620124257,
+        "turn": 23.30833542000049,
+        "turn_p95": 80.51788204818968
+      },
+      "mirrored": [
+        0.7009646302250804,
+        0.6612903225806451
+      ],
+      "parameters": {
+        "baseline": {
+          "burst": 0.55,
+          "cruise": 18.5,
+          "edge_gain": 12.0,
+          "edge_tau": 0.18,
+          "noise": 1.95,
+          "noise_tau": 0.18,
+          "reversal_rate": 0.018,
+          "speed_sigma": 0.39,
+          "wall_gain": 10.0
+        },
+        "physics": {
+          "flank": 2.0,
+          "lateral": 1.2,
+          "touch": 2.3
+        },
+        "variation": {
+          "drink": 0.2,
+          "speed": 0.225,
+          "turn": 0.117
+        }
+      }
+    },
+    {
+      "completion": 0.971875,
+      "loss": 3.9968875074545105,
+      "metrics": {
+        "drink": 72.625,
+        "shallow": 0.657556270096463,
+        "speed": 16.647855604322228,
+        "speed_p95": 30.506787493590302,
+        "turn": 22.996040131485323,
+        "turn_p95": 82.08669014006858
+      },
+      "mirrored": [
+        0.6730769230769231,
+        0.6419354838709678
+      ],
+      "parameters": {
+        "baseline": {
+          "burst": 0.55,
+          "cruise": 18.5,
+          "edge_gain": 12.0,
+          "edge_tau": 0.18,
+          "noise": 1.95,
+          "noise_tau": 0.18,
+          "reversal_rate": 0.018,
+          "speed_sigma": 0.39,
+          "wall_gain": 10.0
+        },
+        "physics": {
+          "flank": 2.8,
+          "lateral": 1.2,
+          "touch": 2.3
+        },
+        "variation": {
+          "drink": 0.2,
+          "speed": 0.225,
+          "turn": 0.117
+        }
+      }
+    },
+    {
+      "completion": 0.9765625,
+      "loss": 4.066827827866598,
+      "metrics": {
+        "drink": 72.625,
+        "shallow": 0.6464,
+        "speed": 16.624124163243827,
+        "speed_p95": 30.138896921130936,
+        "turn": 22.943416716918858,
+        "turn_p95": 82.13098512345755
+      },
+      "mirrored": [
+        0.6677316293929713,
+        0.625
+      ],
+      "parameters": {
+        "baseline": {
+          "burst": 0.55,
+          "cruise": 18.5,
+          "edge_gain": 16.0,
+          "edge_tau": 0.18,
+          "noise": 1.95,
+          "noise_tau": 0.18,
+          "reversal_rate": 0.018,
+          "speed_sigma": 0.39,
+          "wall_gain": 10.0
+        },
+        "physics": {
+          "flank": 2.0,
+          "lateral": 1.2,
+          "touch": 2.3
+        },
+        "variation": {
+          "drink": 0.2,
+          "speed": 0.225,
+          "turn": 0.117
+        }
+      }
+    },
+    {
+      "completion": 0.9703125,
+      "loss": 6.1501634316501255,
+      "metrics": {
+        "drink": 72.625,
+        "shallow": 0.607085346215781,
+        "speed": 16.732717491891876,
+        "speed_p95": 30.523299613992698,
+        "turn": 23.290367632906793,
+        "turn_p95": 82.21646529689166
+      },
+      "mirrored": [
+        0.6205787781350482,
+        0.5935483870967742
+      ],
+      "parameters": {
+        "baseline": {
+          "burst": 0.55,
+          "cruise": 18.5,
+          "edge_gain": 16.0,
+          "edge_tau": 0.18,
+          "noise": 1.95,
+          "noise_tau": 0.18,
+          "reversal_rate": 0.018,
+          "speed_sigma": 0.39,
+          "wall_gain": 10.0
+        },
+        "physics": {
+          "flank": 2.8,
+          "lateral": 1.2,
+          "touch": 2.3
+        },
+        "variation": {
+          "drink": 0.2,
+          "speed": 0.225,
+          "turn": 0.117
+        }
+      }
+    },
+    {
+      "completion": 0.9796875,
+      "loss": 3.6170605839839283,
+      "metrics": {
+        "drink": 72.625,
+        "shallow": 0.7097288676236044,
+        "speed": 16.87135451363017,
+        "speed_p95": 30.916084539079236,
+        "turn": 21.289116332162997,
+        "turn_p95": 62.769800546716326
+      },
+      "mirrored": [
+        0.7246835443037974,
+        0.6945337620578779
+      ],
+      "parameters": {
+        "baseline": {
+          "burst": 0.0,
+          "cruise": 18.5,
+          "edge_gain": 12.0,
+          "edge_tau": 0.18,
+          "noise": 2.1,
+          "noise_tau": 0.18,
+          "reversal_rate": 0.018,
+          "speed_sigma": 0.39,
+          "wall_gain": 10.0
+        },
+        "physics": {
+          "flank": 2.0,
+          "lateral": 1.2,
+          "touch": 2.3
+        },
+        "variation": {
+          "drink": 0.2,
+          "speed": 0.225,
+          "turn": 0.117
+        }
+      }
+    },
+    {
+      "completion": 0.9828125,
+      "loss": 2.012051713136903,
+      "metrics": {
+        "drink": 72.625,
+        "shallow": 0.6756756756756757,
+        "speed": 16.919096965884222,
+        "speed_p95": 31.175196784056606,
+        "turn": 21.715223595687068,
+        "turn_p95": 63.279279555893055
+      },
+      "mirrored": [
+        0.6962025316455697,
+        0.6549520766773163
+      ],
+      "parameters": {
+        "baseline": {
+          "burst": 0.0,
+          "cruise": 18.5,
+          "edge_gain": 12.0,
+          "edge_tau": 0.18,
+          "noise": 2.1,
+          "noise_tau": 0.18,
+          "reversal_rate": 0.018,
+          "speed_sigma": 0.39,
+          "wall_gain": 10.0
+        },
+        "physics": {
+          "flank": 2.8,
+          "lateral": 1.2,
+          "touch": 2.3
+        },
+        "variation": {
+          "drink": 0.2,
+          "speed": 0.225,
+          "turn": 0.117
+        }
+      }
+    },
+    {
+      "completion": 0.9859375,
+      "loss": 2.244571250563004,
+      "metrics": {
+        "drink": 72.625,
+        "shallow": 0.659270998415214,
+        "speed": 16.67348610545335,
+        "speed_p95": 30.462814430117128,
+        "turn": 21.441319434833822,
+        "turn_p95": 62.32516867475906
+      },
+      "mirrored": [
+        0.689873417721519,
+        0.6285714285714286
+      ],
+      "parameters": {
+        "baseline": {
+          "burst": 0.0,
+          "cruise": 18.5,
+          "edge_gain": 16.0,
+          "edge_tau": 0.18,
+          "noise": 2.1,
+          "noise_tau": 0.18,
+          "reversal_rate": 0.018,
+          "speed_sigma": 0.39,
+          "wall_gain": 10.0
+        },
+        "physics": {
+          "flank": 2.0,
+          "lateral": 1.2,
+          "touch": 2.3
+        },
+        "variation": {
+          "drink": 0.2,
+          "speed": 0.225,
+          "turn": 0.117
+        }
+      }
+    },
+    {
+      "completion": 0.984375,
+      "loss": 3.2231484873462057,
+      "metrics": {
+        "drink": 72.625,
+        "shallow": 0.6158730158730159,
+        "speed": 17.115880244558113,
+        "speed_p95": 30.37967224564418,
+        "turn": 21.63461523658139,
+        "turn_p95": 61.78599466428886
+      },
+      "mirrored": [
+        0.6340694006309149,
+        0.597444089456869
+      ],
+      "parameters": {
+        "baseline": {
+          "burst": 0.0,
+          "cruise": 18.5,
+          "edge_gain": 16.0,
+          "edge_tau": 0.18,
+          "noise": 2.1,
+          "noise_tau": 0.18,
+          "reversal_rate": 0.018,
+          "speed_sigma": 0.39,
+          "wall_gain": 10.0
+        },
+        "physics": {
+          "flank": 2.8,
+          "lateral": 1.2,
+          "touch": 2.3
+        },
+        "variation": {
+          "drink": 0.2,
+          "speed": 0.225,
+          "turn": 0.117
+        }
+      }
+    },
+    {
+      "completion": 0.9765625,
+      "loss": 4.300897233426171,
+      "metrics": {
+        "drink": 72.625,
+        "shallow": 0.6928,
+        "speed": 16.953401225627744,
+        "speed_p95": 30.694753042426115,
+        "turn": 23.4164915989906,
+        "turn_p95": 75.90374616980687
+      },
+      "mirrored": [
+        0.7124600638977636,
+        0.6730769230769231
+      ],
+      "parameters": {
+        "baseline": {
+          "burst": 0.28,
+          "cruise": 18.5,
+          "edge_gain": 12.0,
+          "edge_tau": 0.18,
+          "noise": 2.1,
+          "noise_tau": 0.18,
+          "reversal_rate": 0.018,
+          "speed_sigma": 0.39,
+          "wall_gain": 10.0
+        },
+        "physics": {
+          "flank": 2.0,
+          "lateral": 1.2,
+          "touch": 2.3
+        },
+        "variation": {
+          "drink": 0.2,
+          "speed": 0.225,
+          "turn": 0.117
+        }
+      }
+    },
+    {
+      "completion": 0.98125,
+      "loss": 3.680170482891889,
+      "metrics": {
+        "drink": 72.625,
+        "shallow": 0.6560509554140127,
+        "speed": 16.8327386963813,
+        "speed_p95": 30.628920091533303,
+        "turn": 23.49741760719348,
+        "turn_p95": 74.79667625823316
+      },
+      "mirrored": [
+        0.678343949044586,
+        0.6337579617834395
+      ],
+      "parameters": {
+        "baseline": {
+          "burst": 0.28,
+          "cruise": 18.5,
+          "edge_gain": 12.0,
+          "edge_tau": 0.18,
+          "noise": 2.1,
+          "noise_tau": 0.18,
+          "reversal_rate": 0.018,
+          "speed_sigma": 0.39,
+          "wall_gain": 10.0
+        },
+        "physics": {
+          "flank": 2.8,
+          "lateral": 1.2,
+          "touch": 2.3
+        },
+        "variation": {
+          "drink": 0.2,
+          "speed": 0.225,
+          "turn": 0.117
+        }
+      }
+    },
+    {
+      "completion": 0.9765625,
+      "loss": 3.441938000101357,
+      "metrics": {
+        "drink": 72.625,
+        "shallow": 0.6576,
+        "speed": 16.675884434581114,
+        "speed_p95": 31.026735738241126,
+        "turn": 23.325969387908607,
+        "turn_p95": 76.29210908398757
+      },
+      "mirrored": [
+        0.6837060702875399,
+        0.6314102564102564
+      ],
+      "parameters": {
+        "baseline": {
+          "burst": 0.28,
+          "cruise": 18.5,
+          "edge_gain": 16.0,
+          "edge_tau": 0.18,
+          "noise": 2.1,
+          "noise_tau": 0.18,
+          "reversal_rate": 0.018,
+          "speed_sigma": 0.39,
+          "wall_gain": 10.0
+        },
+        "physics": {
+          "flank": 2.0,
+          "lateral": 1.2,
+          "touch": 2.3
+        },
+        "variation": {
+          "drink": 0.2,
+          "speed": 0.225,
+          "turn": 0.117
+        }
+      }
+    },
+    {
+      "completion": 0.984375,
+      "loss": 4.55306486154911,
+      "metrics": {
+        "drink": 72.625,
+        "shallow": 0.6047619047619047,
+        "speed": 16.68926002538933,
+        "speed_p95": 30.894508826407936,
+        "turn": 23.14504723369249,
+        "turn_p95": 75.21412131259393
+      },
+      "mirrored": [
+        0.629746835443038,
+        0.5796178343949044
+      ],
+      "parameters": {
+        "baseline": {
+          "burst": 0.28,
+          "cruise": 18.5,
+          "edge_gain": 16.0,
+          "edge_tau": 0.18,
+          "noise": 2.1,
+          "noise_tau": 0.18,
+          "reversal_rate": 0.018,
+          "speed_sigma": 0.39,
+          "wall_gain": 10.0
+        },
+        "physics": {
+          "flank": 2.8,
+          "lateral": 1.2,
+          "touch": 2.3
+        },
+        "variation": {
+          "drink": 0.2,
+          "speed": 0.225,
+          "turn": 0.117
+        }
+      }
+    },
+    {
+      "completion": 0.9625,
+      "loss": 11.664253676908965,
+      "metrics": {
+        "drink": 72.625,
+        "shallow": 0.6672077922077922,
+        "speed": 16.750637617435643,
+        "speed_p95": 30.807326118415965,
+        "turn": 24.80490535991673,
+        "turn_p95": 87.14843492894843
+      },
+      "mirrored": [
+        0.6818181818181818,
+        0.6525974025974026
+      ],
+      "parameters": {
+        "baseline": {
+          "burst": 0.55,
+          "cruise": 18.5,
+          "edge_gain": 12.0,
+          "edge_tau": 0.18,
+          "noise": 2.1,
+          "noise_tau": 0.18,
+          "reversal_rate": 0.018,
+          "speed_sigma": 0.39,
+          "wall_gain": 10.0
+        },
+        "physics": {
+          "flank": 2.0,
+          "lateral": 1.2,
+          "touch": 2.3
+        },
+        "variation": {
+          "drink": 0.2,
+          "speed": 0.225,
+          "turn": 0.117
+        }
+      }
+    },
+    {
+      "completion": 0.9671875,
+      "loss": 10.973602957117828,
+      "metrics": {
+        "drink": 72.625,
+        "shallow": 0.6445880452342488,
+        "speed": 16.750317463458256,
+        "speed_p95": 31.153942973261312,
+        "turn": 24.9129567980684,
+        "turn_p95": 84.44332458163174
+      },
+      "mirrored": [
+        0.6548387096774193,
+        0.6343042071197411
+      ],
+      "parameters": {
+        "baseline": {
+          "burst": 0.55,
+          "cruise": 18.5,
+          "edge_gain": 12.0,
+          "edge_tau": 0.18,
+          "noise": 2.1,
+          "noise_tau": 0.18,
+          "reversal_rate": 0.018,
+          "speed_sigma": 0.39,
+          "wall_gain": 10.0
+        },
+        "physics": {
+          "flank": 2.8,
+          "lateral": 1.2,
+          "touch": 2.3
+        },
+        "variation": {
+          "drink": 0.2,
+          "speed": 0.225,
+          "turn": 0.117
+        }
+      }
+    },
+    {
+      "completion": 0.9640625,
+      "loss": 10.835832597604476,
+      "metrics": {
+        "drink": 72.625,
+        "shallow": 0.6320907617504052,
+        "speed": 16.71030853042801,
+        "speed_p95": 31.20979198438643,
+        "turn": 24.65271731019377,
+        "turn_p95": 86.09831149929961
+      },
+      "mirrored": [
+        0.656957928802589,
+        0.6071428571428571
+      ],
+      "parameters": {
+        "baseline": {
+          "burst": 0.55,
+          "cruise": 18.5,
+          "edge_gain": 16.0,
+          "edge_tau": 0.18,
+          "noise": 2.1,
+          "noise_tau": 0.18,
+          "reversal_rate": 0.018,
+          "speed_sigma": 0.39,
+          "wall_gain": 10.0
+        },
+        "physics": {
+          "flank": 2.0,
+          "lateral": 1.2,
+          "touch": 2.3
+        },
+        "variation": {
+          "drink": 0.2,
+          "speed": 0.225,
+          "turn": 0.117
+        }
+      }
+    },
+    {
+      "completion": 0.9671875,
+      "loss": 11.824402185707513,
+      "metrics": {
+        "drink": 72.625,
+        "shallow": 0.6042003231017771,
+        "speed": 16.818842173877087,
+        "speed_p95": 30.72526389367672,
+        "turn": 24.650492991592174,
+        "turn_p95": 85.36286728951649
+      },
+      "mirrored": [
+        0.6116504854368932,
+        0.5967741935483871
+      ],
+      "parameters": {
+        "baseline": {
+          "burst": 0.55,
+          "cruise": 18.5,
+          "edge_gain": 16.0,
+          "edge_tau": 0.18,
+          "noise": 2.1,
+          "noise_tau": 0.18,
+          "reversal_rate": 0.018,
+          "speed_sigma": 0.39,
+          "wall_gain": 10.0
+        },
+        "physics": {
+          "flank": 2.8,
+          "lateral": 1.2,
+          "touch": 2.3
+        },
+        "variation": {
+          "drink": 0.2,
+          "speed": 0.225,
+          "turn": 0.117
+        }
+      }
+    },
+    {
+      "completion": 0.9671875,
+      "loss": 13.710927551051064,
+      "metrics": {
+        "drink": 72.625,
+        "shallow": 0.7964458804523424,
+        "speed": 16.875797462076143,
+        "speed_p95": 31.243418198999578,
+        "turn": 21.325281482557237,
+        "turn_p95": 64.07467236677005
+      },
+      "mirrored": [
+        0.8089171974522293,
+        0.7836065573770492
+      ],
+      "parameters": {
+        "baseline": {
+          "burst": 0.0,
+          "cruise": 18.5,
+          "edge_gain": 0.0,
+          "edge_tau": 0.18,
+          "noise": 2.1,
+          "noise_tau": 0.18,
+          "reversal_rate": 0.018,
+          "speed_sigma": 0.39,
+          "wall_gain": 10.0
+        },
+        "physics": {
+          "flank": 2.0,
+          "lateral": 1.2,
+          "touch": 2.3
+        },
+        "variation": {
+          "drink": 0.2,
+          "speed": 0.225,
+          "turn": 0.117
+        }
+      }
+    }
+  ],
+  "scales": {
+    "drink": 9.0,
+    "shallow": 0.04,
+    "speed": 1.5,
+    "speed_p95": 3.5,
+    "turn": 1.3,
+    "turn_p95": 8.0
+  },
+  "target": {
+    "drink": 72.0,
+    "shallow": 0.65625,
+    "speed": 17.68091,
+    "speed_p95": 31.75773,
+    "turn": 21.18403,
+    "turn_p95": 72.46633
+  },
+  "tracking": {
+    "seconds": 120,
+    "seed": 90121,
+    "visits": 3,
+    "workers": 36
+  }
+}

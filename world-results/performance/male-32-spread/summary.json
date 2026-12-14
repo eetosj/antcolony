@@ -1,0 +1,347 @@
+{
+  "accounting": {
+    "balanced": true,
+    "double_claims": 0,
+    "individual_checks": 42,
+    "max_abs_error": 1.282751327380538e-08
+  },
+  "delivered_umol": 0.4213918725663327,
+  "drinking_gini": 0.7263446215139442,
+  "duration_s": 600.0,
+  "encounters": {
+    "bouts": 2184,
+    "contact_ticks": 94809
+  },
+  "event_count": 845673,
+  "events": {
+    "arrival": 32,
+    "consume": 1,
+    "contact": 94809,
+    "deposit": 38211,
+    "discard": 1,
+    "drink": 35642,
+    "erase": 1,
+    "queue": 43000,
+    "replace": 1,
+    "store": 1608,
+    "stroke": 5,
+    "supply": 1,
+    "transfer": 158,
+    "wall": 632203
+  },
+  "first_new_drinker_lag_s": 0.21,
+  "intake_to_store_median_s": 66.52,
+  "intake_to_store_ticks": [
+    [
+      27,
+      368,
+      5280
+    ],
+    [
+      24,
+      1117,
+      8433
+    ],
+    [
+      26,
+      20411,
+      27063
+    ]
+  ],
+  "notes": "Activity times are sampled estimates. First-to-second drinker lag is descriptive. Causal recruitment is untested.",
+  "population": 32,
+  "sampled_worker_seconds": {
+    "feeding": 356.45,
+    "inactive": 2616.8,
+    "loaded_approach": 7330.400000000001,
+    "other_travel": 701.25,
+    "queue": 430.0,
+    "trail_exposed": 7745.95,
+    "transfer": 19.150000000000002
+  },
+  "samples": 384000,
+  "sources": [
+    {
+      "bouts": 4,
+      "drinkers": 4,
+      "first_contact_tick": 19,
+      "first_intake_tick": 25,
+      "id": 1,
+      "intake_worker_ticks": 15699,
+      "peak_queue": 6,
+      "sugar_umol": 0.43400000000000893,
+      "volume_ul": 0.6199999999999136
+    },
+    {
+      "bouts": 8,
+      "drinkers": 7,
+      "first_contact_tick": 1,
+      "first_intake_tick": 4,
+      "id": 2,
+      "intake_worker_ticks": 19943,
+      "peak_queue": 6,
+      "sugar_umol": 0.48300000000004256,
+      "volume_ul": 0.8400000000001001
+    }
+  ],
+  "umol_per_worker_hour": 0.07901097610618737,
+  "unsampled_worker_seconds": 0.0,
+  "workers": [
+    {
+      "arrivals": 0,
+      "delivered_umol": 0.032215770672886876,
+      "drinking_ticks": 0,
+      "first_store_tick": 5,
+      "id": 0,
+      "source_changes": 0
+    },
+    {
+      "arrivals": 1,
+      "delivered_umol": 0.0,
+      "drinking_ticks": 0,
+      "first_store_tick": null,
+      "id": 1,
+      "source_changes": 0
+    },
+    {
+      "arrivals": 1,
+      "delivered_umol": 0.0,
+      "drinking_ticks": 5601,
+      "first_store_tick": null,
+      "id": 2,
+      "source_changes": 0
+    },
+    {
+      "arrivals": 2,
+      "delivered_umol": 0.0,
+      "drinking_ticks": 4489,
+      "first_store_tick": null,
+      "id": 3,
+      "source_changes": 0
+    },
+    {
+      "arrivals": 1,
+      "delivered_umol": 0.016200179507873648,
+      "drinking_ticks": 0,
+      "first_store_tick": 26435,
+      "id": 4,
+      "source_changes": 0
+    },
+    {
+      "arrivals": 1,
+      "delivered_umol": 0.0,
+      "drinking_ticks": 0,
+      "first_store_tick": null,
+      "id": 5,
+      "source_changes": 0
+    },
+    {
+      "arrivals": 1,
+      "delivered_umol": 0.027840421822113347,
+      "drinking_ticks": 3208,
+      "first_store_tick": 5167,
+      "id": 6,
+      "source_changes": 0
+    },
+    {
+      "arrivals": 2,
+      "delivered_umol": 0.0,
+      "drinking_ticks": 1752,
+      "first_store_tick": null,
+      "id": 7,
+      "source_changes": 0
+    },
+    {
+      "arrivals": 1,
+      "delivered_umol": 0.0,
+      "drinking_ticks": 0,
+      "first_store_tick": null,
+      "id": 8,
+      "source_changes": 0
+    },
+    {
+      "arrivals": 2,
+      "delivered_umol": 0.011764515726377834,
+      "drinking_ticks": 3163,
+      "first_store_tick": 11287,
+      "id": 9,
+      "source_changes": 0
+    },
+    {
+      "arrivals": 1,
+      "delivered_umol": 0.048010573025679265,
+      "drinking_ticks": 0,
+      "first_store_tick": 341,
+      "id": 10,
+      "source_changes": 0
+    },
+    {
+      "arrivals": 0,
+      "delivered_umol": 0.005533392773075068,
+      "drinking_ticks": 0,
+      "first_store_tick": 4856,
+      "id": 11,
+      "source_changes": 0
+    },
+    {
+      "arrivals": 0,
+      "delivered_umol": 0.01981933182396567,
+      "drinking_ticks": 0,
+      "first_store_tick": 2327,
+      "id": 12,
+      "source_changes": 0
+    },
+    {
+      "arrivals": 1,
+      "delivered_umol": 0.0,
+      "drinking_ticks": 0,
+      "first_store_tick": null,
+      "id": 13,
+      "source_changes": 0
+    },
+    {
+      "arrivals": 2,
+      "delivered_umol": 0.017134900913159157,
+      "drinking_ticks": 0,
+      "first_store_tick": 8418,
+      "id": 14,
+      "source_changes": 0
+    },
+    {
+      "arrivals": 0,
+      "delivered_umol": 0.018475351249712113,
+      "drinking_ticks": 0,
+      "first_store_tick": 9295,
+      "id": 15,
+      "source_changes": 0
+    },
+    {
+      "arrivals": 1,
+      "delivered_umol": 0.0,
+      "drinking_ticks": 1246,
+      "first_store_tick": null,
+      "id": 16,
+      "source_changes": 0
+    },
+    {
+      "arrivals": 0,
+      "delivered_umol": 3.090750420202362e-05,
+      "drinking_ticks": 0,
+      "first_store_tick": 4185,
+      "id": 17,
+      "source_changes": 0
+    },
+    {
+      "arrivals": 2,
+      "delivered_umol": 0.0,
+      "drinking_ticks": 3248,
+      "first_store_tick": null,
+      "id": 18,
+      "source_changes": 0
+    },
+    {
+      "arrivals": 2,
+      "delivered_umol": 0.021338512373748706,
+      "drinking_ticks": 2426,
+      "first_store_tick": 7178,
+      "id": 19,
+      "source_changes": 0
+    },
+    {
+      "arrivals": 0,
+      "delivered_umol": 0.0,
+      "drinking_ticks": 0,
+      "first_store_tick": null,
+      "id": 20,
+      "source_changes": 0
+    },
+    {
+      "arrivals": 1,
+      "delivered_umol": 0.003091743566454775,
+      "drinking_ticks": 0,
+      "first_store_tick": 27721,
+      "id": 21,
+      "source_changes": 0
+    },
+    {
+      "arrivals": 0,
+      "delivered_umol": 0.04014836918232104,
+      "drinking_ticks": 0,
+      "first_store_tick": 4836,
+      "id": 22,
+      "source_changes": 0
+    },
+    {
+      "arrivals": 0,
+      "delivered_umol": 0.048128332544229345,
+      "drinking_ticks": 0,
+      "first_store_tick": 878,
+      "id": 23,
+      "source_changes": 0
+    },
+    {
+      "arrivals": 2,
+      "delivered_umol": 0.025746408720803787,
+      "drinking_ticks": 4509,
+      "first_store_tick": 8433,
+      "id": 24,
+      "source_changes": 0
+    },
+    {
+      "arrivals": 2,
+      "delivered_umol": 0.0,
+      "drinking_ticks": 0,
+      "first_store_tick": null,
+      "id": 25,
+      "source_changes": 0
+    },
+    {
+      "arrivals": 2,
+      "delivered_umol": 0.011121281114026153,
+      "drinking_ticks": 2784,
+      "first_store_tick": 27063,
+      "id": 26,
+      "source_changes": 0
+    },
+    {
+      "arrivals": 2,
+      "delivered_umol": 0.01476729413837433,
+      "drinking_ticks": 3216,
+      "first_store_tick": 5280,
+      "id": 27,
+      "source_changes": 0
+    },
+    {
+      "arrivals": 1,
+      "delivered_umol": 0.027088724013812925,
+      "drinking_ticks": 0,
+      "first_store_tick": 10155,
+      "id": 28,
+      "source_changes": 0
+    },
+    {
+      "arrivals": 0,
+      "delivered_umol": 0.013753810106879876,
+      "drinking_ticks": 0,
+      "first_store_tick": 5660,
+      "id": 29,
+      "source_changes": 0
+    },
+    {
+      "arrivals": 1,
+      "delivered_umol": 0.0004509294387509648,
+      "drinking_ticks": 0,
+      "first_store_tick": 644,
+      "id": 30,
+      "source_changes": 0
+    },
+    {
+      "arrivals": 0,
+      "delivered_umol": 0.018731122347885796,
+      "drinking_ticks": 0,
+      "first_store_tick": 3728,
+      "id": 31,
+      "source_changes": 0
+    }
+  ]
+}

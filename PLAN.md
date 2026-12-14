@@ -383,7 +383,7 @@ Fit only upstream mechanisms before moving to the next level. Preserve the origi
 | Test | Perturbation and observation | Failure signal |
 |---|---|---|
 | Individual motion | Measure displacement and turning every 0.4 s, at edges and away from them. Compare [relative trail contrast](https://doi.org/10.1371/journal.pcbi.1002592) at different absolute strengths. | Instantaneous perfect turns, constant speed everywhere or no loss of a faint trail. |
-| Clean fork | Mirror 30° and 120° branches without markings. [Garnier et al.](https://doi.org/10.1007/s00265-009-0741-6) observed 126 versus 66 choices. | Side bias that survives reflection, or no geometric preference. |
+| Mirrored fork | Compare 30° and 120° branches. [Garnier et al., pp. 1169–1171](https://doi.org/10.1007/s00265-009-0741-6) observed 126 versus 66 choices on uniformly premarked paper. Run the clean surface as an additional prediction. See the [Phase 2 correction](docs/phase2-protocol.md). | Side bias that survives reflection, or no geometric preference. |
 | Double bridge | Test equal branches, unequal branches and introduction of a [late shortcut](https://doi.org/10.1007/BF00462870). Record trajectories and asymmetry across seeds. | One fixed side always wins or every worker finds a new shortcut immediately. |
 | Recruitment | In a separate [100-worker marking study](https://doi.org/10.1016/j.anbehav.2012.09.036), time starts at first discovery. Score entry and exit of a 5 cm window. | A timer hard-codes early and late behavior. |
 | Congestion | Vary bridge width, density and feeding slots separately. Compare [flux, speed and occupancy](https://doi.org/10.7554/eLife.48945). | A contact solver creates artificial gridlock or permits bodies to pass through each other. |

@@ -1,0 +1,874 @@
+[
+  {
+    "checks": {
+      "completion": true,
+      "reflection_completion": true,
+      "reflection_gap": true,
+      "shallow": true
+    },
+    "geometry": "asymmetric",
+    "initial_load": [
+      {
+        "completion": 0.97,
+        "decided": 485,
+        "decision_tick": {
+          "median": 155.0,
+          "n": 485,
+          "p25": 122.0,
+          "p75": 194.0
+        },
+        "first": 313,
+        "first_fraction": 0.6453608247422681,
+        "first_wilson95": [
+          0.6017940879445437,
+          0.6866429859897245
+        ],
+        "left_fraction": 0.4927835051546392,
+        "left_wilson95": [
+          0.44852129165583177,
+          0.5371591372977861
+        ],
+        "missed": 4,
+        "return": 9,
+        "second": 172,
+        "timeout": 2,
+        "trials": 500
+      },
+      {
+        "completion": 0.978,
+        "decided": 489,
+        "decision_tick": {
+          "median": 157.0,
+          "n": 489,
+          "p25": 124.0,
+          "p75": 195.0
+        },
+        "first": 309,
+        "first_fraction": 0.6319018404907976,
+        "first_wilson95": [
+          0.5882817656998697,
+          0.6734656942412651
+        ],
+        "left_fraction": 0.47443762781186094,
+        "left_wilson95": [
+          0.43055088338273767,
+          0.5187228646906857
+        ],
+        "missed": 3,
+        "return": 4,
+        "second": 180,
+        "timeout": 4,
+        "trials": 500
+      }
+    ],
+    "marked": false,
+    "mirrors": [
+      {
+        "completion": 0.978,
+        "decided": 489,
+        "decision_tick": {
+          "median": 155.0,
+          "n": 489,
+          "p25": 124.0,
+          "p75": 194.0
+        },
+        "first": 304,
+        "first_fraction": 0.621676891615542,
+        "first_wilson95": [
+          0.5779017620294595,
+          0.6635551971410447
+        ],
+        "left_fraction": 0.621676891615542,
+        "left_wilson95": [
+          0.5779017620294595,
+          0.6635551971410447
+        ],
+        "missed": 1,
+        "return": 7,
+        "second": 185,
+        "timeout": 3,
+        "trials": 500
+      },
+      {
+        "completion": 0.97,
+        "decided": 485,
+        "decision_tick": {
+          "median": 157.0,
+          "n": 485,
+          "p25": 122.0,
+          "p75": 195.0
+        },
+        "first": 318,
+        "first_fraction": 0.6556701030927835,
+        "first_wilson95": [
+          0.6123084820886613,
+          0.6965851219118671
+        ],
+        "left_fraction": 0.3443298969072165,
+        "left_wilson95": [
+          0.30341487808813283,
+          0.3876915179113387
+        ],
+        "missed": 6,
+        "return": 6,
+        "second": 167,
+        "timeout": 3,
+        "trials": 500
+      }
+    ],
+    "passed": true,
+    "seed": 2620001,
+    "summary": {
+      "completion": 0.974,
+      "decided": 974,
+      "decision_tick": {
+        "median": 156.0,
+        "n": 974,
+        "p25": 123.0,
+        "p75": 194.75
+      },
+      "first": 622,
+      "first_fraction": 0.6386036960985626,
+      "first_wilson95": [
+        0.6079435269653071,
+        0.6681748535394714
+      ],
+      "left_fraction": 0.48357289527720737,
+      "left_wilson95": [
+        0.45231537207748074,
+        0.5149594865293604
+      ],
+      "missed": 7,
+      "return": 13,
+      "second": 352,
+      "timeout": 6,
+      "trials": 1000
+    }
+  },
+  {
+    "checks": {
+      "completion": true,
+      "reflection_completion": true,
+      "reflection_gap": true,
+      "shallow": true
+    },
+    "geometry": "asymmetric",
+    "initial_load": [
+      {
+        "completion": 0.984,
+        "decided": 492,
+        "decision_tick": {
+          "median": 155.5,
+          "n": 492,
+          "p25": 128.0,
+          "p75": 195.0
+        },
+        "first": 320,
+        "first_fraction": 0.6504065040650406,
+        "first_wilson95": [
+          0.6072539376945413,
+          0.6912285658702115
+        ],
+        "left_fraction": 0.5304878048780488,
+        "left_wilson95": [
+          0.48632333593620697,
+          0.5741798742458376
+        ],
+        "missed": 1,
+        "return": 6,
+        "second": 172,
+        "timeout": 1,
+        "trials": 500
+      },
+      {
+        "completion": 0.974,
+        "decided": 487,
+        "decision_tick": {
+          "median": 159.0,
+          "n": 487,
+          "p25": 126.0,
+          "p75": 193.5
+        },
+        "first": 312,
+        "first_fraction": 0.6406570841889117,
+        "first_wilson95": [
+          0.5970952035760443,
+          0.682017323571029
+        ],
+        "left_fraction": 0.5379876796714579,
+        "left_wilson95": [
+          0.4935841128190755,
+          0.5817966426877983
+        ],
+        "missed": 2,
+        "return": 8,
+        "second": 175,
+        "timeout": 3,
+        "trials": 500
+      }
+    ],
+    "marked": true,
+    "mirrors": [
+      {
+        "completion": 0.98,
+        "decided": 490,
+        "decision_tick": {
+          "median": 153.5,
+          "n": 490,
+          "p25": 125.0,
+          "p75": 190.0
+        },
+        "first": 333,
+        "first_fraction": 0.6795918367346939,
+        "first_wilson95": [
+          0.6370154196356201,
+          0.7193742614176728
+        ],
+        "left_fraction": 0.6795918367346939,
+        "left_wilson95": [
+          0.6370154196356201,
+          0.7193742614176728
+        ],
+        "missed": 1,
+        "return": 7,
+        "second": 157,
+        "timeout": 2,
+        "trials": 500
+      },
+      {
+        "completion": 0.978,
+        "decided": 489,
+        "decision_tick": {
+          "median": 160.0,
+          "n": 489,
+          "p25": 129.0,
+          "p75": 197.0
+        },
+        "first": 299,
+        "first_fraction": 0.6114519427402862,
+        "first_wilson95": [
+          0.567541819714427,
+          0.6536246386854465
+        ],
+        "left_fraction": 0.3885480572597137,
+        "left_wilson95": [
+          0.34637536131455343,
+          0.43245818028557304
+        ],
+        "missed": 2,
+        "return": 7,
+        "second": 190,
+        "timeout": 2,
+        "trials": 500
+      }
+    ],
+    "passed": true,
+    "seed": 2621001,
+    "summary": {
+      "completion": 0.979,
+      "decided": 979,
+      "decision_tick": {
+        "median": 157.0,
+        "n": 979,
+        "p25": 127.0,
+        "p75": 194.0
+      },
+      "first": 632,
+      "first_fraction": 0.6455566905005107,
+      "first_wilson95": [
+        0.6150771519442495,
+        0.6748984056008808
+      ],
+      "left_fraction": 0.5342185903983657,
+      "left_wilson95": [
+        0.5028987564561639,
+        0.5652709360193581
+      ],
+      "missed": 3,
+      "return": 14,
+      "second": 347,
+      "timeout": 4,
+      "trials": 1000
+    }
+  },
+  {
+    "checks": {
+      "completion": true,
+      "left_share": true,
+      "reflection_completion": true
+    },
+    "geometry": "symmetric30",
+    "initial_load": [
+      {
+        "completion": 0.97,
+        "decided": 485,
+        "decision_tick": {
+          "median": 155.0,
+          "n": 485,
+          "p25": 125.0,
+          "p75": 196.0
+        },
+        "first": 253,
+        "first_fraction": 0.5216494845360825,
+        "first_wilson95": [
+          0.47719709480099903,
+          0.5657616183381473
+        ],
+        "left_fraction": 0.5092783505154639,
+        "left_wilson95": [
+          0.46488950731096895,
+          0.5535213697486651
+        ],
+        "missed": 1,
+        "return": 13,
+        "second": 232,
+        "timeout": 1,
+        "trials": 500
+      },
+      {
+        "completion": 0.966,
+        "decided": 483,
+        "decision_tick": {
+          "median": 163.0,
+          "n": 483,
+          "p25": 129.0,
+          "p75": 199.0
+        },
+        "first": 246,
+        "first_fraction": 0.5093167701863354,
+        "first_wilson95": [
+          0.4648364528791787,
+          0.5536500581542103
+        ],
+        "left_fraction": 0.5445134575569358,
+        "left_wilson95": [
+          0.49992273346050364,
+          0.5884017081434665
+        ],
+        "missed": 4,
+        "return": 10,
+        "second": 237,
+        "timeout": 3,
+        "trials": 500
+      }
+    ],
+    "marked": false,
+    "mirrors": [
+      {
+        "completion": 0.974,
+        "decided": 487,
+        "decision_tick": {
+          "median": 160.0,
+          "n": 487,
+          "p25": 126.0,
+          "p75": 196.0
+        },
+        "first": 264,
+        "first_fraction": 0.5420944558521561,
+        "first_wilson95": [
+          0.49768770779252325,
+          0.5858423185799586
+        ],
+        "left_fraction": 0.5420944558521561,
+        "left_wilson95": [
+          0.49768770779252325,
+          0.5858423185799586
+        ],
+        "missed": 3,
+        "return": 9,
+        "second": 223,
+        "timeout": 1,
+        "trials": 500
+      },
+      {
+        "completion": 0.962,
+        "decided": 481,
+        "decision_tick": {
+          "median": 159.0,
+          "n": 481,
+          "p25": 127.0,
+          "p75": 200.0
+        },
+        "first": 235,
+        "first_fraction": 0.4885654885654886,
+        "first_wilson95": [
+          0.4441616681755284,
+          0.5331505030510085
+        ],
+        "left_fraction": 0.5114345114345115,
+        "left_wilson95": [
+          0.4668494969489915,
+          0.5558383318244717
+        ],
+        "missed": 2,
+        "return": 14,
+        "second": 246,
+        "timeout": 3,
+        "trials": 500
+      }
+    ],
+    "passed": true,
+    "seed": 2622001,
+    "summary": {
+      "completion": 0.968,
+      "decided": 968,
+      "decision_tick": {
+        "median": 159.5,
+        "n": 968,
+        "p25": 126.75,
+        "p75": 197.0
+      },
+      "first": 499,
+      "first_fraction": 0.515495867768595,
+      "first_wilson95": [
+        0.48401415605169373,
+        0.5468550765044109
+      ],
+      "left_fraction": 0.5268595041322314,
+      "left_wilson95": [
+        0.49536304446306473,
+        0.5581436253008498
+      ],
+      "missed": 5,
+      "return": 23,
+      "second": 469,
+      "timeout": 4,
+      "trials": 1000
+    }
+  },
+  {
+    "checks": {
+      "completion": true,
+      "left_share": true,
+      "reflection_completion": true
+    },
+    "geometry": "symmetric30",
+    "initial_load": [
+      {
+        "completion": 0.98,
+        "decided": 490,
+        "decision_tick": {
+          "median": 159.5,
+          "n": 490,
+          "p25": 126.25,
+          "p75": 202.75
+        },
+        "first": 255,
+        "first_fraction": 0.5204081632653061,
+        "first_wilson95": [
+          0.4761873252784906,
+          0.5643115021139291
+        ],
+        "left_fraction": 0.49387755102040815,
+        "left_wilson95": [
+          0.44982990507082393,
+          0.53802044671145
+        ],
+        "missed": 2,
+        "return": 7,
+        "second": 235,
+        "timeout": 1,
+        "trials": 500
+      },
+      {
+        "completion": 0.968,
+        "decided": 484,
+        "decision_tick": {
+          "median": 158.5,
+          "n": 484,
+          "p25": 128.0,
+          "p75": 204.5
+        },
+        "first": 221,
+        "first_fraction": 0.45661157024793386,
+        "first_wilson95": [
+          0.41275036901610523,
+          0.5011560871888866
+        ],
+        "left_fraction": 0.5020661157024794,
+        "left_wilson95": [
+          0.45768131385829125,
+          0.5464183787033758
+        ],
+        "missed": 2,
+        "return": 9,
+        "second": 263,
+        "timeout": 5,
+        "trials": 500
+      }
+    ],
+    "marked": true,
+    "mirrors": [
+      {
+        "completion": 0.978,
+        "decided": 489,
+        "decision_tick": {
+          "median": 159.0,
+          "n": 489,
+          "p25": 127.0,
+          "p75": 198.0
+        },
+        "first": 238,
+        "first_fraction": 0.4867075664621677,
+        "first_wilson95": [
+          0.44268338721350975,
+          0.5309389617846705
+        ],
+        "left_fraction": 0.4867075664621677,
+        "left_wilson95": [
+          0.44268338721350975,
+          0.5309389617846705
+        ],
+        "missed": 3,
+        "return": 7,
+        "second": 251,
+        "timeout": 1,
+        "trials": 500
+      },
+      {
+        "completion": 0.97,
+        "decided": 485,
+        "decision_tick": {
+          "median": 159.0,
+          "n": 485,
+          "p25": 128.0,
+          "p75": 210.0
+        },
+        "first": 238,
+        "first_fraction": 0.49072164948453606,
+        "first_wilson95": [
+          0.4464786302513348,
+          0.5351104926890309
+        ],
+        "left_fraction": 0.5092783505154639,
+        "left_wilson95": [
+          0.46488950731096895,
+          0.5535213697486651
+        ],
+        "missed": 1,
+        "return": 9,
+        "second": 247,
+        "timeout": 5,
+        "trials": 500
+      }
+    ],
+    "passed": true,
+    "seed": 2623001,
+    "summary": {
+      "completion": 0.974,
+      "decided": 974,
+      "decision_tick": {
+        "median": 159.0,
+        "n": 974,
+        "p25": 128.0,
+        "p75": 203.0
+      },
+      "first": 476,
+      "first_fraction": 0.4887063655030801,
+      "first_wilson95": [
+        0.4574197876623046,
+        0.5200816776298987
+      ],
+      "left_fraction": 0.49794661190965095,
+      "left_wilson95": [
+        0.4666160329945408,
+        0.5292933243313144
+      ],
+      "missed": 4,
+      "return": 16,
+      "second": 498,
+      "timeout": 6,
+      "trials": 1000
+    }
+  },
+  {
+    "checks": {
+      "completion": true,
+      "left_share": true,
+      "reflection_completion": true
+    },
+    "geometry": "symmetric60",
+    "initial_load": [
+      {
+        "completion": 0.978,
+        "decided": 489,
+        "decision_tick": {
+          "median": 155.0,
+          "n": 489,
+          "p25": 122.0,
+          "p75": 191.0
+        },
+        "first": 268,
+        "first_fraction": 0.5480572597137015,
+        "first_wilson95": [
+          0.5037421833732474,
+          0.5916231702487165
+        ],
+        "left_fraction": 0.5112474437627812,
+        "left_wilson95": [
+          0.4670275907955441,
+          0.5552919600521495
+        ],
+        "missed": 3,
+        "return": 5,
+        "second": 221,
+        "timeout": 3,
+        "trials": 500
+      },
+      {
+        "completion": 0.974,
+        "decided": 487,
+        "decision_tick": {
+          "median": 164.0,
+          "n": 487,
+          "p25": 127.0,
+          "p75": 201.0
+        },
+        "first": 221,
+        "first_fraction": 0.4537987679671458,
+        "first_wilson95": [
+          0.4101149978073758,
+          0.49820570495453437
+        ],
+        "left_fraction": 0.47638603696098564,
+        "left_wilson95": [
+          0.4323867076758404,
+          0.5207549848469136
+        ],
+        "missed": 2,
+        "return": 8,
+        "second": 266,
+        "timeout": 3,
+        "trials": 500
+      }
+    ],
+    "marked": false,
+    "mirrors": [
+      {
+        "completion": 0.974,
+        "decided": 487,
+        "decision_tick": {
+          "median": 158.0,
+          "n": 487,
+          "p25": 123.0,
+          "p75": 196.0
+        },
+        "first": 241,
+        "first_fraction": 0.4948665297741273,
+        "first_wilson95": [
+          0.4506759087435614,
+          0.5391375026744286
+        ],
+        "left_fraction": 0.4948665297741273,
+        "left_wilson95": [
+          0.4506759087435614,
+          0.5391375026744286
+        ],
+        "missed": 2,
+        "return": 7,
+        "second": 246,
+        "timeout": 4,
+        "trials": 500
+      },
+      {
+        "completion": 0.978,
+        "decided": 489,
+        "decision_tick": {
+          "median": 162.0,
+          "n": 489,
+          "p25": 126.0,
+          "p75": 200.0
+        },
+        "first": 248,
+        "first_fraction": 0.5071574642126789,
+        "first_wilson95": [
+          0.4629628954487474,
+          0.551240455090694
+        ],
+        "left_fraction": 0.49284253578732107,
+        "left_wilson95": [
+          0.448759544909306,
+          0.5370371045512526
+        ],
+        "missed": 3,
+        "return": 6,
+        "second": 241,
+        "timeout": 2,
+        "trials": 500
+      }
+    ],
+    "passed": true,
+    "seed": 2624001,
+    "summary": {
+      "completion": 0.976,
+      "decided": 976,
+      "decision_tick": {
+        "median": 159.0,
+        "n": 976,
+        "p25": 125.0,
+        "p75": 197.0
+      },
+      "first": 489,
+      "first_fraction": 0.5010245901639344,
+      "first_wilson95": [
+        0.46971372982566334,
+        0.5323274167108459
+      ],
+      "left_fraction": 0.49385245901639346,
+      "left_wilson95": [
+        0.46257200860376574,
+        0.5251811121771789
+      ],
+      "missed": 5,
+      "return": 13,
+      "second": 487,
+      "timeout": 6,
+      "trials": 1000
+    }
+  },
+  {
+    "checks": {
+      "completion": true,
+      "left_share": true,
+      "reflection_completion": true
+    },
+    "geometry": "symmetric60",
+    "initial_load": [
+      {
+        "completion": 0.958,
+        "decided": 479,
+        "decision_tick": {
+          "median": 156.0,
+          "n": 479,
+          "p25": 123.0,
+          "p75": 193.0
+        },
+        "first": 235,
+        "first_fraction": 0.4906054279749478,
+        "first_wilson95": [
+          0.4460899362493331,
+          0.5352704050478252
+        ],
+        "left_fraction": 0.5073068893528184,
+        "left_wilson95": [
+          0.4626554360411533,
+          0.5518420762832795
+        ],
+        "missed": 7,
+        "return": 14,
+        "second": 244,
+        "timeout": 0,
+        "trials": 500
+      },
+      {
+        "completion": 0.97,
+        "decided": 485,
+        "decision_tick": {
+          "median": 159.0,
+          "n": 485,
+          "p25": 126.0,
+          "p75": 200.0
+        },
+        "first": 253,
+        "first_fraction": 0.5216494845360825,
+        "first_wilson95": [
+          0.47719709480099903,
+          0.5657616183381473
+        ],
+        "left_fraction": 0.49690721649484537,
+        "left_wilson95": [
+          0.4526088584503741,
+          0.5412541825297479
+        ],
+        "missed": 5,
+        "return": 8,
+        "second": 232,
+        "timeout": 2,
+        "trials": 500
+      }
+    ],
+    "marked": true,
+    "mirrors": [
+      {
+        "completion": 0.968,
+        "decided": 484,
+        "decision_tick": {
+          "median": 157.5,
+          "n": 484,
+          "p25": 125.75,
+          "p75": 194.0
+        },
+        "first": 246,
+        "first_fraction": 0.5082644628099173,
+        "first_wilson95": [
+          0.4638364904688099,
+          0.5525622797778582
+        ],
+        "left_fraction": 0.5082644628099173,
+        "left_wilson95": [
+          0.4638364904688099,
+          0.5525622797778582
+        ],
+        "missed": 7,
+        "return": 7,
+        "second": 238,
+        "timeout": 2,
+        "trials": 500
+      },
+      {
+        "completion": 0.96,
+        "decided": 480,
+        "decision_tick": {
+          "median": 156.0,
+          "n": 480,
+          "p25": 124.0,
+          "p75": 195.25
+        },
+        "first": 242,
+        "first_fraction": 0.5041666666666667,
+        "first_wilson95": [
+          0.45958318668305764,
+          0.5486839841578817
+        ],
+        "left_fraction": 0.49583333333333335,
+        "left_wilson95": [
+          0.45131601584211833,
+          0.5404168133169424
+        ],
+        "missed": 5,
+        "return": 15,
+        "second": 238,
+        "timeout": 0,
+        "trials": 500
+      }
+    ],
+    "passed": true,
+    "seed": 2625001,
+    "summary": {
+      "completion": 0.964,
+      "decided": 964,
+      "decision_tick": {
+        "median": 157.0,
+        "n": 964,
+        "p25": 125.0,
+        "p75": 195.0
+      },
+      "first": 488,
+      "first_fraction": 0.5062240663900415,
+      "first_wilson95": [
+        0.47470139954980095,
+        0.5376973253556415
+      ],
+      "left_fraction": 0.5020746887966805,
+      "left_wilson95": [
+        0.47056633035468587,
+        0.5335665779471284
+      ],
+      "missed": 12,
+      "return": 22,
+      "second": 476,
+      "timeout": 2,
+      "trials": 1000
+    }
+  }
+]

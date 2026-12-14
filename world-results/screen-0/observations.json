@@ -1,0 +1,421 @@
+{
+  "development": {
+    "by_confidence": {
+      "0.9": {
+        "ants": 28,
+        "displacement_speed_mm_s": {
+          "by_ant_medians": {
+            "median": 20.00854,
+            "n": 28,
+            "p25": 17.64199,
+            "p75": 22.01688
+          },
+          "by_ant_p95": {
+            "median": 34.31342,
+            "n": 28,
+            "p25": 31.69542,
+            "p75": 37.33326
+          },
+          "total": 25544
+        },
+        "donor_ids": 2,
+        "duration_by_ant_medians": {
+          "Drinking_Duration_s": {
+            "median": 73.5,
+            "n": 28,
+            "observed_visits": 109,
+            "p25": 57.75,
+            "p75": 85.25
+          },
+          "In_Duration_s": {
+            "median": 98.0,
+            "n": 28,
+            "observed_visits": 112,
+            "p25": 89.125,
+            "p75": 147.5
+          },
+          "Out_Duration_s": {
+            "median": 47.5,
+            "n": 28,
+            "observed_visits": 108,
+            "p25": 37.5,
+            "p75": 84.75
+          }
+        },
+        "moving_pair_absolute_turn_deg": {
+          "by_ant_medians": {
+            "median": 21.36311,
+            "n": 28,
+            "p25": 19.59292,
+            "p75": 23.47984
+          },
+          "by_ant_p95": {
+            "median": 75.02326,
+            "n": 28,
+            "p25": 65.25971,
+            "p75": 78.0372
+          },
+          "total": 17339
+        },
+        "rejected_fiducials_ant_visit": [],
+        "relocated_visits": 8,
+        "side_L": 56,
+        "threshold": 0.9,
+        "total_candidate_windows": 102479,
+        "unmatched_tracks_ant_visit": [
+          [
+            35,
+            5
+          ]
+        ],
+        "visits": 112
+      },
+      "0.95": {
+        "ants": 28,
+        "displacement_speed_mm_s": {
+          "by_ant_medians": {
+            "median": 19.95244,
+            "n": 28,
+            "p25": 16.81085,
+            "p75": 21.33355
+          },
+          "by_ant_p95": {
+            "median": 34.5005,
+            "n": 28,
+            "p25": 31.15971,
+            "p75": 37.41816
+          },
+          "total": 17930
+        },
+        "donor_ids": 2,
+        "duration_by_ant_medians": {
+          "Drinking_Duration_s": {
+            "median": 73.5,
+            "n": 28,
+            "observed_visits": 109,
+            "p25": 57.75,
+            "p75": 85.25
+          },
+          "In_Duration_s": {
+            "median": 98.0,
+            "n": 28,
+            "observed_visits": 112,
+            "p25": 89.125,
+            "p75": 147.5
+          },
+          "Out_Duration_s": {
+            "median": 47.5,
+            "n": 28,
+            "observed_visits": 108,
+            "p25": 37.5,
+            "p75": 84.75
+          }
+        },
+        "moving_pair_absolute_turn_deg": {
+          "by_ant_medians": {
+            "median": 20.58999,
+            "n": 28,
+            "p25": 19.14481,
+            "p75": 22.80866
+          },
+          "by_ant_p95": {
+            "median": 73.81961,
+            "n": 28,
+            "p25": 62.55835,
+            "p75": 77.12017
+          },
+          "total": 9821
+        },
+        "rejected_fiducials_ant_visit": [],
+        "relocated_visits": 8,
+        "side_L": 56,
+        "threshold": 0.95,
+        "total_candidate_windows": 102479,
+        "unmatched_tracks_ant_visit": [
+          [
+            35,
+            5
+          ]
+        ],
+        "visits": 112
+      },
+      "0.975": {
+        "ants": 28,
+        "displacement_speed_mm_s": {
+          "by_ant_medians": {
+            "median": 14.28873,
+            "n": 28,
+            "p25": 11.06058,
+            "p75": 17.36439
+          },
+          "by_ant_p95": {
+            "median": 31.45914,
+            "n": 28,
+            "p25": 26.58278,
+            "p75": 34.88514
+          },
+          "total": 2376
+        },
+        "donor_ids": 2,
+        "duration_by_ant_medians": {
+          "Drinking_Duration_s": {
+            "median": 73.5,
+            "n": 28,
+            "observed_visits": 109,
+            "p25": 57.75,
+            "p75": 85.25
+          },
+          "In_Duration_s": {
+            "median": 98.0,
+            "n": 28,
+            "observed_visits": 112,
+            "p25": 89.125,
+            "p75": 147.5
+          },
+          "Out_Duration_s": {
+            "median": 47.5,
+            "n": 28,
+            "observed_visits": 108,
+            "p25": 37.5,
+            "p75": 84.75
+          }
+        },
+        "moving_pair_absolute_turn_deg": {
+          "by_ant_medians": {
+            "median": 16.38762,
+            "n": 27,
+            "p25": 12.38432,
+            "p75": 22.00205
+          },
+          "by_ant_p95": {
+            "median": 42.71032,
+            "n": 27,
+            "p25": 35.65237,
+            "p75": 57.37556
+          },
+          "total": 453
+        },
+        "rejected_fiducials_ant_visit": [],
+        "relocated_visits": 8,
+        "side_L": 56,
+        "threshold": 0.975,
+        "total_candidate_windows": 102479,
+        "unmatched_tracks_ant_visit": [
+          [
+            35,
+            5
+          ]
+        ],
+        "visits": 112
+      }
+    },
+    "donors": [
+      2,
+      16
+    ]
+  },
+  "reserved": {
+    "by_confidence": {
+      "0.9": {
+        "ants": 18,
+        "displacement_speed_mm_s": {
+          "by_ant_medians": {
+            "median": 15.72829,
+            "n": 18,
+            "p25": 13.4686,
+            "p75": 17.31588
+          },
+          "by_ant_p95": {
+            "median": 29.53447,
+            "n": 18,
+            "p25": 28.55447,
+            "p75": 31.39417
+          },
+          "total": 19030
+        },
+        "donor_ids": 2,
+        "duration_by_ant_medians": {
+          "Drinking_Duration_s": {
+            "median": 71.5,
+            "n": 18,
+            "observed_visits": 70,
+            "p25": 61.75,
+            "p75": 75.0
+          },
+          "In_Duration_s": {
+            "median": 100.0,
+            "n": 18,
+            "observed_visits": 72,
+            "p25": 56.0,
+            "p75": 189.375
+          },
+          "Out_Duration_s": {
+            "median": 64.0,
+            "n": 18,
+            "observed_visits": 70,
+            "p25": 50.25,
+            "p75": 90.75
+          }
+        },
+        "moving_pair_absolute_turn_deg": {
+          "by_ant_medians": {
+            "median": 22.24691,
+            "n": 18,
+            "p25": 20.44897,
+            "p75": 24.92976
+          },
+          "by_ant_p95": {
+            "median": 75.06646,
+            "n": 18,
+            "p25": 66.41386,
+            "p75": 80.47026
+          },
+          "total": 11790
+        },
+        "rejected_fiducials_ant_visit": [],
+        "relocated_visits": 5,
+        "side_L": 36,
+        "threshold": 0.9,
+        "total_candidate_windows": 66813,
+        "unmatched_tracks_ant_visit": [],
+        "visits": 72
+      },
+      "0.95": {
+        "ants": 18,
+        "displacement_speed_mm_s": {
+          "by_ant_medians": {
+            "median": 14.81291,
+            "n": 18,
+            "p25": 13.37883,
+            "p75": 16.46125
+          },
+          "by_ant_p95": {
+            "median": 29.62082,
+            "n": 18,
+            "p25": 27.97279,
+            "p75": 31.17872
+          },
+          "total": 13243
+        },
+        "donor_ids": 2,
+        "duration_by_ant_medians": {
+          "Drinking_Duration_s": {
+            "median": 71.5,
+            "n": 18,
+            "observed_visits": 70,
+            "p25": 61.75,
+            "p75": 75.0
+          },
+          "In_Duration_s": {
+            "median": 100.0,
+            "n": 18,
+            "observed_visits": 72,
+            "p25": 56.0,
+            "p75": 189.375
+          },
+          "Out_Duration_s": {
+            "median": 64.0,
+            "n": 18,
+            "observed_visits": 70,
+            "p25": 50.25,
+            "p75": 90.75
+          }
+        },
+        "moving_pair_absolute_turn_deg": {
+          "by_ant_medians": {
+            "median": 21.70114,
+            "n": 18,
+            "p25": 20.46894,
+            "p75": 24.49568
+          },
+          "by_ant_p95": {
+            "median": 69.83404,
+            "n": 18,
+            "p25": 63.9207,
+            "p75": 78.47733
+          },
+          "total": 6350
+        },
+        "rejected_fiducials_ant_visit": [],
+        "relocated_visits": 5,
+        "side_L": 36,
+        "threshold": 0.95,
+        "total_candidate_windows": 66813,
+        "unmatched_tracks_ant_visit": [],
+        "visits": 72
+      },
+      "0.975": {
+        "ants": 18,
+        "displacement_speed_mm_s": {
+          "by_ant_medians": {
+            "median": 10.92144,
+            "n": 18,
+            "p25": 8.85998,
+            "p75": 14.36751
+          },
+          "by_ant_p95": {
+            "median": 27.66681,
+            "n": 18,
+            "p25": 25.02855,
+            "p75": 30.32826
+          },
+          "total": 1698
+        },
+        "donor_ids": 2,
+        "duration_by_ant_medians": {
+          "Drinking_Duration_s": {
+            "median": 71.5,
+            "n": 18,
+            "observed_visits": 70,
+            "p25": 61.75,
+            "p75": 75.0
+          },
+          "In_Duration_s": {
+            "median": 100.0,
+            "n": 18,
+            "observed_visits": 72,
+            "p25": 56.0,
+            "p75": 189.375
+          },
+          "Out_Duration_s": {
+            "median": 64.0,
+            "n": 18,
+            "observed_visits": 70,
+            "p25": 50.25,
+            "p75": 90.75
+          }
+        },
+        "moving_pair_absolute_turn_deg": {
+          "by_ant_medians": {
+            "median": 13.47654,
+            "n": 17,
+            "p25": 9.10362,
+            "p75": 22.1728
+          },
+          "by_ant_p95": {
+            "median": 38.85935,
+            "n": 17,
+            "p25": 23.02116,
+            "p75": 47.72587
+          },
+          "total": 286
+        },
+        "rejected_fiducials_ant_visit": [],
+        "relocated_visits": 5,
+        "side_L": 36,
+        "threshold": 0.975,
+        "total_candidate_windows": 66813,
+        "unmatched_tracks_ant_visit": [],
+        "visits": 72
+      }
+    },
+    "donors": [
+      9,
+      34
+    ]
+  },
+  "sha256": {
+    "tracks": "f493a12528cf28195ccbaafe149a8a0913b32ffffb9f4066604f1f8bf53f796b",
+    "visits": "26cae24cd882e20b3fe4226504bd4b07c161525ea888e76103d07b34c075f230"
+  }
+}

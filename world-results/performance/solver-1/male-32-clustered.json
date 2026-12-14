@@ -1,0 +1,193 @@
+{
+  "accounting": {
+    "balanced": true,
+    "double_claims": 0,
+    "individual_checks": 42,
+    "max_abs_error": 4.1745806811377406e-10
+  },
+  "artifact_sha256": {
+    "events.parquet": "ded994dbce9d32457cc354c107a4505609d922e0a691b6d9aa9403c7e51e4d71",
+    "fields.parquet": "382765b4e73ef17d022a3f1caad697100f83903a4295b6ef5101d7f81d6d6b4b",
+    "frames.parquet": "f2c24747cf5cd80fafcc2f7ec8e234cc8a6bb88e0199d3194d058eb4f1e57fcf",
+    "neurons.parquet": "d3fc5e69e7e06c117a8201f18090bc564388bd2033063ee8d390d952f9623f6e",
+    "probes.parquet": "1883548cafb1c218d1e141051eff7e7faccbc0eff469ac9e2d10e7afc5739b32",
+    "scenario.json": "d0185a70f24dd7d78b0f1d26b5e3af302f9c078e49aa15d3070cff780b0c4ac2",
+    "summary.json": "8a6d0c943d17dbf256855b7b0408fd18286347c554a82c29c4b8a124dc94bdcb",
+    "timing_ns.npy": "93b1ef7e42f6b2773f18463081c70259dc8042f6ec4cccf680ee1ab98710c5dd"
+  },
+  "bytes": 232883629,
+  "controller": "673efdde0234842432c21a6c65a97eecbeb5c1a91034f8469dddfb0277b401ed",
+  "dt": 0.01,
+  "event_counts": {
+    "arrival": 29,
+    "consume": 1,
+    "contact": 1536431,
+    "deposit": 8084,
+    "discard": 1,
+    "drink": 32945,
+    "erase": 1,
+    "queue": 51658,
+    "replace": 1,
+    "store": 1615,
+    "stroke": 5,
+    "supply": 1,
+    "transfer": 56,
+    "wall": 622298
+  },
+  "experiment": "1134a5c6a59925dfdaf1e84b1da24b54c7e7df66ffb573eaa8450e40aa2ec961",
+  "gpu": {
+    "fraction": 0.0588014277662972,
+    "median_power_w": 134.36,
+    "median_utilization_pct": 97.0,
+    "memory_under_80pct": true,
+    "peak_increase_mib": 313.0,
+    "peak_temperature_c": 72.91,
+    "poll_ms": 500,
+    "sample_count": 753,
+    "scope": "Device-wide sampled increase over prelaunch usage. Other processes can change it. Short spikes can be missed.",
+    "start_free_mib": 5323.0
+  },
+  "graph": "male",
+  "layout": "clustered",
+  "movements": {
+    "definition": "Pushing = speed below 2 mm/s, thrust above 0.1, no intake, exchange or queue. Durations approximate from sampled frames.",
+    "fraction_collision": 0.6292317708333334,
+    "fraction_pushing": 0.7310130208333333,
+    "fraction_pushing_near_barrier": 0.663984375,
+    "fraction_stationary": 0.7769010416666666,
+    "fraction_turn_saturated": 0.0021067708333333333,
+    "fraction_wall": 0.3241145833333333,
+    "interval_s": 0.05,
+    "longest_push_s_max": 366.1,
+    "longest_push_s_median": 264.2,
+    "nontransaction_speed_mm_s_p10_median_p90": [
+      0.0,
+      0.0,
+      19.530895884972804
+    ],
+    "samples": 384000,
+    "speed_mm_s_p10_median_p90": [
+      0.0,
+      0.0,
+      19.442926231604037
+    ],
+    "workers_pushing_10s": 32
+  },
+  "over_10_ms": 3,
+  "provenance": {
+    "arguments": [
+      "ten32",
+      "performance"
+    ],
+    "binary_sha256": "07d2dd64d9ae9d0b1d3c6d1bd600802b1fd89d17301db029fd3b89502de72dfe",
+    "compiler": "16.2.1 20260810",
+    "cpu": "Intel(R) Core(TM) i5-10400F CPU @ 2.90GHz",
+    "cuda_build": true,
+    "gpu": "NVIDIA GeForce GTX 1660 SUPER, 620.85.02, 6144 MiB",
+    "model": "rate-fp32-v1",
+    "packages": {
+      "numpy": "2.5.5",
+      "nvidia-cuda-nvrtc": "13.5.79",
+      "nvidia-cuda-runtime": "13.5.76",
+      "pybind11": "3.1.0",
+      "scipy": "1.18.1"
+    },
+    "platform": "Linux-7.3.8-arch1-1-x86_64-with-glibc2.44",
+    "python": "3.14.10",
+    "source_sha256": "9b5bb7e06e3caaf3a3f1c6b771570e22932be91d1d0bd678562d90f910226414",
+    "utc": "2026-12-14T12:31:09.240889+00:00"
+  },
+  "realtime_budget_met": true,
+  "run": "64c8176ef56a60c7cd377214",
+  "runtime": {
+    "backend": "cuda",
+    "buffer_bytes": 248713532,
+    "device": "NVIDIA GeForce GTX 1660 SUPER",
+    "free_after_setup": 5252710400,
+    "free_at_start": 5506465792,
+    "threads": 0,
+    "tiles": 1,
+    "width": 32
+  },
+  "seed": 26491,
+  "simulated_seconds": 600.0,
+  "source": {
+    "dirty": true,
+    "revision": "42f0be2bea35eda592c47bf888037bb10bbd88c7",
+    "source_sha256": "4f72f5c9d65ee47c6c07f242419718d41ccdfd800de90c703dfdace5cf32932d"
+  },
+  "timing": {
+    "includes_final_serialization": false,
+    "neural": {
+      "max_ms": 19.388012,
+      "median_ms": 6.1571525000000005,
+      "p95_ms": 6.701410849999999,
+      "p99_ms": 6.752571189999999,
+      "updates_per_s": 160.5569566735141,
+      "wall_s": 373.69916099
+    },
+    "outside_controller_fraction": 0.010711419329978565,
+    "sensing": {
+      "max_ms": 0.21692699999999998,
+      "median_ms": 0.02677,
+      "p95_ms": 0.029553,
+      "p99_ms": 0.041009130000000026,
+      "updates_per_s": 37551.597467393345,
+      "wall_s": 1.597801533
+    },
+    "steps": 60000,
+    "steps_per_wall_second": 158.72777388902685,
+    "synchronized_step": {
+      "max_ms": 19.506669,
+      "median_ms": 6.22175,
+      "p95_ms": 6.7668845,
+      "p99_ms": 6.831381770000001,
+      "updates_per_s": 158.8371637842389,
+      "wall_s": 377.745349832
+    },
+    "wall_rate": 1.5872777388902686,
+    "wall_s": 378.00567934600076,
+    "world_and_sampling": {
+      "max_ms": 2.241904,
+      "median_ms": 0.037125,
+      "p95_ms": 0.07789279999999967,
+      "p99_ms": 0.14283605,
+      "updates_per_s": 24505.926729585088,
+      "wall_s": 2.4483873089999997
+    },
+    "writer_backpressure_s": 0.0012167940139988787
+  },
+  "timing_by_quarter": [
+    [
+      6.1928015,
+      6.7219922,
+      6.8018503,
+      19.506669
+    ],
+    [
+      6.222282,
+      6.77159835,
+      6.83139026,
+      8.424135999999999
+    ],
+    [
+      6.225294,
+      6.778264999999999,
+      6.843889839999999,
+      8.048295
+    ],
+    [
+      6.2289505,
+      6.7824104499999995,
+      6.841593919999999,
+      8.90108
+    ]
+  ],
+  "timing_by_quarter_columns": [
+    "p50_ms",
+    "p95_ms",
+    "p99_ms",
+    "max_ms"
+  ],
+  "workers": 32
+}

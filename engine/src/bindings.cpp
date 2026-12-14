@@ -80,7 +80,9 @@ struct Batch {
   }
 };
 } // namespace
+void bind_world(py::module_ &);
 PYBIND11_MODULE(_native, m) {
+  bind_world(m);
   using namespace pybind11::literals;
   m.def("cuda_available", &colony::cuda_available);
   m.attr("compiler") = __VERSION__;

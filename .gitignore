@@ -18,3 +18,5 @@ colony/_native*.so
 !.env.example
 *.key
 *.pem
+viewer/node_modules/
+viewer/dist/

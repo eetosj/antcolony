@@ -1,0 +1,313 @@
+{
+  "decay": [
+    {
+      "elapsed_s": 1800,
+      "evaporated": 0.0,
+      "expected": 14.0,
+      "half_life_s": null,
+      "observed": 14.0
+    },
+    {
+      "elapsed_s": 1800,
+      "evaporated": 10.50000000003008,
+      "expected": 3.5,
+      "half_life_s": 900,
+      "observed": 3.5
+    },
+    {
+      "elapsed_s": 1800,
+      "evaporated": 6.999999999932106,
+      "expected": 7.0,
+      "half_life_s": 1800,
+      "observed": 7.0
+    },
+    {
+      "elapsed_s": 1800,
+      "evaporated": 4.100505063398339,
+      "expected": 9.899494936611665,
+      "half_life_s": 3600,
+      "observed": 9.899494936611667
+    }
+  ],
+  "deposition": [
+    {
+      "dt_s": 0.02,
+      "expected": 2007.5807154010456,
+      "observed": 2051.0,
+      "rate": 2.0,
+      "seconds": 4,
+      "standardized_error": 0.988626040218003,
+      "units": "per second",
+      "workers": 256
+    },
+    {
+      "dt_s": 0.01,
+      "expected": 2027.6558533882744,
+      "observed": 2086.0,
+      "rate": 2.0,
+      "seconds": 4,
+      "standardized_error": 1.3087090746862824,
+      "units": "per second",
+      "workers": 256
+    },
+    {
+      "dt_s": 0.005,
+      "expected": 2037.7940481703613,
+      "observed": 2084.0,
+      "rate": 2.0,
+      "seconds": 4,
+      "standardized_error": 1.0287012053340125,
+      "units": "per second",
+      "workers": 256
+    },
+    {
+      "dt_s": 0.02,
+      "expected": 2002.6119514575112,
+      "observed": 2046.0,
+      "rate": 0.1,
+      "seconds": 4,
+      "standardized_error": 0.9891143477821658,
+      "units": "per mm",
+      "workers": 256
+    },
+    {
+      "dt_s": 0.01,
+      "expected": 2025.1339563150166,
+      "observed": 2085.0,
+      "rate": 0.1,
+      "seconds": 4,
+      "standardized_error": 1.3436738964648272,
+      "units": "per mm",
+      "workers": 256
+    },
+    {
+      "dt_s": 0.005,
+      "expected": 2035.2515816824862,
+      "observed": 2083.0,
+      "rate": 0.1,
+      "seconds": 4,
+      "standardized_error": 1.0637030088120438,
+      "units": "per mm",
+      "workers": 256
+    }
+  ],
+  "fields": [
+    {
+      "after_5s": {
+        "blocked_side_mass": 0.0,
+        "centroid_mm": [
+          8.0,
+          8.25
+        ],
+        "mass": 10.0,
+        "midpoint": 2.0,
+        "probes": [
+          0.0,
+          0.0
+        ]
+      },
+      "diffusivity_mm2_s": 0.0,
+      "dx_mm": 0.5,
+      "initial": {
+        "blocked_side_mass": 0.0,
+        "centroid_mm": [
+          8.0,
+          8.25
+        ],
+        "mass": 10.0,
+        "midpoint": 2.0,
+        "probes": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "after_5s": {
+        "blocked_side_mass": 0.0,
+        "centroid_mm": [
+          8.0,
+          8.100001762396609
+        ],
+        "mass": 9.999999999999979,
+        "midpoint": 0.04023600150503326,
+        "probes": [
+          0.0402815554959048,
+          0.03976148215882894
+        ]
+      },
+      "diffusivity_mm2_s": 6.0,
+      "dx_mm": 0.5,
+      "initial": {
+        "blocked_side_mass": 0.0,
+        "centroid_mm": [
+          8.0,
+          8.25
+        ],
+        "mass": 10.0,
+        "midpoint": 2.0,
+        "probes": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "after_5s": {
+        "blocked_side_mass": 0.0,
+        "centroid_mm": [
+          8.0,
+          8.25
+        ],
+        "mass": 10.0,
+        "midpoint": 0.625,
+        "probes": [
+          0.30000008250000043,
+          0.10000002749999992
+        ]
+      },
+      "diffusivity_mm2_s": 0.0,
+      "dx_mm": 1.0,
+      "initial": {
+        "blocked_side_mass": 0.0,
+        "centroid_mm": [
+          8.0,
+          8.25
+        ],
+        "mass": 10.0,
+        "midpoint": 0.625,
+        "probes": [
+          0.30000008250000043,
+          0.10000002749999992
+        ]
+      }
+    },
+    {
+      "after_5s": {
+        "blocked_side_mass": 0.0,
+        "centroid_mm": [
+          8.000000000000002,
+          8.099727310461244
+        ],
+        "mass": 10.000000000000007,
+        "midpoint": 0.040199044899854194,
+        "probes": [
+          0.04024856045010365,
+          0.03973126285421514
+        ]
+      },
+      "diffusivity_mm2_s": 6.0,
+      "dx_mm": 1.0,
+      "initial": {
+        "blocked_side_mass": 0.0,
+        "centroid_mm": [
+          8.0,
+          8.25
+        ],
+        "mass": 10.0,
+        "midpoint": 0.625,
+        "probes": [
+          0.30000008250000043,
+          0.10000002749999992
+        ]
+      }
+    },
+    {
+      "after_5s": {
+        "blocked_side_mass": 0.0,
+        "centroid_mm": [
+          8.0,
+          8.25
+        ],
+        "mass": 10.0,
+        "midpoint": 0.265625,
+        "probes": [
+          0.2968750171875001,
+          0.17812501031249997
+        ]
+      },
+      "diffusivity_mm2_s": 0.0,
+      "dx_mm": 2.0,
+      "initial": {
+        "blocked_side_mass": 0.0,
+        "centroid_mm": [
+          8.0,
+          8.25
+        ],
+        "mass": 10.0,
+        "midpoint": 0.265625,
+        "probes": [
+          0.2968750171875001,
+          0.17812501031249997
+        ]
+      }
+    },
+    {
+      "after_5s": {
+        "blocked_side_mass": 0.0,
+        "centroid_mm": [
+          8.0,
+          8.098985913234388
+        ],
+        "mass": 10.000000000000002,
+        "midpoint": 0.04012043936433986,
+        "probes": [
+          0.04022240188977768,
+          0.03970739363532656
+        ]
+      },
+      "diffusivity_mm2_s": 6.0,
+      "dx_mm": 2.0,
+      "initial": {
+        "blocked_side_mass": 0.0,
+        "centroid_mm": [
+          8.0,
+          8.25
+        ],
+        "mass": 10.0,
+        "midpoint": 0.265625,
+        "probes": [
+          0.2968750171875001,
+          0.17812501031249997
+        ]
+      }
+    }
+  ],
+  "model": "disk-surface-v2",
+  "motion": {
+    "coarse_error_mm": 0.0026907213987588303,
+    "dt_s": [
+      0.02,
+      0.01,
+      0.005
+    ],
+    "duration_s": 2,
+    "endpoints_mm": [
+      [
+        64.71813761222631,
+        64.84138269792898
+      ],
+      [
+        64.71991478703687,
+        64.84160265063949
+      ],
+      [
+        64.72080739046469,
+        64.84171775882443
+      ]
+    ],
+    "nominal_error_mm": 0.0008999948742006422
+  },
+  "slot_lottery": {
+    "accepted_by_id": [
+      279,
+      308,
+      309,
+      304
+    ],
+    "claims": 4,
+    "max_abs_z": 1.4,
+    "seeds": 1200,
+    "slots": 1
+  }
+}

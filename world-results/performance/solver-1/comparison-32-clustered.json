@@ -1,0 +1,161 @@
+{
+  "accounting": {
+    "balanced": true,
+    "double_claims": 0,
+    "individual_checks": 42,
+    "max_abs_error": 2.219167072325945e-09
+  },
+  "artifact_sha256": {
+    "events.parquet": "ade4faebd9f624529026b3ebed68f15912ea1d8643a6b490fd8ecaa468aa7176",
+    "fields.parquet": "7fa9c6b8dfa6e2e5dd6cde5c956cc9808e025f383e53e662af3ffe864937de4b",
+    "frames.parquet": "172d30485de9399fc5ff6c0b6e9caca168c604db7ba5c2f92b65c04c93027c5b",
+    "scenario.json": "ee777350d134d45ff4dee7b45417a9f8d1bd231220b0066c8159c58e07deb756",
+    "summary.json": "979507b2903eec4d93a6ed1b33319d68097a8d905a50f84d246e355299278e23",
+    "timing_ns.npy": "7e270d8e6c857728521d022a02785c30d8d82d819c550a0cc7be3ba4c3a1b99d"
+  },
+  "bytes": 70305427,
+  "controller": null,
+  "dt": 0.01,
+  "event_counts": {
+    "arrival": 11,
+    "consume": 1,
+    "contact": 1360604,
+    "deposit": 13253,
+    "discard": 1,
+    "drink": 26561,
+    "erase": 1,
+    "queue": 19499,
+    "replace": 1,
+    "store": 1222,
+    "stroke": 5,
+    "supply": 1,
+    "transfer": 4,
+    "wall": 581749
+  },
+  "experiment": "98d523711ec8aae76db128e5c4799c2b54dff53141d7456c266168933d17406c",
+  "graph": null,
+  "layout": "clustered",
+  "movements": {
+    "definition": "Pushing = speed below 2 mm/s, thrust above 0.1, no intake, exchange or queue. Durations approximate from sampled frames.",
+    "fraction_collision": 0.41665104166666667,
+    "fraction_pushing": 0.36894791666666665,
+    "fraction_pushing_near_barrier": 0.36298177083333333,
+    "fraction_stationary": 0.8726145833333333,
+    "fraction_turn_saturated": 0.024421875,
+    "fraction_wall": 0.30300520833333333,
+    "interval_s": 0.05,
+    "longest_push_s_max": 33.25,
+    "longest_push_s_median": 17.0,
+    "nontransaction_speed_mm_s_p10_median_p90": [
+      0.0,
+      0.0,
+      8.008078345067798
+    ],
+    "samples": 384000,
+    "speed_mm_s_p10_median_p90": [
+      0.0,
+      0.0,
+      7.48752711264812
+    ],
+    "workers_pushing_10s": 18
+  },
+  "over_10_ms": 1,
+  "provenance": {
+    "arguments": [
+      "--comparison",
+      "--workers",
+      "32",
+      "--layout",
+      "clustered",
+      "--archive",
+      ".colony/trials/law32",
+      "--output",
+      "world-results/performance/comparison-32-clustered.json"
+    ],
+    "binary_sha256": "07d2dd64d9ae9d0b1d3c6d1bd600802b1fd89d17301db029fd3b89502de72dfe",
+    "compiler": "16.2.1 20260810",
+    "cpu": "Intel(R) Core(TM) i5-10400F CPU @ 2.90GHz",
+    "cuda_build": true,
+    "gpu": "NVIDIA GeForce GTX 1660 SUPER, 620.85.02, 6144 MiB",
+    "model": "rate-fp32-v1",
+    "packages": {
+      "numpy": "2.5.5",
+      "nvidia-cuda-nvrtc": "13.5.79",
+      "nvidia-cuda-runtime": "13.5.76",
+      "pybind11": "3.1.0",
+      "scipy": "1.18.1"
+    },
+    "platform": "Linux-7.3.8-arch1-1-x86_64-with-glibc2.44",
+    "python": "3.14.10",
+    "source_sha256": "e6ace914cce800718a56770716cb3a09a517e4b950191e079ef1d8830b80c74b",
+    "utc": "2026-12-14T12:42:37.522068+00:00"
+  },
+  "realtime_budget_met": true,
+  "run": "8f0d92e17f3f809e3704fddb",
+  "runtime": null,
+  "seed": 26491,
+  "simulated_seconds": 600.0,
+  "source": {
+    "dirty": true,
+    "revision": "42f0be2bea35eda592c47bf888037bb10bbd88c7",
+    "source_sha256": "f92661579f1728d41c228e95cee496bc143c361456ba930eea4d6cad28357817"
+  },
+  "timing": {
+    "includes_final_serialization": false,
+    "outside_controller_fraction": 1.0,
+    "steps": 60000,
+    "steps_per_wall_second": 18709.8710568627,
+    "synchronized_step": {
+      "max_ms": 10.202648,
+      "median_ms": 0.045620999999999995,
+      "p95_ms": 0.09323749999999996,
+      "p99_ms": 0.11530861000000012,
+      "updates_per_s": 19559.302566789673,
+      "wall_s": 3.067594041
+    },
+    "wall_rate": 187.09871056862698,
+    "wall_s": 3.206863362000149,
+    "world_and_sampling": {
+      "max_ms": 10.202648,
+      "median_ms": 0.045620999999999995,
+      "p95_ms": 0.09323749999999996,
+      "p99_ms": 0.11530861000000012,
+      "updates_per_s": 19559.302566789673,
+      "wall_s": 3.067594041
+    },
+    "writer_backpressure_s": 0.0011522719887580024
+  },
+  "timing_by_quarter": [
+    [
+      0.045091,
+      0.09627445,
+      0.12183737000000001,
+      10.202648
+    ],
+    [
+      0.0459785,
+      0.10731544999999999,
+      0.11538431,
+      0.479987
+    ],
+    [
+      0.045477,
+      0.08755459999999997,
+      0.11293626,
+      0.368984
+    ],
+    [
+      0.04582,
+      0.09400384999999997,
+      0.10363109000000001,
+      0.411902
+    ]
+  ],
+  "timing_by_quarter_columns": [
+    "p50_ms",
+    "p95_ms",
+    "p99_ms",
+    "max_ms"
+  ],
+  "workers": 32
+}

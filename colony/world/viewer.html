@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:">
+<title>Colony · World replay</title>
+<style>
+:root{color-scheme:light;--bg:#f4f4ef;--paper:#fffefa;--ink:#172e28;--mute:#617168;--faint:#e4e6df;--line:#d5dad1;--sage:#e4efe8;--green:#00694f;--blue:#2875ac;--amber:#b85b1b;--mono:ui-monospace,"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,-apple-system,Arial,sans-serif;font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}
+button,select,input{font:inherit;color:inherit;cursor:pointer;accent-color:var(--green)}
+button,select{background:transparent;border:0;border-radius:7px;padding:7px 10px;font-weight:550;transition:background .12s}
+button:hover,select:hover{background:#e2e8e1}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid #5394cf;outline-offset:3px}
+button:disabled,select:disabled{opacity:.42;cursor:default}
+button svg{width:18px;height:18px;display:block;margin:auto;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(23px,2.1vw,34px);line-height:1.16;font-weight:620;letter-spacing:-.043em}
+h2{font-size:16px;letter-spacing:-.02em;font-weight:650}
+h3,.over{font:600 11px/1.3 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--mute)}
+.wrap{max-width:1536px;margin:auto;padding:0 clamp(14px,3vw,54px)}
+header{border-bottom:1px solid var(--line);background:var(--paper)}
+.row,header .wrap{display:flex;align-items:center;gap:12px}
+.between{justify-content:space-between}
+header .wrap{height:60px}
+header .logo{width:35px;height:35px;background:var(--ink);border-radius:11px;display:grid;place-items:center}
+.logo svg{height:29px;width:29px;transform:rotate(-30deg)}
+.brand{font-size:20px;letter-spacing:-.06em;font-weight:720}
+.sep{width:1px;height:17px;background:var(--line);margin:0 3px}
+.muted,.tip,small{color:var(--mute)}
+.mono,time,output{font-family:var(--mono)}
+.push{margin-left:auto}
+small,.small,.tip{font-size:12px}
+#about{border:1px solid var(--line);padding:6px 12px;font-size:13px}
+.intro{display:flex;gap:15px;align-items:center;justify-content:space-between;padding:24px 0 20px}
+.tags{display:flex;align-items:center;gap:10px;font-size:13px;flex-wrap:wrap}
+.tags>span+span{border-left:1px solid #cfd4ca;padding-left:10px}
+#policy{color:var(--green);font-weight:620}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) clamp(335px,29%,405px);align-items:start;gap:18px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 2px 3px #162b2204}
+.boardHead{padding:10px 16px;min-height:56px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.segment{background:#eff1eb;display:flex;border-radius:9px;padding:3px;gap:2px}
+.segment button{font-size:12px;color:var(--mute);padding:5px 11px}
+.segment button[aria-pressed=true]{color:var(--ink);background:var(--paper);box-shadow:0 1px 3px #20322622}
+.path{display:flex;align-items:center;font-size:13px;gap:5px}
+#view{height:clamp(370px,33vw,608px);position:relative;background:#f0ede3;overflow:hidden;border-block:1px solid var(--line)}
+#view canvas{position:absolute;inset:0;width:100%;height:100%}
+#ants{cursor:crosshair;touch-action:pan-y}
+.zoom{position:absolute;right:13px;bottom:13px;display:flex;align-items:center;background:var(--paper);border:1px solid #c5cbbf;border-radius:9px;padding:1px;box-shadow:0 2px 4px #21392708}
+.zoom button{min-width:30px;font:600 16px var(--mono);padding:5px}
+.zoom #fit{font:500 12px var(--mono)}
+#frameLabel{position:absolute;bottom:12px;left:14px;font:11px var(--mono);color:#445a50;background:#ffffffb8;border:1px solid #ffffff80;border-radius:5px;padding:5px 7px;pointer-events:none}
+#loading{position:absolute;inset:0;display:grid;place-content:center;background:#f3f1e8}
+.legend{display:flex;align-items:center;gap:14px;font-size:12px;color:var(--mute);padding:11px 18px 0;flex-wrap:wrap}
+.legend span{display:flex;gap:6px;align-items:center}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#eda657;border:1px solid var(--amber)}
+.dot.nest{background:#79b9a1;border-color:#1e745b}
+.dot.path{width:16px;height:3px;border:0;background:var(--amber);border-radius:2px}
+.dot.field{width:24px;height:7px;background:linear-gradient(90deg,#e1f3f7,#73c5df,#1977ac);border:none;border-radius:2px}
+.dot.traffic{background:#925095;border:0}
+.playback{display:flex;gap:8px;align-items:center;padding:11px 15px 16px}
+#play{background:var(--ink);color:#fff;border-radius:50%;min-width:44px;height:44px}
+#play:hover{background:var(--green)}
+#prev,#next{padding:7px}
+#clock{font-size:13px}
+#length{color:var(--mute);font-size:12px}
+#speed{border:1px solid var(--line);padding:7px 5px 7px 9px;width:69px;font-size:13px}
+.scrub{position:relative;flex:1;margin:0 8px;min-width:90px;display:flex;align-items:center;height:32px}
+#seek{width:100%;margin:0;height:22px;position:relative}
+#markers{position:absolute;top:-3px;left:8px;right:8px}
+#markers i{position:absolute;width:6px;height:6px;transform:translateX(-50%) rotate(45deg);background:#bb762a;border-radius:1px}
+.below{margin-top:16px;display:grid;grid-template-columns:1fr 1.2fr;gap:16px}
+.below .card{padding:17px 19px}
+#resources{margin-top:13px}
+.stock{display:grid;grid-template-columns:1.1fr 1fr;gap:5px 10px;margin-top:12px;align-items:center;font-size:13px}
+.stock output{text-align:right;font-size:12px}
+.track{height:5px;border-radius:10px;overflow:hidden;background:#e9ebe5;grid-column:span 2}
+.track b{height:100%;display:block;background:var(--green);border-radius:inherit}
+#changes{margin-top:10px;max-height:202px;overflow:auto}
+.event{display:flex;justify-content:flex-start;align-items:baseline;gap:12px;padding:6px 7px;width:100%;font-size:13px;text-align:left;font-weight:450}
+.event time{color:var(--mute);font-size:12px;flex:none}
+.event.active{background:var(--sage);color:#005d45;font-weight:630}
+.workerHead{padding:16px 18px;gap:8px}
+#worker{font-size:18px;max-width:80%;font-weight:640;letter-spacing:-.03em;padding:3px 4px;margin-left:-4px}
+#badge{font-size:12px;color:var(--green);padding:3px 8px;background:var(--sage);border-radius:6px}
+.tabs{display:flex;border-bottom:1px solid var(--line);gap:10px;padding:0 15px}
+.tabs button{font-size:13px;flex:auto;padding:8px 0 12px;border-radius:0;color:var(--mute);font-weight:550}
+.tabs button[aria-pressed=true]{color:var(--green);box-shadow:inset 0 -2px var(--green)}
+.block{padding:16px 18px;border-bottom:1px solid var(--faint)}
+.block:last-child{border-bottom:none}
+#stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.val{font-size:20px;font-weight:600;letter-spacing:-.035em;margin-top:3px;line-height:1.4}
+.val small{font-weight:450;letter-spacing:0}
+#crop{margin-top:10px}
+.pair{display:flex;align-items:center;gap:7px;font:12px var(--mono)}
+.pair i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.plot{display:block;width:100%;height:66px;margin-top:6px;cursor:crosshair}
+#probe{font:600 13px var(--mono);padding:4px 3px;min-width:119px;border:1px solid var(--line)}
+#probeId{font:11px var(--mono);color:var(--mute)}
+#level{font-size:13px}
+.meter{display:grid;align-items:center;grid-template-columns:66px 1fr 55px;font-size:13px;gap:10px;margin-top:10px}
+.meter .track{grid-column:auto;height:7px}
+.meter output{font-size:12px;text-align:right}
+.meter.turn .track{background:linear-gradient(90deg,#e9ebe5 49.5%,#838b7d 49.5% 50.5%,#e9ebe5 50.5%)}
+.meter.turn b{background:var(--blue)}
+#readout button{border:1px solid var(--line)}
+#action{font-size:14px;padding:4px 8px}
+.table{max-height:300px;overflow:auto;margin:12px -4px 0}
+.table>div{display:flex;align-items:center;justify-content:space-between;font:12px var(--mono);gap:8px;padding:6px 4px;border-bottom:1px solid var(--faint)}
+.table small{font:11px var(--mono)}
+summary{cursor:pointer}
+#cells{white-space:pre-wrap;overflow-wrap:anywhere;max-height:280px;overflow:auto;font:12px/1.7 var(--mono)}
+#history{max-height:620px;overflow:auto;margin-top:12px}
+#history button{font-size:12px;gap:7px}
+#history .volume{margin-left:auto;text-align:right;font:12px var(--mono)}
+footer{color:var(--mute);padding:20px 0;font-size:12px}
+dialog{background:var(--paper);color:var(--ink);max-width:min(550px,92vw);border:1px solid var(--line);border-radius:16px;padding:22px}
+dialog::backdrop{background:#10241f66;backdrop-filter:blur(4px)}
+dialog p{margin:12px 0 0;line-height:1.6}
+#details{white-space:pre-line;font:12px/1.7 var(--mono);overflow-wrap:anywhere}
+@media(min-width:1450px){.block{padding:20px 22px}.plot{height:82px}}
+@media(max-width:1100px){.layout{gap:12px;grid-template-columns:minmax(0,1fr) 315px}.wrap{padding:0 18px}.intro{align-items:flex-start;flex-direction:column;gap:7px}.below{grid-template-columns:1fr}.legend{gap:9px}.boardHead{gap:8px;padding:10px 13px}.playback{gap:4px;padding:10px 12px 13px}#length,.wide{display:none}}
+@media(max-width:900px){.layout{display:flex;flex-direction:column}.left{display:contents}#stage{order:1}aside{order:2}.below{margin-top:0;order:3;grid-template-columns:1fr 1fr}.layout>*:not(.left),#stage,.below{width:100%}#view{height:clamp(290px,52vw,500px)}#overview{display:grid;grid-template-columns:1fr 1fr}.block{padding:14px 16px}.tabs{gap:0}}
+@media(max-width:620px){.wrap{padding:0 10px}header .wrap{height:50px;gap:8px}.intro{padding:17px 5px 14px}.tags{gap:8px;font-size:12px}.brand{font-size:18px}#about{padding:5px 8px}.boardHead h2,.hideMobile{display:none}.boardHead .push{margin-left:0}.boardHead{justify-content:space-between;gap:3px;padding:9px 10px;min-height:45px}.segment button{padding:5px 8px}.path{font-size:12px}#overview{display:block}#view{height:clamp(260px,71vw,390px)}.below{grid-template-columns:1fr;gap:12px}.playback{display:grid;grid-template-columns:auto auto auto 1fr auto auto;gap:6px}.scrub{grid-column:1/-1;grid-row:1;height:22px}#length{display:block}#clock{text-align:right}#play{min-width:38px;height:38px}.legend{font-size:11px;gap:9px;padding:9px 10px 1px}.dot.field{width:15px}#frameLabel{font-size:10px;bottom:7px;left:7px}.zoom{right:7px;bottom:7px}.zoom button{padding:4px}.card{border-radius:12px}.workerHead{padding:12px 16px}.tabs button{padding:6px 0 11px}footer{margin:0 6px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="logo"><svg viewBox="-16 -16 32 32" fill="#fbf8e9" aria-hidden="true"><g fill="none" stroke="#fbf8e9" stroke-width="1.6" stroke-linecap="round"><path id="legs" d="M1 -8L6 -11L6 -14M1 -3L7 -5L10 -9M1 0L7 0L11 -2M1 2L8 5L10 10"/><use href="#legs" transform="scale(-1,1)"/></g><ellipse cy="-8" rx="3" ry="3.3"/><ellipse cy="-.6" rx="2.4" ry="3.4"/><ellipse cy="8" rx="4" ry="5.6"/></svg></div>
+<span class="brand">Colony</span><span class="sep"></span><span class="muted">World replay</span>
+<span class="push mono muted small hideMobile" id="runId"></span><button id="about">Run details</button>
+</div></header>
+<main class="wrap">
+<div class="intro"><h1 id="title">Loading recording…</h1>
+<div class="tags"><span id="policy"></span><span id="population"></span><span id="rate"></span></div></div>
+<div class="layout">
+<div class="left">
+<section id="stage" class="card">
+<div class="boardHead">
+<h2>Arena</h2><span class="small mono muted wide" id="extent"></span>
+<div class="push segment" role="group" aria-label="Surface layer">
+<button id="field" aria-pressed="true" title="Simulated concentration at the last recorded field sample">Field</button>
+<button id="traffic" aria-pressed="false" title="All recorded paths up to this time">Traffic</button>
+<button id="none" aria-pressed="false">Off</button>
+</div>
+<label class="path"><input type="checkbox" id="path" checked> Worker path</label>
+</div>
+<div id="view">
+<canvas id="ground" aria-hidden="true"></canvas>
+<canvas id="ants" aria-label="Recorded worker positions. Select a worker by clicking it."></canvas>
+<span id="frameLabel"></span>
+<div class="zoom"><button id="out" aria-label="Zoom out">−</button><button id="fit" title="Reset zoom">1×</button><button id="in" aria-label="Zoom in">+</button></div>
+<div id="loading" role="status">Decoding local recording…</div>
+</div>
+<div class="legend">
+<span id="nestLegend"><i class="dot nest"></i>Nest</span>
+<span id="foodLegend"><i class="dot"></i>Feeder</span>
+<span id="loadedLegend"><i class="dot path"></i>Loaded path</span>
+<span id="layerLegend"><i class="dot field"></i><span id="layerText">Concentration</span></span>
+<span id="fieldTime" class="mono muted push wide"></span>
+</div>
+<div class="playback">
+<button id="play" aria-label="Play" title="Play or pause (space)"><svg viewBox="0 0 24 24"><path d="M6 4L20 12L6 20Z" fill="currentColor"/></svg></button>
+<button id="prev" title="Previous sample (left arrow)" aria-label="Previous sample"><svg viewBox="0 0 24 24"><path d="M5 5V19M19 5L9 12L19 19Z"/></svg></button>
+<button id="next" title="Next sample (right arrow)" aria-label="Next sample"><svg viewBox="0 0 24 24"><path d="M19 5V19M5 5L15 12L5 19Z"/></svg></button>
+<time id="clock"></time>
+<div class="scrub"><div id="markers"></div><input id="seek" aria-label="Recorded time" type="range" min="0" max="1" step="1" value="0"></div>
+<time id="length"></time>
+<select id="speed" aria-label="Playback speed"><option value=".1">0.1×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="5">5×</option><option value="10">10×</option></select>
+</div>
+</section>
+<div class="below">
+<section class="card"><div class="row between"><h2>Resources</h2><small>Volume · Sugar</small></div><div id="resources"></div></section>
+<section class="card"><div class="row between"><h2>Interventions</h2><small>Jump to event</small></div><div id="changes"></div></section>
+</div>
+</div>
+<aside class="card">
+<div class="row between workerHead"><select aria-label="Selected worker" id="worker"></select><span id="badge"></span></div>
+<nav class="tabs" aria-label="Worker panels">
+<button data-tab="overview" aria-pressed="true">Overview</button>
+<button data-tab="readout" aria-pressed="false">Readout</button>
+<button data-tab="transfers" aria-pressed="false">Transfers</button>
+</nav>
+<div id="overview">
+<section class="block">
+<div id="stats">
+<div><h3>Speed</h3><div class="val"><span id="velocity"></span> <small>mm/s</small></div></div>
+<div><h3>Crop load</h3><div class="val"><span id="cropVal"></span> <small>µL</small></div></div>
+</div>
+<div id="crop" class="track"><b></b></div>
+</section>
+<section class="block">
+<div class="row between"><h3>Antennae</h3>
+<div class="pair"><i style="background:#2875ac"></i><span id="l"></span><i style="background:#bf661e"></i><span id="r"></span></div>
+</div>
+<canvas id="sensors" class="plot" aria-label="Left and right chemical samples, full replay"></canvas>
+<div class="row between tip"><span>Surface signal / mm²</span><span id="contact"></span></div>
+</section>
+<section id="neuronPanel" class="block">
+<div class="row between"><h3>Neuron activity</h3><select id="probe" aria-label="Measured neuron"></select></div>
+<canvas id="neuron" class="plot" aria-label="Selected neural activity across the recording"></canvas>
+<div class="row between"><span id="probeId"></span><output id="level"></output></div>
+</section>
+<section class="block">
+<div class="row between"><h3>Motor commands</h3><small id="turnDirection"></small></div>
+<div id="actions"></div>
+</section>
+</div>
+<div id="readout" hidden>
+<section class="block">
+<div class="row between"><h3>Decoder</h3><select id="action" aria-label="Action to inspect"></select></div>
+<div id="decode" style="margin-top:12px"></div>
+<div class="tip" id="timing" style="margin-top:8px"></div>
+<div class="table" id="terms"></div>
+</section>
+<section class="block">
+<h3>Receptor drives</h3>
+<div id="drives" class="table"></div>
+<details style="margin-top:12px"><summary>Original neuron IDs</summary><pre id="cells"></pre></details>
+</section>
+</div>
+<section class="block" id="transfers" hidden>
+<h3>Transfer history</h3>
+<p class="tip" style="margin-top:7px">Amounts up to this sample. Choose a transfer to inspect its first recorded frame.</p>
+<div id="history"></div>
+</section>
+</aside>
+</div>
+<footer class="row between"><span id="renderer"></span><span class="hideMobile">Space to play or pause · ← → to step · Select an ant to inspect it</span></footer>
+</main>
+<dialog id="info">
+<div class="row between"><h2>Run details</h2><button id="close" aria-label="Close dialog">✕</button></div>
+<p id="description"></p><p id="details"></p>
+<p>Playback interpolates positions between recorded poses. Readings, commands and inventories refer to the displayed tick. A diamond marks a scheduled intervention. Zoom follows the selected worker.</p>
+<p>Ant illustrations are enlarged for visibility. Collision bodies are discs. The blue layer shows recorded concentration with a saturating color scale. The purple layer traces past sampled traffic within this clip.</p>
+<p class="muted" id="notice"></p>
+<!--CREDIT-->
+</dialog>
+<!--DATA-->
+<script>/*SCRIPT*/</script>
+</body>
+</html>

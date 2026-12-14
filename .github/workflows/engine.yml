@@ -26,11 +26,20 @@ jobs:
       - run: python -m pip install -r requirements.txt
       - run: python -m colony build --cuda off
       - run: python -m pytest -q tests experiments/tests
+      - run: python -m experiments.world_physics --out .colony/physics.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Rebuild offline viewer and verify embedded recordings
+        run: |
+          (cd viewer && npm ci --ignore-scripts && npm run build)
+          git diff --exit-code -- colony/world/viewer.js
+          python -m pytest -q tests/test_world_results.py
       - name: Address and undefined behavior sanitizers
         run: |
           cmake -S . -B build-asan -G Ninja -DCOLONY_CUDA=OFF -DCMAKE_BUILD_TYPE=Debug \
             -DCMAKE_CXX_FLAGS="-fsanitize=address,undefined -fno-omit-frame-pointer"
-          cmake --build build-asan --target engine_test
+          cmake --build build-asan --target engine_test world_test
           ctest --test-dir build-asan --output-on-failure
 
   full-graphs:
@@ -53,6 +62,7 @@ jobs:
       - run: python -m venv .venv
       - run: .venv/bin/python -m pip install -r requirements-cuda.txt
       - run: .venv/bin/python -m colony build --cuda on
+      - run: .venv/bin/python -m colony prepare male fafb --download
       - run: .venv/bin/python -m pytest -q tests experiments/tests
       - run: >-
           .venv/bin/python -m colony verify --backends cpu cuda

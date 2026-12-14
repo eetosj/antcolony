@@ -1,0 +1,648 @@
+{
+  "controller": {
+    "delay": 1,
+    "graph": "male",
+    "kind": "neural",
+    "noise": 0.17
+  },
+  "description": "A physical systems test with seeded trails and measured wiring in each neural worker. Starting loads, stocks and perturbations are experimental inputs.",
+  "field_stride": 20,
+  "interventions": [
+    {
+      "end": [
+        39,
+        42
+      ],
+      "kind": "stroke",
+      "label": "Initial trail",
+      "mass": 22.8,
+      "start": [
+        20,
+        42
+      ],
+      "tick": 0
+    },
+    {
+      "end": [
+        54,
+        24
+      ],
+      "kind": "stroke",
+      "label": "Initial trail",
+      "mass": 28.11689883,
+      "start": [
+        39,
+        42
+      ],
+      "tick": 0
+    },
+    {
+      "end": [
+        116,
+        24
+      ],
+      "kind": "stroke",
+      "label": "Initial trail",
+      "mass": 74.4,
+      "start": [
+        54,
+        24
+      ],
+      "tick": 0
+    },
+    {
+      "end": [
+        54,
+        60
+      ],
+      "kind": "stroke",
+      "label": "Initial trail",
+      "mass": 11.71537451,
+      "start": [
+        39,
+        42
+      ],
+      "tick": 0
+    },
+    {
+      "end": [
+        116,
+        60
+      ],
+      "kind": "stroke",
+      "label": "Initial trail",
+      "mass": 31.0,
+      "start": [
+        54,
+        60
+      ],
+      "tick": 0
+    },
+    {
+      "concentration": 0.45,
+      "kind": "replace",
+      "label": "Replace upper solution locally",
+      "source": 2,
+      "tick": 16800,
+      "volume": 0.42
+    },
+    {
+      "kind": "consume",
+      "label": "Consume from store",
+      "tick": 26400,
+      "volume": 0.06
+    },
+    {
+      "kind": "clear",
+      "label": "Erase surface signal",
+      "tick": 35400
+    },
+    {
+      "concentration": 0.7,
+      "kind": "refill",
+      "label": "Refill lower source",
+      "source": 1,
+      "tick": 47400,
+      "volume": 0.2
+    }
+  ],
+  "schema": 1,
+  "steps": 60000,
+  "stride": 5,
+  "title": "Two feeders and a finite nest",
+  "world": {
+    "background": 0.0,
+    "baseline": {
+      "adhesion": 0.0,
+      "burst": 0.28,
+      "cruise": 18.5,
+      "edge_gain": 16.0,
+      "edge_tau": 0.18,
+      "mark_effort": 0.55,
+      "noise": 1.95,
+      "noise_tau": 0.18,
+      "pause_rate": 0.1,
+      "pause_time": 0.35,
+      "peer_gain": 2.0,
+      "reversal_rate": 0.018,
+      "speed_sigma": 0.39,
+      "speed_tau": 0.65,
+      "threshold": 0.1,
+      "trail_gain": 12.0,
+      "wall_gain": 10.0
+    },
+    "feeders": [
+      {
+        "concentration": 0.7,
+        "id": 1,
+        "radius": 4,
+        "refill": false,
+        "slots": 2,
+        "volume": 0.42,
+        "x": 116,
+        "y": 24
+      },
+      {
+        "concentration": 0.7,
+        "id": 2,
+        "radius": 4,
+        "refill": false,
+        "slots": 2,
+        "volume": 0.42,
+        "x": 116,
+        "y": 60
+      }
+    ],
+    "model": "disk-surface-v2",
+    "nest": {
+      "capacity": 0.55,
+      "concentration": 0.0,
+      "radius": 6,
+      "volume": 0.0,
+      "x": 20,
+      "y": 42
+    },
+    "physics": {
+      "acceleration": 180.0,
+      "cell": 1.0,
+      "chemical": true,
+      "contact": 1.65,
+      "diffusion": 0.0,
+      "dt": 0.01,
+      "flank": 2.0,
+      "forward": 3.6,
+      "half_life": 1800.0,
+      "height": 84.0,
+      "intake_rate": 0.004166666666666667,
+      "lateral": 0.85,
+      "mark_mass": 0.65,
+      "mark_rate": 0.7,
+      "marks_per_mm": true,
+      "max_speed": 42.0,
+      "max_yaw": 5.5,
+      "radius": 0.65,
+      "seed": 26491,
+      "social": true,
+      "store_rate": 0.05,
+      "touch": 2.3,
+      "transfer_rate": 0.03,
+      "width": 144.0
+    },
+    "walls": [
+      [
+        56.0,
+        38.0,
+        86.0,
+        38.0
+      ],
+      [
+        86.0,
+        38.0,
+        86.0,
+        46.0
+      ],
+      [
+        86.0,
+        46.0,
+        56.0,
+        46.0
+      ],
+      [
+        56.0,
+        46.0,
+        56.0,
+        38.0
+      ],
+      [
+        72.0,
+        0.0,
+        72.0,
+        16.0
+      ],
+      [
+        72.0,
+        68.0,
+        72.0,
+        84.0
+      ]
+    ],
+    "workers": [
+      {
+        "angle": 3.141592653589793,
+        "capacity": 0.3,
+        "concentration": 0.7,
+        "id": 0,
+        "intake_scale": 0.8980409584282908,
+        "reflection": 1,
+        "speed_scale": 1.0417346949581618,
+        "turn_scale": 0.8910311630621456,
+        "volume": 0.23,
+        "x": 20,
+        "y": 42
+      },
+      {
+        "angle": 0.0,
+        "capacity": 0.3,
+        "concentration": 0.0,
+        "id": 1,
+        "intake_scale": 1.0125760762521465,
+        "reflection": 1,
+        "speed_scale": 1.0298654342378784,
+        "turn_scale": 0.948331610284697,
+        "volume": 0.0,
+        "x": 21.5,
+        "y": 42
+      },
+      {
+        "angle": 0.0,
+        "capacity": 0.3,
+        "concentration": 0.0,
+        "id": 2,
+        "intake_scale": 1.1857485061411965,
+        "reflection": 1,
+        "speed_scale": 1.1391309122160653,
+        "turn_scale": 1.1721505017683371,
+        "volume": 0.0,
+        "x": 110,
+        "y": 24
+      },
+      {
+        "angle": 0.0,
+        "capacity": 0.3,
+        "concentration": 0.0,
+        "id": 3,
+        "intake_scale": 1.027151577766804,
+        "reflection": 1,
+        "speed_scale": 0.894314971273599,
+        "turn_scale": 0.9736746389727411,
+        "volume": 0.0,
+        "x": 113,
+        "y": 60
+      },
+      {
+        "angle": 0.0,
+        "capacity": 0.3,
+        "concentration": 0.7,
+        "id": 4,
+        "intake_scale": 0.8916119933195339,
+        "reflection": 1,
+        "speed_scale": 0.9757869756712999,
+        "turn_scale": 1.2047269004218724,
+        "volume": 0.04,
+        "x": 30,
+        "y": 39
+      },
+      {
+        "angle": 0.45,
+        "capacity": 0.3,
+        "concentration": 0.0,
+        "id": 5,
+        "intake_scale": 0.8852824997589518,
+        "reflection": 1,
+        "speed_scale": 1.1025943796909239,
+        "turn_scale": 1.062738085948575,
+        "volume": 0.0,
+        "x": 43,
+        "y": 46
+      },
+      {
+        "angle": 3.141592653589793,
+        "capacity": 0.3,
+        "concentration": 0.7,
+        "id": 6,
+        "intake_scale": 0.7470778441467981,
+        "reflection": 1,
+        "speed_scale": 1.0813580570570476,
+        "turn_scale": 1.0599920390471962,
+        "volume": 0.24,
+        "x": 101,
+        "y": 24
+      },
+      {
+        "angle": 3.141592653589793,
+        "capacity": 0.3,
+        "concentration": 0.7,
+        "id": 7,
+        "intake_scale": 1.096360172252528,
+        "reflection": 1,
+        "speed_scale": 1.0277732018763772,
+        "turn_scale": 1.0003489391333866,
+        "volume": 0.22,
+        "x": 99,
+        "y": 60
+      },
+      {
+        "angle": 0.8341675648676325,
+        "capacity": 0.3,
+        "concentration": 0.7,
+        "id": 8,
+        "intake_scale": 0.9582202783558457,
+        "reflection": 1,
+        "speed_scale": 0.814314136832773,
+        "turn_scale": 1.13326435731165,
+        "volume": 0.053338901240704076,
+        "x": 10.0,
+        "y": 8.0
+      },
+      {
+        "angle": 2.4743068107769606,
+        "capacity": 0.3,
+        "concentration": 0.7,
+        "id": 9,
+        "intake_scale": 0.7299114679043537,
+        "reflection": 1,
+        "speed_scale": 0.8878357961056615,
+        "turn_scale": 1.1805428849654882,
+        "volume": 0.047339742862471446,
+        "x": 15.7,
+        "y": 8.0
+      },
+      {
+        "angle": 2.5983211564236504,
+        "capacity": 0.3,
+        "concentration": 0.7,
+        "id": 10,
+        "intake_scale": 1.249149020665343,
+        "reflection": 1,
+        "speed_scale": 0.8915141796467393,
+        "turn_scale": 1.0290859437701898,
+        "volume": 0.16190199539810152,
+        "x": 21.4,
+        "y": 8.0
+      },
+      {
+        "angle": -3.096166027441245,
+        "capacity": 0.3,
+        "concentration": 0.7,
+        "id": 11,
+        "intake_scale": 0.9046820972277145,
+        "reflection": 1,
+        "speed_scale": 1.0038070121962737,
+        "turn_scale": 0.9258623497447533,
+        "volume": 0.18407362180418776,
+        "x": 27.1,
+        "y": 8.0
+      },
+      {
+        "angle": -0.11309868372753051,
+        "capacity": 0.3,
+        "concentration": 0.7,
+        "id": 12,
+        "intake_scale": 1.4415906910390253,
+        "reflection": 1,
+        "speed_scale": 1.344122375148014,
+        "turn_scale": 1.1695958376983207,
+        "volume": 0.028313331177093837,
+        "x": 32.8,
+        "y": 8.0
+      },
+      {
+        "angle": 1.1926953456683957,
+        "capacity": 0.3,
+        "concentration": 0.7,
+        "id": 13,
+        "intake_scale": 1.109289600860891,
+        "reflection": 1,
+        "speed_scale": 1.224755891726114,
+        "turn_scale": 1.10329137704052,
+        "volume": 0.2561534488791506,
+        "x": 38.5,
+        "y": 8.0
+      },
+      {
+        "angle": -1.4558676456374404,
+        "capacity": 0.3,
+        "concentration": 0.7,
+        "id": 14,
+        "intake_scale": 1.0211426916935307,
+        "reflection": 1,
+        "speed_scale": 0.7891193576907038,
+        "turn_scale": 1.013925015375965,
+        "volume": 0.02336781505250439,
+        "x": 44.2,
+        "y": 8.0
+      },
+      {
+        "angle": 1.2454499478995604,
+        "capacity": 0.3,
+        "concentration": 0.7,
+        "id": 15,
+        "intake_scale": 1.064158717098013,
+        "reflection": 1,
+        "speed_scale": 1.1466617084632844,
+        "turn_scale": 1.0167578442422933,
+        "volume": 0.12914263595965253,
+        "x": 49.9,
+        "y": 8.0
+      },
+      {
+        "angle": 1.895694812345706,
+        "capacity": 0.3,
+        "concentration": 0.7,
+        "id": 16,
+        "intake_scale": 0.9033725162234167,
+        "reflection": 1,
+        "speed_scale": 1.039929605423548,
+        "turn_scale": 0.9555912068744865,
+        "volume": 0.04109553154077862,
+        "x": 55.6,
+        "y": 8.0
+      },
+      {
+        "angle": 1.0612162309283217,
+        "capacity": 0.3,
+        "concentration": 0.7,
+        "id": 17,
+        "intake_scale": 1.0349237877701274,
+        "reflection": 1,
+        "speed_scale": 1.0241732400675012,
+        "turn_scale": 0.9637342740581931,
+        "volume": 0.2112622214593484,
+        "x": 61.300000000000004,
+        "y": 8.0
+      },
+      {
+        "angle": -1.931650519648851,
+        "capacity": 0.3,
+        "concentration": 0.7,
+        "id": 18,
+        "intake_scale": 0.969016431231326,
+        "reflection": 1,
+        "speed_scale": 1.3128449794857031,
+        "turn_scale": 0.9157311824428443,
+        "volume": 0.10127336880805912,
+        "x": 67.0,
+        "y": 8.0
+      },
+      {
+        "angle": 0.6445842597913778,
+        "capacity": 0.3,
+        "concentration": 0.7,
+        "id": 19,
+        "intake_scale": 1.0293252731203513,
+        "reflection": 1,
+        "speed_scale": 0.9924526919819322,
+        "turn_scale": 0.9863994641519154,
+        "volume": 0.1012790617291488,
+        "x": 78.4,
+        "y": 8.0
+      },
+      {
+        "angle": 2.3498529814394065,
+        "capacity": 0.3,
+        "concentration": 0.7,
+        "id": 20,
+        "intake_scale": 0.914906419290562,
+        "reflection": 1,
+        "speed_scale": 0.8279490108419653,
+        "turn_scale": 0.9204571413574457,
+        "volume": 0.034314461999032854,
+        "x": 84.10000000000001,
+        "y": 8.0
+      },
+      {
+        "angle": 1.680726598400918,
+        "capacity": 0.3,
+        "concentration": 0.7,
+        "id": 21,
+        "intake_scale": 0.9453070525256266,
+        "reflection": 1,
+        "speed_scale": 0.7213484252881687,
+        "turn_scale": 1.0593667635397535,
+        "volume": 0.21443923725967695,
+        "x": 89.8,
+        "y": 8.0
+      },
+      {
+        "angle": 1.3739468948635807,
+        "capacity": 0.3,
+        "concentration": 0.7,
+        "id": 22,
+        "intake_scale": 1.547898540920194,
+        "reflection": 1,
+        "speed_scale": 0.960552430407254,
+        "turn_scale": 0.9549199460647497,
+        "volume": 0.08657628634358251,
+        "x": 95.5,
+        "y": 8.0
+      },
+      {
+        "angle": 0.6752733661297161,
+        "capacity": 0.3,
+        "concentration": 0.7,
+        "id": 23,
+        "intake_scale": 0.8628766318197196,
+        "reflection": 1,
+        "speed_scale": 1.1037782433768353,
+        "turn_scale": 0.965647163035615,
+        "volume": 0.11709391057167226,
+        "x": 101.2,
+        "y": 8.0
+      },
+      {
+        "angle": -1.1254336928253612,
+        "capacity": 0.3,
+        "concentration": 0.7,
+        "id": 24,
+        "intake_scale": 0.7638038205499782,
+        "reflection": 1,
+        "speed_scale": 0.880585242173465,
+        "turn_scale": 0.8314105445765175,
+        "volume": 0.03928987655132643,
+        "x": 106.9,
+        "y": 8.0
+      },
+      {
+        "angle": -2.4214916405322264,
+        "capacity": 0.3,
+        "concentration": 0.7,
+        "id": 25,
+        "intake_scale": 0.8872578658225385,
+        "reflection": 1,
+        "speed_scale": 0.8781732391418308,
+        "turn_scale": 1.0474134434715756,
+        "volume": 0.17331208150572572,
+        "x": 112.60000000000001,
+        "y": 8.0
+      },
+      {
+        "angle": 1.31238707596947,
+        "capacity": 0.3,
+        "concentration": 0.7,
+        "id": 26,
+        "intake_scale": 0.7588009601949294,
+        "reflection": 1,
+        "speed_scale": 0.7333292057389277,
+        "turn_scale": 1.1987319147215583,
+        "volume": 0.005752922284105955,
+        "x": 118.3,
+        "y": 8.0
+      },
+      {
+        "angle": 0.38303592711025525,
+        "capacity": 0.3,
+        "concentration": 0.7,
+        "id": 27,
+        "intake_scale": 1.512501234050096,
+        "reflection": 1,
+        "speed_scale": 1.0003441822552348,
+        "turn_scale": 0.9196606001746723,
+        "volume": 0.11878615359580534,
+        "x": 124.0,
+        "y": 8.0
+      },
+      {
+        "angle": 2.1413935740582595,
+        "capacity": 0.3,
+        "concentration": 0.7,
+        "id": 28,
+        "intake_scale": 0.9448979487283403,
+        "reflection": 1,
+        "speed_scale": 0.8382119868969453,
+        "turn_scale": 1.18450659716644,
+        "volume": 0.18581812376007165,
+        "x": 129.7,
+        "y": 8.0
+      },
+      {
+        "angle": -0.7248471230378164,
+        "capacity": 0.3,
+        "concentration": 0.7,
+        "id": 29,
+        "intake_scale": 0.9427723097941708,
+        "reflection": 1,
+        "speed_scale": 0.9535664721212734,
+        "turn_scale": 0.9469535951824506,
+        "volume": 0.019648300152685542,
+        "x": 10.0,
+        "y": 12.4
+      },
+      {
+        "angle": -2.162733855985537,
+        "capacity": 0.3,
+        "concentration": 0.7,
+        "id": 30,
+        "intake_scale": 1.3964380198084012,
+        "reflection": 1,
+        "speed_scale": 1.0688066736717554,
+        "turn_scale": 1.0274954433189154,
+        "volume": 0.10349378536446961,
+        "x": 15.7,
+        "y": 12.4
+      },
+      {
+        "angle": 0.9912829834815851,
+        "capacity": 0.3,
+        "concentration": 0.7,
+        "id": 31,
+        "intake_scale": 0.8719509154549745,
+        "reflection": 1,
+        "speed_scale": 0.9279485991621927,
+        "turn_scale": 0.9948920646488141,
+        "volume": 0.14561118988877833,
+        "x": 21.4,
+        "y": 12.4
+      }
+    ]
+  }
+}

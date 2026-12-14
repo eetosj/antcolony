@@ -1,0 +1,18 @@
+{
+  "checks": {
+    "corridor": true,
+    "forks": true,
+    "tracking": true
+  },
+  "id": "067b006bf7f23cf5e557b2816d5fb04f6f72503c908a42a03d403f8a37ece547",
+  "output_sha256": {
+    "choices.parquet": "03701c1df0b4f62ec05f5eb68355c510081335dd15d4d61199f4f5bbb23005ae",
+    "corridor.json": "4abfdb17b69b0b070e1e1a882e9378173f524fbd56598d6440054f030ac8535b",
+    "corridor.parquet": "db670feb7b4afe651161725fe4f3f85dfb091dfb97758998e88ec9db6785914d",
+    "forks.json": "4c3436f72cc45e9f4aef80f1e7aafee6111b892e40280eb326a020dcdd62a9d1",
+    "frozen.json": "a357bb6917de695e1fa6e23d0ee9b84c076139591bd127f4ec08035d8e8fbd4e",
+    "observations.json": "2e69f542ad24cadd469f7f138a528951b203f20dfb4112ccea22eff1834fb9ca",
+    "tracking.json": "147acb217cf24e35656c56c8c92d7983a58eabebc0d39252896f5a7030406fbc"
+  },
+  "passed": true
+}

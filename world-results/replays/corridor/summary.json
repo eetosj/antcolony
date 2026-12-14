@@ -1,0 +1,61 @@
+{
+  "accounting": {
+    "balanced": true,
+    "double_claims": 0,
+    "individual_checks": 10,
+    "max_abs_error": 2.55351295663786e-14
+  },
+  "delivered_umol": 0.0,
+  "drinking_gini": 0.0,
+  "duration_s": 11.0,
+  "encounters": {
+    "bouts": 0,
+    "contact_ticks": 0
+  },
+  "event_count": 589,
+  "events": {
+    "arrival": 1,
+    "chemical": 2,
+    "drink": 582,
+    "receptors": 2,
+    "rotate": 1,
+    "stroke": 1
+  },
+  "first_new_drinker_lag_s": null,
+  "intake_to_store_median_s": null,
+  "intake_to_store_ticks": [],
+  "notes": "Activity times are sampled estimates. First-to-second drinker lag is descriptive. Causal recruitment is untested.",
+  "population": 1,
+  "sampled_worker_seconds": {
+    "feeding": 5.8500000000000005,
+    "inactive": 0.5,
+    "other_travel": 0.8,
+    "trail_exposed": 3.85
+  },
+  "samples": 220,
+  "sources": [
+    {
+      "bouts": 2,
+      "drinkers": 1,
+      "first_contact_tick": 469,
+      "first_intake_tick": 475,
+      "id": 1,
+      "intake_worker_ticks": 582,
+      "peak_queue": 0,
+      "sugar_umol": 0.021314701970757532,
+      "volume_ul": 0.021314701970757532
+    }
+  ],
+  "umol_per_worker_hour": 0.0,
+  "unsampled_worker_seconds": 0.0,
+  "workers": [
+    {
+      "arrivals": 1,
+      "delivered_umol": 0.0,
+      "drinking_ticks": 582,
+      "first_store_tick": null,
+      "id": 0,
+      "source_changes": 0
+    }
+  ]
+}

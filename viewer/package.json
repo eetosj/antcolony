@@ -1,0 +1,14 @@
+{
+  "name": "colony-world-viewer",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc --noEmit && vite build && cp dist/viewer.js ../colony/world/viewer.js",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "7.0.2",
+    "vite": "8.4.3"
+  }
+}

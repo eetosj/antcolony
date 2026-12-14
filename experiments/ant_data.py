@@ -15,7 +15,11 @@ from collections import defaultdict
 
 import h5py
 import numpy as np
-from inputs import RESULTS, SOURCES
+
+if __package__:
+    from .inputs import RESULTS, SOURCES
+else:
+    from inputs import RESULTS, SOURCES
 
 
 def records(path):
@@ -101,8 +105,12 @@ def track_windows(stream, threshold=0.95):
     return len(a), speed[ok], turns
 
 
-def travel(files, threshold=0.95):
-    visits = [r for r in records(files["visits"]) if r["Treatment"] == "Control"]
+def travel(files, threshold=0.95, donors=None):
+    visits = [
+        r
+        for r in records(files["visits"])
+        if r["Treatment"] == "Control" and (donors is None or int(r["Donor_Colony"]) in donors)
+    ]
     pairs = {(int(r["Ant"]), int(r["Visit"])) for r in visits}
     if len(pairs) != len(visits):
         raise ValueError("Duplicate visit")

@@ -1,0 +1,42 @@
+[
+  {
+    "minimum_wall_clearance_mm": 2.220446049250313e-14,
+    "minimum_pair_clearance_mm": 6.816769371198461e-14,
+    "run": "ac3df508665d14e67972ba1c",
+    "poses": 4000,
+    "worker_ticks": 20000,
+    "max_crop_volume_error_ul": 0.0,
+    "max_crop_sugar_error_umol": 0.0,
+    "field_samples": 126
+  },
+  {
+    "minimum_wall_clearance_mm": 3.0160735251083204,
+    "minimum_pair_clearance_mm": null,
+    "run": "e618d90433960c8c7ff293f9",
+    "poses": 220,
+    "worker_ticks": 1100,
+    "max_crop_volume_error_ul": 0.0,
+    "max_crop_sugar_error_umol": 0.0,
+    "field_samples": 56
+  },
+  {
+    "minimum_wall_clearance_mm": -1.4432899320127035e-15,
+    "minimum_pair_clearance_mm": -1.709743457922741e-14,
+    "run": "0cc75224c66aae040bb40fad",
+    "poses": 384000,
+    "worker_ticks": 1920000,
+    "max_crop_volume_error_ul": 0.0,
+    "max_crop_sugar_error_umol": 0.0,
+    "field_samples": 3001
+  },
+  {
+    "minimum_wall_clearance_mm": 0.0,
+    "minimum_pair_clearance_mm": -2.886579864025407e-15,
+    "run": "278a60268d42c9f2bf211df4",
+    "poses": 384000,
+    "worker_ticks": 1920000,
+    "max_crop_volume_error_ul": 0.0,
+    "max_crop_sugar_error_umol": 0.0,
+    "field_samples": 3001
+  }
+]

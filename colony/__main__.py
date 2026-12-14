@@ -46,6 +46,9 @@ def build(cuda):
 def cli():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
+    from .world.cli import add_world
+
+    add_world(sub, positive)
     p = sub.add_parser("build", help="Compile native engine and run CTest")
     p.add_argument("--cuda", choices=["auto", "on", "off"], default="auto")
 
@@ -111,7 +114,11 @@ def cli():
 def main():
     args = cli()
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S.%fZ")
-    if args.command == "build":
+    if args.command == "world":
+        from .world.cli import dispatch
+
+        dispatch(args, stamp, build)
+    elif args.command == "build":
         build(args.cuda)
     elif args.command == "prepare":
         for key in args.graphs:

@@ -1,0 +1,76 @@
+{
+  "calibration_sha256": "f51a014cd66bc93fd2b22d42e3447bab7228f6bd12bf797c038966583991c976",
+  "hashes": {
+    "colony/world/arenas.py": "3e0595f25f9cce52a0b62cdbf4a77b94312821cc4217c0054929c77f97b3d1ee",
+    "colony/world/evaluation.py": "dede929c808e82050db4ca2a2a91f429ab29f1c59b5a3162f6491c264616ced0",
+    "colony/world/model.py": "25a4c63b48c4623fca420711e8112ba947f226cbbcf9054f74d6cc400738968a",
+    "engine/include/colony/world.hpp": "0b84e320b3f7b475a2023b0809e0c524b7fdd1256d53cd0dd4d84718a8c1c7ad",
+    "engine/src/comparison.cpp": "0f45ad38f5de3cbec19bb2051d077b20f37b0900fc79102aef6a0b9dcbe5dc47",
+    "engine/src/field.cpp": "8cb4a7b679eec00d3dc7798caabfe5abab3ad42df304b82827114aca0ba654fe",
+    "engine/src/motion.cpp": "36cecd599f93f2fb730ee005f654403e666943e9b0a361bee505ff430fc14ce0",
+    "engine/src/world.cpp": "72af4e41d7c4d6de76ccdc33e428b3cdf2f3f50d54775de22ca22cdc844cccb3",
+    "engine/src/world_bindings.cpp": "eab774a417e2a4bf349f825a595e783ac5d0d0f7dad6e3628bd8e2901e7e57bd",
+    "experiments/ant_data.py": "497349039679af47f632f4d76d56ad31376cf57ca2b6a0a6cdb72242d68db0bf",
+    "experiments/world_calibration.py": "fa12fe4019aad342ff6f08f74d21818bf01eade4c34ec07791b8390d8237498c",
+    "experiments/world_validation.py": "14ca68d91d4832ba3aff36523e80b31776a02e9c1c35e91483cd9d0629f0ca2c"
+  },
+  "id": "067b006bf7f23cf5e557b2816d5fb04f6f72503c908a42a03d403f8a37ece547",
+  "protocol": "a6bf56d780531aaf4794a72ab3f390a2b04e5a8af3f20ecaf80878727b46b8cc",
+  "round": 2,
+  "seeds": {
+    "corridor": 2630001,
+    "forks": 2620001,
+    "tracking": 2610001
+  },
+  "settings": {
+    "baseline": {
+      "adhesion": 0.0,
+      "burst": 0.28,
+      "cruise": 18.5,
+      "edge_gain": 16.0,
+      "edge_tau": 0.18,
+      "mark_effort": 0.55,
+      "noise": 1.95,
+      "noise_tau": 0.18,
+      "pause_rate": 0.1,
+      "pause_time": 0.35,
+      "peer_gain": 2.0,
+      "reversal_rate": 0.018,
+      "speed_sigma": 0.39,
+      "speed_tau": 0.65,
+      "threshold": 0.1,
+      "trail_gain": 12.0,
+      "wall_gain": 10.0
+    },
+    "physics": {
+      "acceleration": 180.0,
+      "cell": 1.0,
+      "chemical": true,
+      "contact": 1.65,
+      "diffusion": 0.0,
+      "dt": 0.01,
+      "flank": 2.0,
+      "forward": 2.2,
+      "half_life": 1800.0,
+      "height": 80.0,
+      "intake_rate": 0.004166666666666667,
+      "lateral": 1.2,
+      "mark_mass": 1.0,
+      "mark_rate": 8.0,
+      "marks_per_mm": false,
+      "max_speed": 42.0,
+      "max_yaw": 9.0,
+      "radius": 0.65,
+      "social": true,
+      "store_rate": 0.05,
+      "touch": 2.3,
+      "transfer_rate": 0.03,
+      "width": 120.0
+    },
+    "variation": {
+      "drink": 0.2,
+      "speed": 0.225,
+      "turn": 0.117
+    }
+  }
+}

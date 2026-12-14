@@ -1,22 +1,27 @@
 # A connectome for every worker
 
-**Phase 1 is implemented.** The C++17 and CUDA engine runs complete, measured fly connectomes with a private neural state per worker. Use the [offline 50-worker replay](Colony-neural-replay.html) to inspect the first trial, change workers and compare the silent control. The [engine guide](engine/README.md) covers installation and the Python API. The [benchmark record](benchmarks/README.md) covers latency, scale and accuracy.
+**Phase 2 adds the physical world and observers.** Open the [eight-worker replay](Colony-world-replay.html) or the [one-worker corridor replay](Colony-corridor-replay.html) in a browser. Download the HTML first if your code host shows its source. Both files work offline. Select a worker, press Space to play, then use Readout to inspect an action or Transfers to follow the food.
 
-On the prepared workstation, run a new trial from this directory.
+The [world guide](docs/world.md) covers setup, experiments, controls and saved data. The [plan audit](docs/phase2-audit.md) distinguishes the passing analytical comparison from the neural navigation problem. Each neural worker runs a complete fly connectome with its own activity. The neural workers still struggle to follow a marked branch reliably.
+
+On the prepared workstation, create a new trial and open a replay from this directory. Use a fresh output directory for each run.
 
 ```bash
-.venv/bin/python -m colony run --graph male --backend cuda --workers 50 --steps 128
+.venv/bin/python -m colony world run arena --output .colony/my-trial
+.venv/bin/python -m colony world replay .colony/my-trial --open
 ```
 
-The [original research report](Colony-plan.html) has a runtime calculator, evidence guide and primary research. The [27-page PDF](Colony-plan.pdf) contains the implementation plan and scientific tests. [Editable Markdown](PLAN.md) is the source of the plan. These documents describe the research prototypes before the native build.
+Phase 1 introduced the [offline 50-worker neural pulse replay](Colony-neural-replay.html), [engine guide](engine/README.md) and [benchmark record](benchmarks/README.md).
+
+The [original research report](Colony-plan.html) and [27-page PDF](Colony-plan.pdf) preserve the earlier proposal. The [current plan](PLAN.md) and [evaluation protocol](docs/phase2-protocol.md) correct one research detail. Garnier and colleagues uniformly premarked the fork surface. The clean fork is an additional model prediction.
 
 ## Decision
 
 Use the adult MaleCNS v1.0 fly connectome in a headless C++17 and CUDA runtime. Use Python for imports, fitting and analysis, and TypeScript with WebGL2 for a separate replay viewer. Share a read-only graph across workers, each with its own neural and behavioral state. Use FlyWire to check transfer. Use Argentine ants for behavioral targets.
 
-On the test GTX 1660 SUPER, 32 independent full-graph MaleCNS workers advanced through six seconds of a synthetic trail in 4.23 seconds. At 50 workers the standard paired full-precision path took about 7.4 seconds. The reduced-precision read cache kept full-precision private states and took 5.85 seconds. These are short local steering trials. They do not measure food exchange, collisions, learning or pheromone-based recruitment.
+On the test GTX 1660 SUPER, the [32-worker crowded start](world-results/performance/male-32-clustered.json) ran 600 simulated seconds at 100 Hz in 377.2 wall seconds. The full loop included sensing, FP32 neural updates, collisions, deposits, transfers and asynchronous recording. The 95th percentile step took 6.58 ms. [Starting spread out](world-results/performance/male-32-spread.json) took 374.5 wall seconds. These are engineering measurements. Recruitment and allocation studies remain later stages.
 
-The code already imports real data, checks neural responses, advances worker states and measures local movement. The collective world and validation experiments are **planned**. No released whole-ant wiring diagram suitable for this build was verified. The biological limits and control results matter as much as the speed results.
+No released whole-ant wiring diagram suitable for this build was verified. Fly connectivity is measured. The receptor mapping, motor readout, rate dynamics, body and environmental parameters are modeling choices.
 
 ## Find the evidence
 
@@ -26,7 +31,7 @@ The code already imports real data, checks neural responses, advances worker sta
 
 ## Verify the package
 
-From the project directory on a prepared system run `.venv/bin/python -m pytest -q experiments/tests`. The tests use small circuits and saved outputs. They work without a GPU. Refer to the laboratory guide for fresh installations. Large raw inputs and compiled graphs are local caches, excluded from portable distribution.
+From the project directory on a prepared system run `.venv/bin/python -m pytest -q tests experiments/tests`. The CPU fixtures work without a GPU. Tests requiring prepared graphs or a GPU skip when unavailable. Large raw inputs and compiled graphs are local caches, excluded from portable distribution.
 
 The report source is in `docs/`. To rebuild use Python 3.14 with Markdown-it-py 4.3.0 and WeasyPrint 70.0, system fonts Adwaita Sans and Noto Serif, and run `python docs/build.py` from the root. The HTML embeds all styles, script and summary data. Only opening external citations needs an internet connection.
 

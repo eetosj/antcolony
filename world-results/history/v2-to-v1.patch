@@ -1,0 +1,152 @@
+--- a/engine/src/motion.cpp
++++ b/engine/src/motion.cpp
+@@ -16,55 +16,6 @@
+ }
+ } // namespace
+
+-// Project a proposed displacement onto local half-planes n.v >= -slack.
+-// The closest point is the proposal, a point on one face, or a vertex.
+-// For each face, intersect its tangent line with the other half-planes,
+-// then clamp the tangential component to that interval. Zero is feasible.
+-Point World::slide(int i, double limit) const {
+-  const Point proposed = delta[i];
+-  const int head = affected[i];
+-  bool feasible = true;
+-  for (int k = head; k >= 0; k = bounds[k].next)
+-    if (proposed.dot(bounds[k].normal) < -bounds[k].slack)
+-      feasible = false;
+-  if (feasible)
+-    return proposed;
+-  Point best{};
+-  double error = proposed.norm2();
+-  for (int k = head; k >= 0; k = bounds[k].next) {
+-    const auto &face = bounds[k];
+-    Point base = face.normal * (-face.slack);
+-    Point tangent = face.normal.left();
+-    double lo = -limit, hi = limit;
+-    for (int j = head; j >= 0; j = bounds[j].next) {
+-      if (j == k)
+-        continue;
+-      const auto &other = bounds[j];
+-      double slope = other.normal.dot(tangent);
+-      double intercept = -other.slack - other.normal.dot(base);
+-      if (slope > 0)
+-        lo = std::max(lo, intercept / slope);
+-      else if (slope < 0)
+-        hi = std::min(hi, intercept / slope);
+-      else if (intercept > 0) {
+-        lo = hi + 1;
+-        break;
+-      }
+-    }
+-    if (lo > hi)
+-      continue;
+-    auto candidate = base + tangent * std::clamp(proposed.dot(tangent), lo, hi);
+-    const double change = (proposed - candidate).norm2();
+-    if (change < error) {
+-      best = candidate;
+-      error = change;
+-    }
+-  }
+-  if (best.norm2() > limit * limit)
+-    best = best * (limit / best.length());
+-  return best;
+-}
+-
+ void World::resolve() {
+   // Tangent planes at the *start* of this substep separate every pair of
+   // swept disks. A feasible endpoint then guarantees a collision-free chord.
+@@ -133,45 +84,18 @@
+           delta[i] = delta[i] * (limit / delta[i].length());
+       }
+   }
+-  // Dense stacks can take many Jacobi iterations. Give each endpoint
+-  // half of each remaining pair clearance as a conservative fallback.
+-  // Rejecting the entire displacement would also erase free sliding.
+-  bounds.clear();
+-  std::fill(affected.begin(), affected.end(), -1);
+-  auto append = [&](int i, Point normal, double slack) {
+-    bounds.push_back({normal, std::max(0., slack - 1e-12), affected[i]});
+-    affected[i] = int(bounds.size() - 1);
+-  };
+-  for (auto [i, j, normal, slack] : planes) {
+-    append(i, normal, j < 0 ? slack : slack * 0.5);
+-    if (j >= 0)
+-      append(j, normal * (-1.), slack * 0.5);
+-  }
+-  // Only a clipped worker can create a new violation. Each is clipped at
+-  // most once. Apply each wave together, independent of plane visitation.
++  // In a jam, reject only displacements in the remaining infeasible
++  // component. Zero displacement satisfies every starting constraint.
+   bool changed;
+   do {
+     changed = false;
+-    for (const auto &plane : planes)
+-      if (violation(plane) > 1e-14) {
+-        for (auto i : {plane.i, plane.j}) {
+-          if (i < 0 || affected[i] < 0)
+-            continue;
+-          correction[i] = slide(i, limit);
+-          affected[i] = -2;
+-        }
++    for (auto &plane : planes)
++      if (violation(plane) > 0) {
++        delta[plane.i] = {};
++        if (plane.j >= 0)
++          delta[plane.j] = {};
+         changed = true;
+       }
+-    if (changed) {
+-      bool clipped = false;
+-      for (int i = 0; i < n; ++i)
+-        if (affected[i] == -2) {
+-          delta[i] = correction[i];
+-          affected[i] = -1;
+-          clipped = true;
+-        }
+-      check(clipped, "Contact projection did not converge");
+-    }
+   } while (changed);
+ }
+
+--- a/engine/include/colony/world.hpp
++++ b/engine/include/colony/world.hpp
+@@ -209,11 +209,6 @@
+     Point normal;
+     double slack;
+   };
+-  struct Bound {
+-    Point normal;
+-    double slack;
+-    int next;
+-  };
+   struct Request {
+     int source, i, j;
+     Tick priority;
+@@ -235,7 +230,6 @@
+   std::vector<int> nearby, previous_bin, bin_head, used_bins;
+   std::vector<Pair> pairs;
+   std::vector<Plane> planes;
+-  std::vector<Bound> bounds;
+   std::vector<Point> delta, correction, path;
+   std::vector<double> meal_time, nest_time, final_speed;
+   std::vector<int> affected;
+@@ -247,7 +241,6 @@
+   void find_pairs();
+   void move(const Action *commands);
+   void resolve();
+-  Point slide(int i, double limit) const;
+   void transact(const Action *commands);
+   void update_field(const Action *commands);
+   void emit(Event e) {
+--- a/colony/world/model.py
++++ b/colony/world/model.py
+@@ -22,7 +22,7 @@
+ from ..brain import native
+ from ..graphs import digest
+
+-WORLD_MODEL = "disk-surface-v2"
++WORLD_MODEL = "disk-surface-v1"
+ SCHEMA = 1
+ SENSE = (
+     "trail_l",
