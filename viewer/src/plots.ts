@@ -1,4 +1,4 @@
-import { type Data, el, floorIndex } from './data'
+import { type Data, el, floorIndex, gap } from './data'
 
 /** Aggregate min/max per display pixel so a narrow pulse remains visible in long clips. */
 export function plot(d: Data, id: string, palette: string[], seek: (i: number) => void) {
@@ -57,11 +57,12 @@ export function plot(d: Data, id: string, palette: string[], seek: (i: number) =
         for (let j = 0; j < ticks.length; ) {
           const x = X(j),
             y = Y(value(j, w, col))
-          ctx.lineTo(x, y)
+          if (gap(d.m, j)) ctx.moveTo(x, y)
+          else ctx.lineTo(x, y)
           let a = y,
             b = y
           ++j
-          while (j < ticks.length && X(j) - x < 0.8) {
+          while (j < ticks.length && X(j) - x < 0.8 && !gap(d.m, j)) {
             const v = Y(value(j, w, col))
             a = Math.min(a, v)
             b = Math.max(b, v)

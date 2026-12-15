@@ -1,5 +1,15 @@
 # A connectome for every worker
 
+**Phase 4A adds a [live viewer](docs/live.md).** Watch eight workers in the same arena, click an ant to inspect its neural activity and follow food into the nest. The browser controls simulation speed and the recorder saves the experiment for offline replay.
+
+On a [prepared workstation](docs/world.md#run-it-yourself), run the following command and press Space in the browser. Existing installations need the new `websockets` dependency from `requirements.txt`.
+
+```bash
+.venv/bin/python -m colony world live arena --open
+```
+
+Use `return` for one worker with a neural compass, `performance` for 32 workers or `fork` for a quick CPU demonstration without any graph downloads. The eight-worker arena starts with experimental trails and loads. Autonomous discovery and recruitment remain open.
+
 **[Watch an ant return with food](Colony-return-replay.html)**. Download the HTML file and open it in a browser. The replay works offline. Press Space to play or select **Peak turn while drinking**. Compare the green heading signal with the orange goal signal, then jump to **First unload** to see food enter the nest.
 
 Phase 3 adds a neural compass and a private memory of travel. In [32 unseen, premarked corridors](docs/phase3.md), single workers delivered at least half a crop in 32 trials with memory and 17 with memory disabled. All 15 failures were in open-ended corridors. The worker runs a full fly connectome with engineered sensory inputs, memory and readout. Collective recruitment remains a later experiment.

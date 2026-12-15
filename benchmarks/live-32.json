@@ -1,0 +1,51 @@
+{
+  "chromium": "160.0.8195.19",
+  "headless": {
+    "gpu": "NVIDIA GeForce GTX 1660 SUPER, 620.85.02, 6144 MiB",
+    "max_ms": 19.844638,
+    "on_time": 1495,
+    "p95_ms": 8.769649499999998,
+    "pacing_and_pause_s": 0,
+    "run": "c270dfa580f7cb32de5c5fd6",
+    "steps": 1500,
+    "wall_rate": 1.3853749237496777,
+    "wall_s": 10.827393900995958,
+    "workers": 32
+  },
+  "paced": {
+    "drawn_fps": 59.86862348990594,
+    "frames": 896,
+    "gpu": "NVIDIA GeForce GTX 1660 SUPER, 620.85.02, 6144 MiB",
+    "max_ms": 14.729547,
+    "on_time": 1488,
+    "p95_frame_gap_ms": 16.799999999999272,
+    "p95_ms": 9.13612145,
+    "pacing_and_pause_s": 3.9694478860255913,
+    "renderer": "ANGLE (NVIDIA Corporation, NVIDIA GeForce GTX 1660 SUPER/PCIe/SSE2, OpenGL 4.5.0)",
+    "run": "c270dfa580f7cb32de5c5fd6",
+    "steps": 1500,
+    "unpaced_rate": 1.3237331066499107,
+    "wall_rate": 0.9803256961625962,
+    "wall_s": 15.301037256002019,
+    "workers": 32
+  },
+  "scenario": "performance",
+  "unlimited": {
+    "drawn_fps": 60.002553300140434,
+    "frames": 659,
+    "gpu": "NVIDIA GeForce GTX 1660 SUPER, 620.85.02, 6144 MiB",
+    "max_ms": 14.406881,
+    "on_time": 1496,
+    "p95_frame_gap_ms": 16.700000000000728,
+    "p95_ms": 8.26718655,
+    "pacing_and_pause_s": 0.9297056450668606,
+    "renderer": "ANGLE (NVIDIA Corporation, NVIDIA GeForce GTX 1660 SUPER/PCIe/SSE2, OpenGL 4.5.0)",
+    "run": "c270dfa580f7cb32de5c5fd6",
+    "steps": 1500,
+    "unpaced_rate": 1.3561364236302085,
+    "wall_rate": 1.2509862206169626,
+    "wall_s": 11.990539745995193,
+    "workers": 32
+  },
+  "verified": true
+}

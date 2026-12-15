@@ -1,4 +1,4 @@
-import { type Data, type Meta, layout, el, text, select } from './data'
+import { type Data, type Meta, layout, el, text, select, gap } from './data'
 
 // One outstanding sample per tab. Keep at most 20 simulated seconds, or less
 // when large fields and probe arrays would exceed the display memory budget.
@@ -67,7 +67,7 @@ export class Live {
     }
     const i = ticks.length - 1
     const distance = new Float64Array(n)
-    if (i > 0) {
+    if (i > 0 && !gap(m, i)) {
       for (let w = 0; w < n; w++) {
         const dx = value(i, w, 'x') - value(i - 1, w, 'x')
         const dy = value(i, w, 'y') - value(i - 1, w, 'y')
@@ -113,7 +113,7 @@ export class Live {
     }
     el<HTMLButtonElement>('next').disabled ||= this.running
     select('speed').value = this.speed ? String(this.speed) : 'max'
-    el('replayLink').hidden = this.status !== 3
+    el('replayLink').hidden = this.status !== 3 || !connected
     if (!this.running || !connected) {
       text('wallRate', '—')
       this.lastTime = 0
@@ -150,9 +150,20 @@ export class Live {
             console.error(e)
           }
         }
-        socket.onclose = () => {
+        socket.onclose = (event) => {
           this.controls(false)
-          if (this.status === 3) return
+          if (this.status === 3 || event.reason === 'saved' || event.reason === 'stopped') {
+            const saved = this.status === 3 || event.reason === 'saved'
+            text('liveState', saved ? 'Saved' : 'Stopped')
+            document.body.dataset.state = saved ? 'Saved' : 'Stopped'
+            text(
+              'renderer',
+              saved
+                ? 'Server closed. Open the saved archive from the terminal.'
+                : 'Run stopped before the archive was saved.',
+            )
+            return
+          }
           if (!this.received) text('loading', 'Waiting for the local simulation…')
           window.setTimeout(open, 1200)
         }

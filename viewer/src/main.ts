@@ -1,5 +1,5 @@
 import { Live, census } from './live'
-import { type Meta, recording, el, text, clock, select, input, floorIndex, fmt } from './data'
+import { type Meta, recording, el, text, clock, select, input, floorIndex, fmt, gap } from './data'
 import { arena } from './arena'
 import { plot } from './plots'
 import { compass } from './compass'
@@ -479,7 +479,7 @@ async function start() {
       const now = performance.now()
       const delta = ticks[end] - sequence
       span =
-        end && live.running && delta > 0
+        end && live.running && delta > 0 && !gap(m, end)
           ? Math.min(160, live.rate ? (delta * m.dt * 1000) / live.rate : now - arrived)
           : 0
       sequence = ticks[end]

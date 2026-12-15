@@ -74,6 +74,7 @@ export type Meta = {
   delay: number
   columnsTiming: string
   fieldTicks: number[]
+  interval?: number
 }
 
 async function unpack(name: string) {
@@ -105,6 +106,16 @@ export type Data = ReturnType<typeof layout> & {
   maxima: number[]
   history: number[][][]
   liveTravel?: Float64Array[]
+}
+
+// A suspended tab may skip seconds of activity. Don't invent a path across
+// walls or draw an uninterrupted neural trace when samples are missing.
+export function gap(m: Meta, i: number) {
+  return (
+    m.interval !== undefined &&
+    i > 0 &&
+    m.ticks[i] - m.ticks[i - 1] > Math.max(0.25 / m.dt, m.interval)
+  )
 }
 
 export async function recording(m: Meta): Promise<Data> {

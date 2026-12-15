@@ -21,7 +21,7 @@ from websockets.sync.server import serve
 
 from .archive import record
 from .runner import Block
-from .viewer import export_html, metadata, render_html
+from .viewer import encode, metadata, render_html
 
 # Two sample times in ticks, requested wall rate (0 = unlimited), state, sample number.
 HEADER = struct.Struct("<dddII")
@@ -59,6 +59,7 @@ class Session:
         self.speed = SPEEDS[speed]
         self.state = State.PLAYING if autoplay else State.PAUSED
         self.step = False
+        self.advancing = False
         self.deadline = None
         self.waited = 0.0
         self.count = 0
@@ -72,13 +73,15 @@ class Session:
         self.on_ready = None
 
     def begin(self, manifest, spec):
+        if manifest["start"] or not manifest["fields_enabled"]:
+            raise ValueError("Live viewing requires a new run with surface recording")
         self.end = manifest["stop"]
         self.dt = manifest["dt"]
         stride = spec["stride"]
         if self.end != spec["steps"] and self.end % stride:
             raise ValueError(f"Live --until must be a multiple of {stride} or the last tick")
         self.interval = stride * max(1, round(0.05 / self.dt / stride))
-        self.meta = metadata(manifest, spec, [], self.end)
+        self.meta = metadata(manifest, spec, self.end)
         self.meta.update(fieldTicks=[], interval=self.interval)
 
     def command(self, message):
@@ -122,6 +125,7 @@ class Session:
                     self.deadline = max(due, now - 0.05)
                     break
                 self.lock.wait(due - now)
+            self.advancing = True
         self.waited += time.monotonic() - start
 
     def advance(self, exp, stop, **options):
@@ -151,6 +155,7 @@ class Session:
         payload = stock.tobytes() + values.tobytes() + self.plane
         with self.lock:
             self.tick = part.stop
+            self.advancing = False
             self.count += 1
             self.latest = (self.tick, self.plane_tick, self.count, payload)
             if self.tick == self.end:
@@ -177,6 +182,10 @@ class Session:
     def packet(self, previous):
         with self.lock:
             if self.latest is None or self.version == previous:
+                return previous, None
+            # A pause takes effect at a sample boundary. Avoid announcing a
+            # stopped clock while the last group of ticks is still executing.
+            if self.state == State.PAUSED and (self.advancing or self.step):
                 return previous, None
             tick, field, count, payload = self.latest
             version = self.version
@@ -206,6 +215,7 @@ class Session:
                     self.command(message)
                 else:
                     raise ValueError("Expected text command")
+            socket.close(1000, "saved" if self.state == State.COMPLETE else "stopped")
         except ValueError:
             socket.close(1008, "Invalid command")
         except ConnectionClosed:
@@ -236,12 +246,8 @@ def local_server(session, folder, port=0):
         elif request.path == path + "replay" and session.state == State.COMPLETE:
             with exporting:
                 if replay is None:
-                    import tempfile
-                    from pathlib import Path
-
                     try:
-                        with tempfile.TemporaryDirectory() as tmp:
-                            replay = export_html(folder, Path(tmp) / "replay.html").read_text()
+                        replay = render_html(*encode(folder))
                     except ValueError as exc:
                         return socket.respond(422, str(exc))
             page = replay

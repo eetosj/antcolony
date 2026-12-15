@@ -4,11 +4,13 @@
 
 For a complete feeding and homing trial with the newer controller, open the [return replay](../Colony-return-replay.html) and [Phase 3 guide](phase3.md). The setup and archive commands below work across both phases.
 
+To watch a running simulation and control its pace, see the [Phase 4A live viewer](live.md).
+
 ## Watch a run
 
 Open either HTML file in a current browser. Download the file first if GitHub displays source. The viewer runs offline. It needs no server, Python installation or GPU. It uses WebGL 2 for the worker sprites and falls back to Canvas 2D. Click a worker or choose its ID in the inspector.
 
-- Press Space to play or pause and use the arrow keys to step through samples. Click a chart to seek. Zoom follows the selected worker.
+- Press Space to play or pause and use the arrow keys to step through samples. Click a chart to seek. The zoom buttons follow the selected worker. Scroll over the arena to zoom around the pointer, drag while zoomed to pan and use **Follow** to recenter.
 - **Field** shows a recorded surface grid. The timestamp identifies the latest available grid. Blue intensity is proportional to `1 − exp(−2.2 × concentration)`. It saturates, so compare numbers using the antenna readings. **Traffic** draws earlier recorded movements in this clip. The orange part of the selected path indicates a nonempty crop.
 - **Overview** shows speed, crop, the two pre-decision chemical readings, an individual neural probe and bounded actions. Choose a different cell to inspect its original specimen ID. Charts span the displayed clip and autoscale vertically.
 - **Readout** lists the motor contributions in descending order of absolute magnitude, neural drives and receptor IDs. A motor cut removes a term before summation. **Transfers** groups consecutive recorded transactions with the same partner and direction. Select a row to jump to the earliest available sample after its onset.

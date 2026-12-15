@@ -1,4 +1,4 @@
-import { type Data, el, floorIndex, input, text } from './data'
+import { type Data, el, floorIndex, gap, input, text } from './data'
 import { ants, type Body } from './ants'
 
 const tau = Math.PI * 2
@@ -89,6 +89,10 @@ export function arena(d: Data, choose: (i: number) => void, redraw: () => void) 
     traces.strokeStyle = 'rgba(129,56,145,.13)'
     let index = Math.max(0, floorIndex(ticks, until))
     while (index < i) {
+      if (gap(m, index + 1)) {
+        until = ticks[++index]
+        continue
+      }
       for (let w = 0; w < n; w++) {
         traces.beginPath()
         traces.moveTo(value(index, w, 'x'), value(index, w, 'y'))
@@ -234,7 +238,8 @@ export function arena(d: Data, choose: (i: number) => void, redraw: () => void) 
       for (let j = 1; j <= i; j++) {
         const x = X(value(j, worker, 'x')),
           y = Y(value(j, worker, 'y'))
-        g.lineTo(x, y)
+        if (gap(m, j)) g.moveTo(x, y)
+        else g.lineTo(x, y)
         if (loaded(j) !== full) {
           g.stroke()
           full = !full

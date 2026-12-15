@@ -50,7 +50,8 @@ def checked_size(count):
         )
 
 
-def metadata(m, spec, ticks, hi):
+def metadata(m, spec, hi):
+    """Keep live snapshots and portable replay in the same column order."""
     engine = m["engine"]
     cols = FRAME[2:]
     ports = engine.get("ports")
@@ -72,9 +73,9 @@ def metadata(m, spec, ticks, hi):
         ports=ports,
         coefficients=engine["calibration"]["coefficients"] if ports else None,
         interventions=[e for e in spec["interventions"] if e["tick"] < hi],
-        ticks=ticks,
+        ticks=[],
         shape=m["field_shape"],
-        columns=FRAME[2:],
+        columns=cols,
         stride=stride,
         kinds=FLUX,
         initial=m["initial_ledger"],
@@ -95,7 +96,7 @@ def encode(folder, first=None, last=None):
     where = [("tick", ">=", lo), ("tick", "<=", hi)]
     n = len(m["initial"])
     cols = FRAME[2:]
-    meta = metadata(m, spec, [], hi)
+    meta = metadata(m, spec, hi)
     ports, stride = meta["ports"], meta["stride"]
     fpath = path / "frames.parquet"
     estimated = (1 + (hi - lo) // spec["stride"] + 1) * n * stride * 4
