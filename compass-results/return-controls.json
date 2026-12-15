@@ -1,0 +1,73 @@
+{
+  "audit": {
+    "field_samples": 121,
+    "max_crop_sugar_error_umol": 0.0,
+    "max_crop_volume_error_ul": 0.0,
+    "minimum_pair_clearance_mm": null,
+    "minimum_wall_clearance_mm": 4.551914400963142e-15,
+    "poses": 2400,
+    "run": "f00f314f48769bc9fee08c38",
+    "worker_ticks": 12000
+  },
+  "continuation": {
+    "equal_rows": {
+      "events": 7679,
+      "fields": 84,
+      "frames": 1680,
+      "probes": 1680
+    },
+    "resumed_from": 3600,
+    "through": 12000
+  },
+  "perturbations": {
+    "through": 7600,
+    "treatments": {
+      "coincidence": {
+        "angle_change_before_leaving_deg": 0.8869340959930937,
+        "first_sample_away": 6550,
+        "stored": [
+          0.0,
+          0.0
+        ],
+        "turn_peak_at_food": 0.036137211163343015
+      },
+      "compass": {
+        "angle_change_before_leaving_deg": 2.590876108222159,
+        "first_sample_away": 6550,
+        "stored": [
+          0.0,
+          0.0
+        ],
+        "turn_peak_at_food": 0.12298846595791528
+      },
+      "goal": {
+        "angle_change_before_leaving_deg": -4.078332859184656,
+        "first_sample_away": 6545,
+        "stored": [
+          0.0,
+          0.0
+        ],
+        "turn_peak_at_food": 0.033506843045954665
+      },
+      "intact": {
+        "angle_change_before_leaving_deg": 165.0095295176347,
+        "first_sample_away": 6465,
+        "stored": [
+          0.2547937715357304,
+          0.24885407966187909
+        ],
+        "turn_peak_at_food": 0.5172688953022088
+      },
+      "travel": {
+        "angle_change_before_leaving_deg": -4.078332859184656,
+        "first_sample_away": 6545,
+        "stored": [
+          0.0,
+          0.0
+        ],
+        "turn_peak_at_food": 0.033506843045954665
+      }
+    }
+  },
+  "run": "f00f314f48769bc9fee08c38"
+}

@@ -1,6 +1,7 @@
 import { recording, el, text, clock, select, input, floorIndex, fmt } from './data'
 import { arena } from './arena'
 import { plot } from './plots'
+import { compass } from './compass'
 
 const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-tab]'))
 function element<K extends keyof HTMLElementTagNameMap>(
@@ -42,6 +43,7 @@ async function start() {
   const field = arena(d, choose)
   const sensor = plot(d, 'sensors', ['#2875ac', '#bf661e'], seek)
   const neuron = plot(d, 'neuron', ['#00735a'], seek)
+  const direction = compass(d)
   document.title = m.title + ' · Colony replay'
   text('title', m.title)
   text(
@@ -87,6 +89,10 @@ async function start() {
   el('nestLegend').hidden = nest.radius === 0
   el('foodLegend').hidden = !feeders.length
   el('neuronPanel').hidden = !ports
+  if (direction) {
+    text('policy', 'MaleCNS · Neural compass')
+    text('driveLabel', 'Receptors and internal drives')
+  }
   tabs[1].hidden = !ports
   text('length', clock(duration))
   input('seek').max = String(end)
@@ -140,6 +146,36 @@ async function start() {
         (e.tick - ticks[0]) / (ticks[end] - ticks[0]),
       )
   }
+  if (direction && n === 1) {
+    // Sampled physical events provide shortcuts for long recordings.
+    // They never feed back into the worker or alter stored observations.
+    text('scheduleTitle', 'Trip timeline')
+    const drink = ticks.findIndex((_, j) => value(j, 0, 'intake') > 0)
+    const store = ticks.findIndex((_, j) => value(j, 0, 'exchange') < 0 && value(j, 0, 'nest') > 0)
+    let turn = -1
+    for (let j = Math.max(0, drink); j < (store < 0 ? ticks.length : store); j++) {
+      if (value(j, 0, 'intake') <= 0) continue
+      if (turn < 0 || Math.abs(value(j, 0, 'turn')) > Math.abs(value(turn, 0, 'turn'))) turn = j
+    }
+    for (const [label, j] of [
+      ['First drink', drink],
+      ['Peak turn while drinking', turn],
+      ['First unload', store],
+    ] as const) {
+      if (j < 0) continue
+      const button = element('button', el('changes'), '', 'event')
+      element('time', button, clock(ticks[j] * m.dt))
+      element('span', button, label)
+      button.onclick = () => seek(j)
+      changes.push({ tick: ticks[j] - 1, button })
+      if (end > 0)
+        element('i', el('markers')).style.left = percentage(
+          (ticks[j] - ticks[0]) / (ticks[end] - ticks[0]),
+        )
+    }
+    changes.sort((a, b) => a.tick - b.tick)
+    for (const change of changes) el('changes').append(change.button)
+  }
   if (!changes.length) text('changes', 'No scheduled changes')
 
   function readout() {
@@ -160,6 +196,7 @@ async function start() {
     text(
       'timing',
       (from < 0 ? 'Delay queue empty' : 'Receptors driven from boundary ' + from) +
+        (direction ? '. Internal drives use local motion and private activity' : '') +
         '. Contributions below equal activity × gain, after any motor cuts.',
     )
     const active = new Map<string, boolean>()
@@ -296,6 +333,7 @@ async function start() {
       if (k === 'turn') b.style.marginLeft = percentage(0.5 + Math.min(0, x) / 2)
     })
     if (panel === 'overview') {
+      direction?.(i, w)
       sensor(i, w, ['trail_l', 'trail_r'])
       if (ports) {
         const index = Number(select('probe').value)

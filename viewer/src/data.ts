@@ -54,7 +54,14 @@ export type Meta = {
   backend: string
   release: string
   graph: { neuron_slots: number; pairs: number }
-  ports?: { inputs: Cell[]; channels: string[]; probes: Cell[] }
+  ports?: {
+    inputs: Cell[]
+    channels: string[]
+    probes: Cell[]
+    wedge_basis?: number[][]
+    fc_basis?: number[][]
+    receptor_count?: number
+  }
   coefficients: number[][]
   interventions: Change[]
   ticks: number[]

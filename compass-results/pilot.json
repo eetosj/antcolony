@@ -1,0 +1,225 @@
+{
+  "experiment": "Original capped corridors only. Development trials before the first holdout.",
+  "intact": [
+    {
+      "delivered": 0.25434671717026874,
+      "first_drink": 256,
+      "first_store": 6692,
+      "frame_sha256": "5d88653547ee63cfdf4fe7c145e8cf654c0d8e51e37228af4d67a8d9c05bdd30",
+      "half_crop": 6993,
+      "index": 0,
+      "seed": 10718
+    },
+    {
+      "delivered": 0.2539808759769431,
+      "first_drink": 240,
+      "first_store": 6650,
+      "frame_sha256": "3938f252833ba7b9fcfacf606d961efe168a4ab8923faa0619112a154db703dd",
+      "half_crop": 6951,
+      "index": 1,
+      "seed": 10719
+    },
+    {
+      "delivered": 0.25361694851515865,
+      "first_drink": 291,
+      "first_store": 6746,
+      "frame_sha256": "63a32073c2fbdd9ec4dfaf751e0dd9f463802ad640a625d8cc31960fb61ced06",
+      "half_crop": 7047,
+      "index": 2,
+      "seed": 10720
+    },
+    {
+      "delivered": 0.25516643488986507,
+      "first_drink": 270,
+      "first_store": 6735,
+      "frame_sha256": "a84026dc7269cac0c37839ce1285c58a7d586e59b0f92d7243f2e224ddb3b2df",
+      "half_crop": 7036,
+      "index": 3,
+      "seed": 10721
+    },
+    {
+      "delivered": 0.25444463474791623,
+      "first_drink": 246,
+      "first_store": 6672,
+      "frame_sha256": "41867deb2fa2c61b6254874c48659b02f71f60ff5c40193401d33f76baad36ad",
+      "half_crop": 6973,
+      "index": 4,
+      "seed": 10722
+    },
+    {
+      "delivered": 0.2541675751865775,
+      "first_drink": 283,
+      "first_store": 6741,
+      "frame_sha256": "a6f10ae833d064f3c3ab93a58436a0b13a1131aa3fcc62541477ecdc1a62b041",
+      "half_crop": 7042,
+      "index": 5,
+      "seed": 10723
+    },
+    {
+      "delivered": 0.25348246342811565,
+      "first_drink": 289,
+      "first_store": 6735,
+      "frame_sha256": "415344b2735794461b6c6f61f10903e84c0431cb143c38da43960ac16b852dd5",
+      "half_crop": 7036,
+      "index": 6,
+      "seed": 10724
+    },
+    {
+      "delivered": 0.2543449745643835,
+      "first_drink": 307,
+      "first_store": 6795,
+      "frame_sha256": "e4c9f4fad3d99b35ddf64b425d5291eb623bf62ff675e4f240b7d339cf615653",
+      "half_crop": 7096,
+      "index": 7,
+      "seed": 10725
+    },
+    {
+      "delivered": 0.2552593063708864,
+      "first_drink": 300,
+      "first_store": 6800,
+      "frame_sha256": "f0f4181ca2d7e3cbab2482aa9f3e03259105ef1cac0f5e3f3e1155308c9a119e",
+      "half_crop": 7101,
+      "index": 8,
+      "seed": 10726
+    },
+    {
+      "delivered": 0.25502930606329455,
+      "first_drink": 271,
+      "first_store": 6734,
+      "frame_sha256": "eb5855f9a2dc65734b2a2e7907f3258d70df66c06a02652f1ce02aa93e7d465f",
+      "half_crop": 7035,
+      "index": 9,
+      "seed": 10727
+    },
+    {
+      "delivered": 0.2551409740138442,
+      "first_drink": 241,
+      "first_store": 6677,
+      "frame_sha256": "ebae480c3b4c1e5860eefff5c7714afccdc9e906b231f871b806dd50f33aa196",
+      "half_crop": 6978,
+      "index": 10,
+      "seed": 10728
+    },
+    {
+      "delivered": 0.2541503548304955,
+      "first_drink": 252,
+      "first_store": 6680,
+      "frame_sha256": "5cb25b05433bfcd01920fbdbc1818f0a65017bc6926e13be0b96c756c1bbfa17",
+      "half_crop": 6981,
+      "index": 11,
+      "seed": 10729
+    }
+  ],
+  "seed": 10718,
+  "steps": 12000,
+  "travel": [
+    {
+      "delivered": 0.2600779807917264,
+      "first_drink": 256,
+      "first_store": 7581,
+      "frame_sha256": "bd28dca6bfabd65952fa2c443c8c983b66b9a01b76dcaf253320a5424cd82086",
+      "half_crop": 7882,
+      "index": 0,
+      "seed": 10718
+    },
+    {
+      "delivered": 0.2573454516547395,
+      "first_drink": 240,
+      "first_store": 7325,
+      "frame_sha256": "fa7f5d512f1914bc70cdbf31b3d7b7bc4053c03c62013b5c404c5a5328eb7705",
+      "half_crop": 7626,
+      "index": 1,
+      "seed": 10719
+    },
+    {
+      "delivered": 0.25710893502242993,
+      "first_drink": 291,
+      "first_store": 7061,
+      "frame_sha256": "4594993dc774846e6aea632fac6d51952428a64e6484cec7d1d3b0d99d1d6e13",
+      "half_crop": 7362,
+      "index": 2,
+      "seed": 10720
+    },
+    {
+      "delivered": 0.25915516780266556,
+      "first_drink": 270,
+      "first_store": 7420,
+      "frame_sha256": "31b231491dd74054d1c44f384652f9c684d7ec96c6f8531e7e821b5b2e2c9794",
+      "half_crop": 7721,
+      "index": 3,
+      "seed": 10721
+    },
+    {
+      "delivered": 0.25548139476455756,
+      "first_drink": 246,
+      "first_store": 7858,
+      "frame_sha256": "c0714859b1be4504fa4231a0ae10dca4c6d39868c9aae2ca2e530f37619e8d36",
+      "half_crop": 8159,
+      "index": 4,
+      "seed": 10722
+    },
+    {
+      "delivered": 0.2595539535544297,
+      "first_drink": 283,
+      "first_store": 7215,
+      "frame_sha256": "44ba4a234b3f05a78a77d3facbceb0b23726a97995cf75c57f9408bb5538c1ce",
+      "half_crop": 7516,
+      "index": 5,
+      "seed": 10723
+    },
+    {
+      "delivered": 0.2564901034318655,
+      "first_drink": 289,
+      "first_store": 7159,
+      "frame_sha256": "3afd5bdef9506825f7bdb9886fc47c29d07e1b835922515109e8d16d19b40eac",
+      "half_crop": 7460,
+      "index": 6,
+      "seed": 10724
+    },
+    {
+      "delivered": 0.258576325615822,
+      "first_drink": 307,
+      "first_store": 7377,
+      "frame_sha256": "4d18ef5b18e69b788942fe576ad31a64a6877b46bc4c297daf932b9ec495dbaf",
+      "half_crop": 7678,
+      "index": 7,
+      "seed": 10725
+    },
+    {
+      "delivered": 0.25788159206813077,
+      "first_drink": 300,
+      "first_store": 7147,
+      "frame_sha256": "6537616e1a99f6fb9eb72ce08984d96e61da0ea24795f0edf5393771e9e29add",
+      "half_crop": 7448,
+      "index": 8,
+      "seed": 10726
+    },
+    {
+      "delivered": 0.25953087933380775,
+      "first_drink": 271,
+      "first_store": 7394,
+      "frame_sha256": "6dfc62b5fbec86a6bd65cbc54c68eadcdf73a4771f0ff80199e73fe949ec9369",
+      "half_crop": 7695,
+      "index": 9,
+      "seed": 10727
+    },
+    {
+      "delivered": 0.25837209575344156,
+      "first_drink": 241,
+      "first_store": 7234,
+      "frame_sha256": "001de165f540f34df76d2abec785236eef8226b1ba223d0b56fee51896976fd2",
+      "half_crop": 7535,
+      "index": 10,
+      "seed": 10728
+    },
+    {
+      "delivered": 0.2573858839530626,
+      "first_drink": 252,
+      "first_store": 7040,
+      "frame_sha256": "d8fb1bdd89c8f53030a42ece0b13bd07210bfb723b54aaba5a86e8a0fc28f3b9",
+      "half_crop": 7341,
+      "index": 11,
+      "seed": 10729
+    }
+  ]
+}

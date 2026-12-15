@@ -50,6 +50,8 @@ CALIBRATIONS = ROOT / "scenarios" / "readouts"
 class Ports:
     """All mappings are explicit modeling hypotheses. Each worker gets its own columns."""
 
+    channels = CHANNELS
+
     def __init__(self, graph):
         self.graph = graph
         specs = [
@@ -87,13 +89,13 @@ class Ports:
 
         return dict(
             inputs=[
-                dict(channel=CHANNELS[int(k)], **row(i))
+                dict(channel=self.channels[int(k)], **row(i))
                 for k, i in zip(self.index, self.inputs, strict=True)
             ],
             probes=[
                 dict(label=name, **row(i)) for name, i in zip(self.labels, self.probes, strict=True)
             ],
-            channels=list(CHANNELS),
+            channels=list(self.channels),
             outputs=list(ACT),
         )
 
@@ -107,6 +109,9 @@ def calibration_path(key):
 
 class Neural:
     """Causal adapter with an explicit input delay and private counter-based noise."""
+
+    registry = Ports
+    adapter = ADAPTER
 
     def __init__(
         self,
@@ -125,7 +130,7 @@ class Neural:
         self.seed = int(seed)
         self.dt = float(dt)
         self.graph = graph if isinstance(graph, Graph) else Graph(graph)
-        self.ports = Ports(self.graph)
+        self.ports = self.registry(self.graph)
         self.n = len(self.ids)
         if len(set(self.ids)) != self.n or not 0 <= delay <= 1000 or int(delay) != delay:
             raise ValueError("Invalid worker identities or sensory delay")
@@ -139,7 +144,7 @@ class Neural:
         if (
             record.get("graph") != self.graph.id
             or record.get("model") != MODEL
-            or record.get("adapter") != ADAPTER
+            or record.get("adapter") != self.adapter
             or record.get("ports_sha256") != fingerprint(self.ports.manifest())
             or record.get("outputs") != list(ACT)
         ):
@@ -169,7 +174,7 @@ class Neural:
         self._lower = np.asarray([0, -1, 0, 0, 0, 0], np.float64)
         self.identity = fingerprint(
             dict(
-                adapter=ADAPTER,
+                adapter=self.adapter,
                 graph=self.graph.id,
                 coefs=fingerprint(record),
                 ids=self.ids,

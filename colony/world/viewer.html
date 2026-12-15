@@ -97,7 +97,11 @@ small,.small,.tip{font-size:12px}
 .pair{display:flex;align-items:center;gap:7px;font:12px var(--mono)}
 .pair i{width:9px;height:9px;border-radius:50%;display:inline-block}
 .plot{display:block;width:100%;height:66px;margin-top:6px;cursor:crosshair}
-#probe{font:600 13px var(--mono);padding:4px 3px;min-width:119px;border:1px solid var(--line)}
+#probe{font:600 13px var(--mono);padding:4px 3px;min-width:119px;max-width:56%;border:1px solid var(--line)}
+#compass .dial{display:grid;grid-template-columns:92px 1fr;align-items:center;gap:14px}
+#direction{display:block;width:92px;height:92px}
+#compass .phase{font:600 12px var(--mono);display:flex;justify-content:space-between;gap:4px;flex-wrap:wrap;margin-top:8px}
+#compass .tip{line-height:1.45;margin-top:5px}
 #probeId{font:11px var(--mono);color:var(--mute)}
 #level{font-size:13px}
 .meter{display:grid;align-items:center;grid-template-columns:66px 1fr 55px;font-size:13px;gap:10px;margin-top:10px}
@@ -173,7 +177,7 @@ dialog p{margin:12px 0 0;line-height:1.6}
 </section>
 <div class="below">
 <section class="card"><div class="row between"><h2>Resources</h2><small>Volume · Sugar</small></div><div id="resources"></div></section>
-<section class="card"><div class="row between"><h2>Interventions</h2><small>Jump to event</small></div><div id="changes"></div></section>
+<section class="card"><div class="row between"><h2 id="scheduleTitle">Interventions</h2><small>Jump to event</small></div><div id="changes"></div></section>
 </div>
 </div>
 <aside class="card">
@@ -190,6 +194,17 @@ dialog p{margin:12px 0 0;line-height:1.6}
 <div><h3>Crop load</h3><div class="val"><span id="cropVal"></span> <small>µL</small></div></div>
 </div>
 <div id="crop" class="track"><b></b></div>
+</section>
+<section id="compass" class="block" hidden>
+<div class="dial">
+<canvas id="direction" width="200" height="200" aria-label="Activity in 16 compass sectors with heading and goal arrows"></canvas>
+<div>
+<h3>Neural compass</h3>
+<div class="phase" style="color:var(--green)">EPG heading <output id="compassPhase"></output></div>
+<div class="phase" style="color:var(--amber)">FC2 drive <output id="goalPhase"></output></div>
+</div>
+</div>
+<p class="tip">Angles are relative to the starting heading. The ring shows activity across 46 compass cells.</p>
 </section>
 <section class="block">
 <div class="row between"><h3>Antennae</h3>
@@ -216,7 +231,7 @@ dialog p{margin:12px 0 0;line-height:1.6}
 <div class="table" id="terms"></div>
 </section>
 <section class="block">
-<h3>Receptor drives</h3>
+<h3 id="driveLabel">Receptor drives</h3>
 <div id="drives" class="table"></div>
 <details style="margin-top:12px"><summary>Original neuron IDs</summary><pre id="cells"></pre></details>
 </section>

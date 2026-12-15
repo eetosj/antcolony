@@ -11,6 +11,7 @@ from pathlib import Path
 
 import numpy as np
 
+from .compass import CIRCUITS, Compass
 from .model import (
     EVENT,
     FRAME,
@@ -25,8 +26,8 @@ from .model import (
 )
 from .neural import CHANNELS, Neural
 
-EVENT_NAMES = (*KINDS, "receptors", "motor")
-NEURAL = {"receptors", "motor"}
+EVENT_NAMES = (*KINDS, "receptors", "motor", "circuit")
+NEURAL = {"receptors", "motor", "circuit"}
 OPERATIONS = {
     "stroke": {"start", "end", "mass"},
     "clear": set(),
@@ -37,6 +38,7 @@ OPERATIONS = {
     "refill": {"source", "volume", "concentration"},
     "receptors": {"enabled"},
     "motor": {"enabled"},
+    "circuit": {"enabled"},
 }
 SCENARIOS = Path(__file__).resolve().parents[2] / "scenarios"
 
@@ -93,11 +95,14 @@ def validate_schedule(schedule, steps, ids, feeders, controller):
             keys.discard("channels")
             if controller is None:
                 raise ValueError("Neural intervention requires neural controller")
-            names = (
-                CHANNELS
-                if kind == "receptors"
-                else controller.ports.labels[: controller.ports.nmotor]
-            )
+            if kind == "circuit":
+                if not isinstance(controller, Compass):
+                    raise ValueError("Circuit interventions require the compass adapter")
+                names = CIRCUITS
+            elif kind == "receptors":
+                names = CHANNELS
+            else:
+                names = controller.ports.labels[: controller.ports.nmotor]
             if "channels" in action:
                 requested = action["channels"]
                 if (
@@ -155,9 +160,13 @@ class Experiment:
             options = dict(self.controller)
             options.pop("kind")
             graph = options.pop("graph")
-            if set(options) - {"noise", "delay"}:
+            if set(options) - {"noise", "delay", "adapter"}:
                 raise ValueError("Unknown neural parameters")
-            self.neural = Neural(
+            adapter = options.pop("adapter", Neural.adapter)
+            if adapter not in (Neural.adapter, Compass.adapter):
+                raise ValueError("Unknown neural adapter")
+            network = Compass if adapter == Compass.adapter else Neural
+            self.neural = network(
                 graph,
                 self.ids,
                 self.world.dt,

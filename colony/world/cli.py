@@ -14,7 +14,7 @@ def add_world(sub, positive):
     w = sub.add_parser("world", help="Run, inspect or replay a fixed-step arena")
     commands = w.add_subparsers(dest="operation", required=True)
     run = commands.add_parser("run", help="Write a new experiment archive")
-    run.add_argument("scenario", help="arena, corridor, fork, fork-off, performance or a JSON path")
+    run.add_argument("scenario", help="arena, corridor, return, fork, fork-off, performance or a JSON path")
     run.add_argument(
         "--setup", action="store_true", help="Build the engine and fetch missing pinned graph files"
     )

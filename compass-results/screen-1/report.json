@@ -1,0 +1,65 @@
+{
+  "backend": "cuda",
+  "checks": {
+    "branches": true,
+    "darkness": true,
+    "nest": true,
+    "pulses": true,
+    "return": true,
+    "taste": true,
+    "travel": true
+  },
+  "graph": "dbd5bf0f11f0287cce7a1b0fb78f7305ce5e7b2b0907be5f77161e2a003839cb",
+  "id": "aeaff81716bcbbfcb3b4de0161e6d93fc4474fb39ed47572a5e9f29fd8100d76",
+  "output_sha256": {
+    "branches.json": "b0e7a97295e79d3c7466080728e8375b70b19926d042282328a10c635830dc91",
+    "branches.npz": "0621c1b4678b008d160b5aa97cb2945302c84f7c5802693a5749e1b28d9a6200",
+    "compass.npz": "1e6d28df052df208db795118bbf444233c7a07060260f7d46b9bed8b746a089c",
+    "darkness.json": "6b8ab8e7fd4eb3e390280f1377d5f360410fce11de7b9367e34b8ac555dddf8e",
+    "frozen.json": "dda30f56ddb79ef0d78e5cd31c4b4745fe7cb5057e44f29885f3171725803cb6",
+    "intact-ledger.parquet": "021ddafabefc96f4e6e5bcc1674f999bc0906d1aa60c00ed2eb15549beb4a45f",
+    "intact-ns.npy": "1a664e46f6463d14b7fb76314e945e3bfb2313d058e1fec60110c95e10b38873",
+    "intact-poses.parquet": "c71c63215f4dc0872f7124cefbe83a84d1f615e88392069a14bd92bcf7d1dcb5",
+    "intact.json": "784bd8ec640fa904f611197ae829026cfd07faa89ceac18fb679569519aba51b",
+    "nest-ledger.parquet": "ca389da9f8d9178a13da0dfd0be3903b9312ee753d223eb91dd6a1584d035b55",
+    "nest-ns.npy": "f58e3e367394d31cde3661a2604e304fb11863ccc4d6024f01098d3f7ff0ab24",
+    "nest-poses.parquet": "89721040b301439fd676d6533e355c059868ff4836f62896311447cca2a660c9",
+    "nest.json": "b75c7a6090fe83f6ffbb1e41c4bdaeac6a8d6226ce4331ce45242e308174f6ae",
+    "pulses.json": "24da7e50d8de797db74f94155072b351929520a116e8025f8d01c744a21d01e5",
+    "taste-ledger.parquet": "7dbe94c6ab8e10b1de20185cd0bde8a3544b510d6ebfdc2147c735828151104d",
+    "taste-ns.npy": "fb3bf57cbdf79bde7d270f88c1c8bbb582eb81f4c3d5b9eaad81e5e761d08cab",
+    "taste-poses.parquet": "b292aa03bbb85c8c9e74868f35362ccad954a65f60f7ed216194d914770a4359",
+    "taste.json": "53ae9a6366950859c6c24238cab2fdc20d78fc8b51ce39a90040def8709ffe1e",
+    "travel-ledger.parquet": "ec7cd0787e549587cd9ced7e014c40846991ac137a4b18a6d2880a3451a18bfd",
+    "travel-ns.npy": "7795ec2b3b01cdd442f85578c19a3d340927d5fe89d01ae5cded79aa80c86c07",
+    "travel-poses.parquet": "c93a357302de92d1b747ac4091d07d210495f6f06055119c19c4a68545aad07a",
+    "travel.json": "6bd07eff2850bce5f2e22934f382f2b8739bff9dad2bfd6a78b8cc70e4087d33"
+  },
+  "passed": true,
+  "system": {
+    "arguments": [
+      "evaluate",
+      "--lock",
+      "compass-results/lock-1.json",
+      "--out",
+      "compass-results/screen-1"
+    ],
+    "binary_sha256": "3a54879bc0924e80fc876d42dffb1ebe4a156e0b3f32d6a04c666c454918a07f",
+    "compiler": "16.2.1 20260810",
+    "cpu": "Intel(R) Core(TM) i5-10400F CPU @ 2.90GHz",
+    "cuda_build": true,
+    "gpu": "NVIDIA GeForce GTX 1660 SUPER, 620.85.02, 6144 MiB",
+    "model": "rate-fp32-v1",
+    "packages": {
+      "numpy": "2.5.5",
+      "nvidia-cuda-nvrtc": "13.5.79",
+      "nvidia-cuda-runtime": "13.5.76",
+      "pybind11": "3.1.0",
+      "scipy": "1.18.1"
+    },
+    "platform": "Linux-7.3.8-arch1-1-x86_64-with-glibc2.44",
+    "python": "3.14.10",
+    "source_sha256": "c7630afc0f50cba9bd8da65f280b0118021a1b085abc2bd1fc60a0130172e4cc",
+    "utc": "2026-12-15T13:11:50.078802+00:00"
+  }
+}

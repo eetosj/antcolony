@@ -17,7 +17,6 @@ import pyarrow.parquet as pq
 from ..graphs import ROOT
 from ..protocols import latency, provenance, write_json
 from .model import ACT, EVENT, FRAME, SCHEMA, file_hash, fingerprint
-from .neural import CHANNELS
 from .observers import summarize
 from .runner import EVENT_NAMES, Experiment
 
@@ -74,10 +73,11 @@ def matrix(column):
 class Writer:
     """Single background writer. At most two complete chunks may be queued."""
 
-    def __init__(self, folder, run, probes):
+    def __init__(self, folder, run, probes, channels):
         self.folder = folder
         self.run = run
         self.probes = probes
+        self.channels = channels
         self.handles = {}
         self.event_count = 0
         self.pool = ThreadPoolExecutor(max_workers=1, thread_name_prefix="colony-log")
@@ -99,7 +99,7 @@ class Writer:
         f["run"] = labels(self.run, len(frames))
         self.table("frames", f)
         if self.probes:
-            features = {"input": len(CHANNELS), "activity": self.probes, "preclamp": len(ACT)}
+            features = {"input": self.channels, "activity": self.probes, "preclamp": len(ACT)}
             p = {key: f[key] for key in ("run", "tick", "worker")}
             for feature, size in features.items():
                 values = block.neural.get(feature, np.empty((0, size))).reshape(-1, size)
@@ -235,7 +235,9 @@ def record(
             fields_enabled=fields,
             events=list(EVENT_NAMES),
         )
-        writer = Writer(path, ident, len(observations))
+        writer = Writer(
+            path, ident, len(observations), len(metadata.get("ports", {}).get("channels", []))
+        )
         timings = []
         t0 = time.perf_counter()
         try:

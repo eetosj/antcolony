@@ -2,6 +2,8 @@
 
 [Eight workers](../Colony-world-replay.html) · [One worker](../Colony-corridor-replay.html) · [Audit against the plan](phase2-audit.md) · [Protocol](phase2-protocol.md) · [Data and credits](evidence.md)
 
+For a complete feeding and homing trial with the newer controller, open the [return replay](../Colony-return-replay.html) and [Phase 3 guide](phase3.md). The setup and archive commands below work across both phases.
+
 ## Watch a run
 
 Open either HTML file in a current browser. Download the file first if GitHub displays source. The viewer runs offline. It needs no server, Python installation or GPU. It uses WebGL 2 for the worker sprites and falls back to Canvas 2D. Click a worker or choose its ID in the inspector.
@@ -35,12 +37,13 @@ Use a new output directory for each run. Omit `--setup` after the engine and gra
 
 | Scenario | Duration | Purpose |
 |---|---:|---|
+| [return](../scenarios/return.json) | 120 s | One MaleCNS worker with a neural compass, a trail gap, a bent corridor and an open end |
 | [arena](../scenarios/arena.json) | 25 s | Eight private MaleCNS brains, obstacles, two sources and finite nest storage |
 | [corridor](../scenarios/corridor.json) | 11 s | One MaleCNS brain, cue removal, rotation, input interruption and recovery |
 | [fork](../scenarios/fork.json) and [fork-off](../scenarios/fork-off.json) | 9 s each | Matched analytical controller trials, identical trail placement, sensing enabled or disabled |
 | [performance](../scenarios/performance.json) | 600 s | 32 private MaleCNS brains, full loop with recording |
 
-A JSON path also works. To use the second specimen, copy an existing neural scenario and set `controller.graph` to `fafb`. Use `--setup` once for that graph. A neural run requires the matching [motor calibration](../scenarios/readouts/). The separate comparison controller uses `world.baseline`. Changing that block cannot supply directions to a neural worker.
+A JSON path also works. To use the second specimen, copy a Phase 2 neural scenario and set `controller.graph` to `fafb`. Use `--setup` once for that graph. A neural run requires the matching [motor calibration](../scenarios/readouts/). The Phase 3 compass requires MaleCNS cell annotations. The separate comparison controller uses `world.baseline`. Changing that block cannot supply directions to a neural worker.
 
 ## Inspect a specific decision
 
@@ -72,7 +75,7 @@ Use `--checkpoint-tick 1100` for a middle snapshot during an uninterrupted run. 
 ## How a tick works
 
 1. The [native world](../engine/include/colony/world.hpp) senses one common snapshot. Positions are in millimetres, angles in radians with counterclockwise positive and y pointing up. Workers receive local chemical, touch, taste, nest-contact, stretch, self-motion and recent exchange observations. Global coordinates, maps, source IDs, schedules and other workers' activity stay outside the controller.
-2. The [neural adapter](../colony/world/neural.py) sends two chemical channels into ORN_DM1, touch into JO-FV, taste into LB3c, crop stretch into LB1a, a local nest cue into ORN_DM2 and private tonic drive into ORN_V. These are engineering assignments. The current adapter leaves self-motion and previous transfers unused. State is private to each worker. One FP32 rate update advances the full graph at each nominal tick. These units do not establish physical spike timing.
+2. The [neural adapter](../colony/world/neural.py) sends two chemical channels into ORN_DM1, touch into JO-FV, taste into LB3c, crop stretch into LB1a, a local nest cue into ORN_DM2 and private tonic drive into ORN_V. These are engineering assignments. The Phase 2 adapter leaves self-motion and previous transfers unused. The [compass](../colony/world/compass.py) also uses local speed and yaw. State is private to each worker. One FP32 rate update advances the full graph at each nominal tick. These units do not establish physical spike timing.
 3. The fitted decoder reads bilateral descending cells and MN9 for MaleCNS or CB0701 for FAFB. Two DM1_lPN probes are observation-only. Thrust, drinking, release, acceptance and marking are bounded to [0, 1], turn to [−1, 1]. The [comparison policy](../engine/src/comparison.cpp) is a separate analytical option.
 4. The world bounds speed and turning, resolves swept disc motion and measures contact time. Current feeders retain their slots. New claims use keyed random priority. At most one transfer involving a given worker can succeed per tick. The engine tracks µL and µmol separately. Concentration in mol/L times µL gives µmol. Replacements discard remaining stock and add the new stock explicitly.
 5. The surface decays and receives normalized deposits along the resolved path. The default grid has 1 mm cells and zero diffusion. Walls prevent cross-compartment sampling and deposition. The optional diffusion model uses no-flux faces. A new mark becomes observable on the next tick.
@@ -93,6 +96,13 @@ Use `--checkpoint-tick 1100` for a middle snapshot during an uninterrupted run. 
 
 ## Development
 
-The compiled viewer is included. To rebuild after changing [TypeScript](../viewer/src/) use Node with npm and run `cd viewer && npm ci && npm run build` in a subshell. Re-export both HTML files from the bundled archives. For an optional browser check, install the Playwright Python package and Chromium. Run `python -m docs.check_world_browser --archive world-results/replays/arena`. On this workstation set `PLAYWRIGHT_BROWSERS_PATH=.research/browsers`.
+The compiled viewer is included. To rebuild after changing [TypeScript](../viewer/src/) use Node with npm and run `(cd viewer && npm ci && npm run build)`. Re-export all three HTML files from the bundled archives. The last command requires Playwright for Python and Chromium. On this workstation set `export PLAYWRIGHT_BROWSERS_PATH="$PWD/.research/browsers"`.
+
+```bash
+python -m colony world replay world-results/replays/arena --html Colony-world-replay.html
+python -m colony world replay world-results/replays/corridor --html Colony-corridor-replay.html
+python -m colony world replay compass-results/return --html Colony-return-replay.html
+python -m docs.check_world_browser --archive world-results/replays/arena --return-archive compass-results/return
+```
 
 See the [plan audit](phase2-audit.md) for reproduction commands, evidence, limitations and the next decision.

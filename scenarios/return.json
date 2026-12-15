@@ -1,0 +1,173 @@
+{
+  "controller": {
+    "adapter": "male-compass-v2",
+    "graph": "male",
+    "kind": "neural"
+  },
+  "description": "A single MaleCNS worker leaves the nest, crosses a gap in a trail and encounters food. Follow the crop and inspect the compass during the turn home.",
+  "field_stride": 100,
+  "interventions": [
+    {
+      "end": [
+        53.747508631757285,
+        54.04210044532618
+      ],
+      "kind": "stroke",
+      "label": "Initial trail",
+      "mass": 12.067154461091143,
+      "start": [
+        57.94266651280985,
+        58.37853960090077
+      ],
+      "tick": 0
+    },
+    {
+      "end": [
+        45.0,
+        45.0
+      ],
+      "kind": "stroke",
+      "label": "Initial trail",
+      "mass": 12.067154461091143,
+      "start": [
+        49.195157881052566,
+        49.336439155574595
+      ],
+      "tick": 0
+    },
+    {
+      "end": [
+        40.11572127417515,
+        22.69366755228151
+      ],
+      "kind": "stroke",
+      "label": "Initial trail",
+      "mass": 45.66962430060856,
+      "start": [
+        45.0,
+        45.0
+      ],
+      "tick": 0
+    }
+  ],
+  "schema": 1,
+  "steps": 12000,
+  "stride": 5,
+  "title": "The return trip",
+  "world": {
+    "background": 0.0,
+    "baseline": {
+      "adhesion": 0.0,
+      "burst": 0.0,
+      "cruise": 19.0,
+      "edge_gain": 0.0,
+      "edge_tau": 0.18,
+      "mark_effort": 0.55,
+      "noise": 1.86,
+      "noise_tau": 0.18,
+      "pause_rate": 0.1,
+      "pause_time": 0.35,
+      "peer_gain": 2.0,
+      "reversal_rate": 0.035,
+      "speed_sigma": 0.34,
+      "speed_tau": 0.65,
+      "threshold": 0.1,
+      "trail_gain": 12.0,
+      "wall_gain": 6.0
+    },
+    "feeders": [
+      {
+        "concentration": 0.9766882375574395,
+        "id": 0,
+        "radius": 2.0,
+        "refill": false,
+        "slots": 1,
+        "volume": 1.0,
+        "x": 40.11572127417515,
+        "y": 22.69366755228151
+      }
+    ],
+    "model": "disk-surface-v2",
+    "nest": {
+      "capacity": 2,
+      "concentration": 0.0,
+      "radius": 2,
+      "volume": 0.0,
+      "x": 57.94266651280985,
+      "y": 58.37853960090077
+    },
+    "physics": {
+      "acceleration": 180.0,
+      "cell": 1.0,
+      "chemical": true,
+      "contact": 1.65,
+      "diffusion": 0.0,
+      "dt": 0.01,
+      "flank": 2.8,
+      "forward": 3.0,
+      "half_life": 1800.0,
+      "height": 90.0,
+      "intake_rate": 0.004166666666666667,
+      "lateral": 0.8,
+      "mark_mass": 1.0,
+      "mark_rate": 0.0,
+      "marks_per_mm": false,
+      "max_speed": 35.947499317415385,
+      "max_yaw": 7.0,
+      "radius": 0.65,
+      "seed": 97012,
+      "social": true,
+      "store_rate": 0.05,
+      "touch": 2.6,
+      "transfer_rate": 0.03,
+      "width": 90.0
+    },
+    "walls": [
+      [
+        58.548352211232924,
+        64.05373750483948,
+        41.783789783310354,
+        46.724591141394846
+      ],
+      [
+        41.783789783310354,
+        46.724591141394846,
+        35.72377884281917,
+        19.048730228568047
+      ],
+      [
+        63.594698166263456,
+        59.17180160207252,
+        48.216210216689646,
+        43.275408858605154
+      ],
+      [
+        48.216210216689646,
+        43.275408858605154,
+        42.58259822905258,
+        17.546897253964403
+      ],
+      [
+        58.548352211232924,
+        64.05373750483948,
+        63.594698166263456,
+        59.17180160207252
+      ]
+    ],
+    "workers": [
+      {
+        "angle": -2.1204851013046513,
+        "capacity": 0.3,
+        "concentration": 0.0,
+        "id": 0,
+        "intake_scale": 1.0,
+        "reflection": 1,
+        "speed_scale": 1.0,
+        "turn_scale": 1.0,
+        "volume": 0.0,
+        "x": 57.678907238069655,
+        "y": 58.63370559318838
+      }
+    ]
+  }
+}

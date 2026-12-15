@@ -60,7 +60,41 @@ def check(pw, width, height, webgl, html, output, archive):
         assert m["ports"]["probes"][1]["id"] in page.locator("#probeId").inner_text()
         page.select_option("#probe", "2")
     is_population = len(m["world"]["workers"]) > 1
-    if is_population:
+    has_compass = bool(m["ports"] and "wedge_basis" in m["ports"])
+    assert page.locator("#compass").is_visible() == has_compass
+    if has_compass:
+        from colony.world.trace import trace
+
+        for label, action in [
+            ("First drink", "drink"),
+            ("Peak turn", "turn"),
+            ("First unload", "release"),
+        ]:
+            page.locator("#changes button").filter(has_text=label).click()
+            tick = m["ticks"][int(page.locator("#seek").input_value())]
+            if archive:
+                item = trace(archive, tick, 0, action)
+                assert item["run"] == m["run"] and abs(item["command"]) > 0.01
+                phase = item["compass"]
+                for display, key in [("compassPhase", "epg"), ("goalPhase", "fc2_drive")]:
+                    angle = phase[key]["degrees"]
+                    expected = f"{angle:.0f}°" if angle is not None else "Inactive"
+                    assert page.locator("#" + display).inner_text() == expected
+                if action == "turn":
+                    assert phase["fc2_drive"]["degrees"] is not None
+            page.locator('[data-tab="readout"]').click()
+            page.select_option("#action", str(m["actions"].index(action)))
+            assert page.locator("#terms>div").count() == len(m["coefficients"])
+            assert page.locator("#drives>div").count() == len(m["ports"]["channels"])
+            if archive:
+                assert (
+                    item["contributions"][0]["id"] in page.locator("#terms>div").first.inner_text()
+                )
+            page.locator('[data-tab="overview"]').click()
+        page.locator('[data-tab="transfers"]').click()
+        assert page.locator("#history button").count() >= 2
+        page.locator('[data-tab="overview"]').click()
+    elif is_population:
         page.select_option("#worker", "3")
         # At this sample the fourth worker is ingesting from the upper feeder.
         move(page, m["ticks"].index(275))
@@ -119,13 +153,16 @@ def check(pw, width, height, webgl, html, output, archive):
             page.click("#play")
         assert sample() == before
     move(page, len(m["ticks"]) - 1)
-    if is_population and archive:
+    if (is_population or has_compass) and archive:
         manifest = json.loads((archive / "manifest.json").read_text())
         balances = [manifest["ledger"]["stored"], *manifest["ledger"]["stocks"]]
         for j, (volume, sugar) in enumerate(balances):
             actual = page.locator("#resources output").nth(j).inner_text()
             assert actual == f"{volume:.3f} µL · {sugar:.3f} µmol", (actual, volume, sugar)
-    move(page, len(m["ticks"]) // 6)
+    if has_compass:
+        page.locator("#changes button").filter(has_text="Peak turn").click()
+    else:
+        move(page, len(m["ticks"]) // 6)
     page.select_option("#speed", "1")
     if output:
         output.mkdir(parents=True, exist_ok=True)
@@ -139,6 +176,7 @@ def check(pw, width, height, webgl, html, output, archive):
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--archive", type=Path, help="Recorded two-feeder run")
+    cli.add_argument("--return-archive", type=Path, help="Recorded single-worker return")
     cli.add_argument("--screenshots", type=Path)
     opt = cli.parse_args()
     with sync_playwright() as pw:
@@ -148,6 +186,10 @@ if __name__ == "__main__":
                 [(1440, 1000, True), (1024, 768, False), (390, 844, True), (320, 820, False)],
             ),
             ("corridor", [(1350, 930, True), (768, 1024, False)]),
+            (
+                "return",
+                [(1440, 1000, True), (1024, 768, False), (390, 844, True), (320, 820, False)],
+            ),
         ]:
             for w, h, gl in sizes:
                 check(
@@ -157,5 +199,5 @@ if __name__ == "__main__":
                     gl,
                     Path("Colony-" + name + "-replay.html"),
                     opt.screenshots,
-                    opt.archive,
+                    opt.return_archive if name == "return" else opt.archive,
                 )

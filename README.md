@@ -1,17 +1,17 @@
 # A connectome for every worker
 
-**Phase 2 adds the physical world and observers.** Open the [eight-worker replay](Colony-world-replay.html) or the [one-worker corridor replay](Colony-corridor-replay.html) in a browser. Download the HTML first if your code host shows its source. Both files work offline. Select a worker, press Space to play, then use Readout to inspect an action or Transfers to follow the food.
+**[Watch an ant return with food](Colony-return-replay.html)**. Download the HTML file and open it in a browser. The replay works offline. Press Space to play or select **Peak turn while drinking**. Compare the green heading signal with the orange goal signal, then jump to **First unload** to see food enter the nest.
 
-The [world guide](docs/world.md) covers setup, experiments, controls and saved data. The [plan audit](docs/phase2-audit.md) distinguishes the passing analytical comparison from the neural navigation problem. Each neural worker runs a complete fly connectome with its own activity. The neural workers still struggle to follow a marked branch reliably.
+Phase 3 adds a neural compass and a private memory of travel. In [32 unseen, premarked corridors](docs/phase3.md), single workers delivered at least half a crop in 32 trials with memory and 17 with memory disabled. All 15 failures were in open-ended corridors. The worker runs a full fly connectome with engineered sensory inputs, memory and readout. Collective recruitment remains a later experiment.
 
-On the prepared workstation, create a new trial and open a replay from this directory. Use a fresh output directory for each run.
+To record a new trip on the prepared workstation, use a fresh output directory. See the [setup instructions](docs/world.md#run-it-yourself) for a new installation and the [Phase 3 guide](docs/phase3.md) for action traces, controls and timings.
 
 ```bash
-.venv/bin/python -m colony world run arena --output .colony/my-trial
-.venv/bin/python -m colony world replay .colony/my-trial --open
+.venv/bin/python -m colony world run return --output .colony/first-return --checkpoint-tick 3600
+.venv/bin/python -m colony world replay .colony/first-return --open
 ```
 
-Phase 1 introduced the [offline 50-worker neural pulse replay](Colony-neural-replay.html), [engine guide](engine/README.md) and [benchmark record](benchmarks/README.md).
+Phase 2 introduced the [physical world](docs/world.md), [eight-worker replay](Colony-world-replay.html), [sensory intervention replay](Colony-corridor-replay.html) and [baseline audit](docs/phase2-audit.md). The earlier scenarios retain their original controllers. Phase 1 introduced the [50-worker neural pulse replay](Colony-neural-replay.html), [engine guide](engine/README.md) and [benchmark record](benchmarks/README.md).
 
 The [original research report](Colony-plan.html) and [27-page PDF](Colony-plan.pdf) preserve the earlier proposal. The [current plan](PLAN.md) and [evaluation protocol](docs/phase2-protocol.md) correct one research detail. Garnier and colleagues uniformly premarked the fork surface. The clean fork is an additional model prediction.
 
@@ -19,7 +19,7 @@ The [original research report](Colony-plan.html) and [27-page PDF](Colony-plan.p
 
 Use the adult MaleCNS v1.0 fly connectome in a headless C++17 and CUDA runtime. Use Python for imports, fitting and analysis, and TypeScript with WebGL2 for a separate replay viewer. Share a read-only graph across workers, each with its own neural and behavioral state. Use FlyWire to check transfer. Use Argentine ants for behavioral targets.
 
-On the test GTX 1660 SUPER, the [32-worker crowded start](world-results/performance/male-32-clustered.json) ran 600 simulated seconds at 100 Hz in 377.2 wall seconds. The full loop included sensing, FP32 neural updates, collisions, deposits, transfers and asynchronous recording. The 95th percentile step took 6.58 ms. [Starting spread out](world-results/performance/male-32-spread.json) took 374.5 wall seconds. These are engineering measurements. Recruitment and allocation studies remain later stages.
+On the test GTX 1660 SUPER, the [Phase 3 return](compass-results/return/manifest.json) ran 120 simulated seconds at 100 Hz in 15.17 wall seconds including background recording. Two of 12,000 steps exceeded 10 ms. With the earlier Phase 2 controller, the [32-worker crowded start](world-results/performance/male-32-clustered.json) ran 600 simulated seconds in 377.2 wall seconds. The full loop included sensing, FP32 neural updates, collisions, deposits, transfers and asynchronous recording. The 95th percentile step took 6.58 ms. [Starting spread out](world-results/performance/male-32-spread.json) took 374.5 wall seconds.
 
 No released whole-ant wiring diagram suitable for this build was verified. Fly connectivity is measured. The receptor mapping, motor readout, rate dynamics, body and environmental parameters are modeling choices.
 

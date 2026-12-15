@@ -1,0 +1,105 @@
+--- a/colony/world/compass.py
++++ b/colony/world/compass.py
+@@ -15,5 +15,5 @@
+ from .neural import CHANNELS, Neural, Ports
+
+-ADAPTER = "male-compass-v2"
++ADAPTER = "male-compass-v1"
+ CALIBRATION = ROOT / "scenarios" / "readouts" / "compass.json"
+ CIRCUITS = ("yaw", "compass", "travel", "goal", "coincidence")
+@@ -39,15 +39,4 @@
+ def normalized(x):
+     return x / np.maximum(np.linalg.norm(x, axis=1, keepdims=True), 1e-12)
+-
+-
+-def private_product(x, weights):
+-    """Keep the same reduction order at every worker index, even in odd batches.
+-
+-    The small adapter projections use a batch of single-row products. A
+-    matrix-wide BLAS call may handle the last few workers with a different
+-    accumulation order. The full connectome still runs in a single batch.
+-    """
+-    rows = np.ascontiguousarray(x, dtype=np.float64)
+-    return (rows[:, None, :] @ weights)[:, 0]
+
+
+@@ -101,6 +90,6 @@
+     def coincidence(self, previous):
+         """A bounded gain on coactivation of the two measured PFL3 input arbors."""
+-        heading = private_product(previous[:, self.groups["EPG"]], self.bridge)
+-        goal = private_product(previous[:, self.fc_slice], self.fan)
++        heading = previous[:, self.groups["EPG"]] @ self.bridge
++        goal = previous[:, self.fc_slice] @ self.fan
+         return 0.95 * heading * goal
+
+@@ -163,5 +152,5 @@
+         # Rotate the first harmonic of the 46 private slow activities by
+         # proprioceptive yaw. Weak recurrent feedback anchors them to the cells.
+-        h = private_product(self._trace + 0.00015 * self._previous[:, p.groups["EPG"]], p.decode)
++        h = (self._trace + 0.00015 * self._previous[:, p.groups["EPG"]]) @ p.decode
+         c, s = np.cos(yaw), np.sin(yaw)
+         h = np.column_stack((c * h[:, 0] - s * h[:, 1], s * h[:, 0] + c * h[:, 1]))
+@@ -171,5 +160,5 @@
+                 raise ValueError("Expected a finite bearing per worker")
+             h += 0.065 * basis(-landmark)
+-        self._trace[:] = private_product(normalized(h), p.wedges.T)
++        self._trace[:] = normalized(h) @ p.wedges.T
+         return 0.95 * self._trace
+
+@@ -190,5 +179,5 @@
+         # Graded satiety modulation. The early taste response wanes as
+         # stretch projections saturate. No phase/role flag or timed reversal.
+-        stretch = private_product(prev[:, p.groups["GNG359"]], self.gut)
++        stretch = prev[:, p.groups["GNG359"]] @ self.gut
+         full = 0.5 + 0.5 * np.tanh(32 * (stretch - 0.85))
+         # A slow stretch response keeps the nest receptor sensitive through
+@@ -208,5 +197,5 @@
+         # The mapping is fitted to synthetic stationary tuning curves. The
+         # trace and column basis determine the phase, including in darkness.
+-        fc = private_product(self._distance, self.travel_map)
++        fc = self._distance @ self.travel_map
+         fc /= np.sqrt(12 + np.mean(fc * fc, axis=1, keepdims=True))
+         fc *= 0.85 * goal_on * full[:, None]
+@@ -215,5 +204,5 @@
+         y = self.brain.step(p.expand(drives)).T
+         self._previous[:] = y
+-        z = private_product(y[:, : p.nmotor] * self._read_mask, self.coefficients)
++        z = (y[:, : p.nmotor] * self._read_mask) @ self.coefficients
+         return np.clip(z, self._lower, 1.0), drives, y, z
+
+--- a/experiments/compass_scenarios.py
++++ b/experiments/compass_scenarios.py
+@@ -43,8 +43,6 @@
+         *(start + rng.uniform(-0.7, 0.7) * left(u)),
+         angle=theta + rng.normal(0, 0.14),
++        speed_scale=rng.uniform(0.82, 1.18),
+     )
+-    # Worker.speed_scale belongs to the analytical controller. In these
+-    # single-body neural worlds the actuator gain is set by max_speed.
+-    speed = 42.0 * rng.uniform(0.82, 1.18)
+     world = World(
+         [worker],
+@@ -56,5 +54,4 @@
+             width=90,
+             height=90,
+-            max_speed=speed,
+             mark_rate=0,
+             seed=seed if batch_seed is None else batch_seed,
+--- a/experiments/compass_validation.py
++++ b/experiments/compass_validation.py
+@@ -161,6 +161,5 @@
+         capacity=worker.capacity,
+         concentration=feeder.concentration,
+-        max_speed_mm_s=world.physics["max_speed"],
+-        peak_speed_mm_s=float(np.max(f[:, F.SPEED])),
++        speed_scale=worker.speed_scale,
+         initial_angle=worker.angle,
+         world=world.id,
+--- a/scenarios/readouts/compass.json
++++ b/scenarios/readouts/compass.json
+@@ -1,4 +1,4 @@
+ {
+-  "adapter": "male-compass-v2",
++  "adapter": "male-compass-v1",
+   "coefficients": [
+     [

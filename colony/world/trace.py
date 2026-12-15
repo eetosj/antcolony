@@ -19,6 +19,35 @@ def row_at(path, tick, worker):
     return table.to_pylist()[0]
 
 
+def compass_sample(ports, sample):
+    """Project the archived population and internal drives onto their angular bases."""
+    drives = dict(zip(ports["channels"], sample["input"], strict=True))
+
+    def phase(cells, basis, *, internal=False):
+        readings = [
+            drives["mod_" + cell["id"]] if internal else rate
+            for cell, rate in zip(ports["probes"], sample["activity"], strict=True)
+            if cell["cell"] in cells
+        ]
+        # A PB wedge can contain two, three or four cells. Weight each wedge
+        # equally and collapse the coincident first and last FC2 columns.
+        directions, groups = np.unique(np.round(basis, 12), axis=0, return_inverse=True)
+        means = np.bincount(groups, weights=readings) / np.bincount(groups)
+        vector = 2 * means @ directions / len(directions)
+        amplitude = math.hypot(*vector)
+        return dict(
+            cells=len(readings),
+            amplitude=amplitude,
+            degrees=math.degrees(math.atan2(vector[1], vector[0])) if amplitude > 0.05 else None,
+        )
+
+    return dict(
+        epg=phase({"EPG"}, ports["wedge_basis"]),
+        fc2_drive=phase({"FC2A", "FC2B"}, ports["fc_basis"], internal=True),
+        reference="Private starting phase, positive counterclockwise",
+    )
+
+
 def trace(folder, tick, worker, action="turn"):
     """Read the actual decoder operands. This never evaluates a controller."""
     path = Path(folder)
@@ -89,6 +118,12 @@ def trace(folder, tick, worker, action="turn"):
         contributions=sorted(contributions, key=lambda c: -abs(c["contribution"])),
         preclamp=raw,
         reconstruction_error=total - raw,
-        interpretation="The delayed drives enter a recurrent graph. The terms decompose the readout, not the cause of each neuron's rate.",
+        interpretation="The terms decompose the readout. Establishing causality requires paired interventions.",
     )
+    if "wedge_basis" in ports:
+        # Only the external receptor channels passed through the delay queue.
+        n = ports["receptor_count"]
+        output["compass"] = compass_sample(ports, p)
+        output["internal_drives"] = output["inputs"][n:]
+        output["inputs"] = output["inputs"][:n]
     return output

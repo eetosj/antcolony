@@ -1,0 +1,68 @@
+{
+  "accounting": {
+    "balanced": true,
+    "double_claims": 0,
+    "individual_checks": 10,
+    "max_abs_error": 5.302425165609748e-13
+  },
+  "delivered_umol": 0.2488540796618757,
+  "drinking_gini": 0.0,
+  "duration_s": 120.0,
+  "encounters": {
+    "bouts": 0,
+    "contact_ticks": 0
+  },
+  "event_count": 11019,
+  "events": {
+    "arrival": 2,
+    "drink": 10246,
+    "store": 511,
+    "stroke": 3,
+    "wall": 257
+  },
+  "first_new_drinker_lag_s": null,
+  "intake_to_store_median_s": 64.47,
+  "intake_to_store_ticks": [
+    [
+      0,
+      265,
+      6712
+    ]
+  ],
+  "notes": "Activity times are sampled estimates. First-to-second drinker lag is descriptive. Causal recruitment is untested.",
+  "population": 1,
+  "sampled_worker_seconds": {
+    "feeding": 102.5,
+    "inactive": 2.25,
+    "loaded_approach": 2.45,
+    "other_travel": 3.3000000000000003,
+    "trail_exposed": 4.4,
+    "transfer": 5.1000000000000005
+  },
+  "samples": 2400,
+  "sources": [
+    {
+      "bouts": 2,
+      "drinkers": 1,
+      "first_contact_tick": 259,
+      "first_intake_tick": 265,
+      "id": 0,
+      "intake_worker_ticks": 10246,
+      "peak_queue": 0,
+      "sugar_umol": 0.4134356663956277,
+      "volume_ul": 0.4233036198219325
+    }
+  ],
+  "umol_per_worker_hour": 7.465622389856271,
+  "unsampled_worker_seconds": 0.0,
+  "workers": [
+    {
+      "arrivals": 2,
+      "delivered_umol": 0.2488540796618757,
+      "drinking_ticks": 10246,
+      "first_store_tick": 6712,
+      "id": 0,
+      "source_changes": 0
+    }
+  ]
+}
