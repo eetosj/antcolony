@@ -183,6 +183,7 @@ def record(
     checkpoint=False,
     checkpoint_tick=None,
     progress=None,
+    live=None,
 ):
     """Run to a fixed boundary. Publish files atomically only after audit."""
     folder = Path(folder)
@@ -235,6 +236,8 @@ def record(
             fields_enabled=fields,
             events=list(EVENT_NAMES),
         )
+        if live is not None:
+            live.begin(manifest, exp.spec)
         writer = Writer(
             path, ident, len(observations), len(metadata.get("ports", {}).get("channels", []))
         )
@@ -245,7 +248,10 @@ def record(
                 stop = min(end, exp.ticks + chunk)
                 if checkpoint_tick is not None and exp.ticks < checkpoint_tick < stop:
                     stop = checkpoint_tick
-                block = exp.advance(stop - exp.ticks, profile=profile, fields=fields)
+                if live is None:
+                    block = exp.advance(stop - exp.ticks, profile=profile, fields=fields)
+                else:
+                    block = live.advance(exp, stop, profile=profile, fields=fields)
                 writer.submit(block)
                 if profile:
                     timings.append(block.timing)
@@ -259,6 +265,8 @@ def record(
         manifest["performance"] = profile_summary(timings, elapsed, end - start, writer.wait)
         manifest["performance"]["wall_rate"] = (end - start) * w.dt / elapsed
         manifest["performance"]["includes_final_serialization"] = False
+        if live is not None:
+            manifest["performance"]["live"] = live.stats()
         if profile:
             np.save(path / "timing_ns.npy", np.concatenate(timings), allow_pickle=False)
         if checkpoint:

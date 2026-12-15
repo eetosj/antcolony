@@ -87,11 +87,7 @@ async function unpack(name: string) {
   return await new Response(stream).arrayBuffer()
 }
 
-export async function recording() {
-  const m = JSON.parse(el('record').textContent!) as Meta
-  const frames = new Float32Array(await unpack('frames'))
-  const field = new Uint8Array(await unpack('field'))
-  const flux = new Float64Array(await unpack('flux'))
+export function layout(m: Meta) {
   const ids = m.world.workers.map((w) => w.id),
     n = ids.length
   const ticks = m.ticks
@@ -99,6 +95,24 @@ export async function recording() {
   const receptor = m.columns.length
   const activity = receptor + (m.ports?.channels.length || 0)
   const raw = activity + (m.ports?.probes.length || 0)
+  return { m, ids, n, ticks, column, receptor, activity, raw }
+}
+
+export type Data = ReturnType<typeof layout> & {
+  value: (i: number, w: number, k: string | number) => number
+  grid: (index: number) => Uint8Array
+  inventory: Float64Array[]
+  maxima: number[]
+  history: number[][][]
+  liveTravel?: Float64Array[]
+}
+
+export async function recording(m: Meta): Promise<Data> {
+  const frames = new Float32Array(await unpack('frames'))
+  const field = new Uint8Array(await unpack('field'))
+  const flux = new Float64Array(await unpack('flux'))
+  const base = layout(m)
+  const { ids, n, ticks, column } = base
   const value = (i: number, w: number, k: string | number) => {
     const attr = typeof k === 'number' ? k : column[k]
     return frames[(i * n + w) * m.stride + attr]
@@ -153,6 +167,13 @@ export async function recording() {
     })
   })
   maxima[0] = m.world.nest.capacity
-  return { m, ids, n, ticks, value, field, history, inventory, maxima, receptor, activity, raw }
+  const size = m.shape[0] * m.shape[1]
+  return {
+    ...base,
+    value,
+    grid: (i) => field.subarray(i * size, (i + 1) * size),
+    history,
+    inventory,
+    maxima,
+  }
 }
-export type Data = Awaited<ReturnType<typeof recording>>

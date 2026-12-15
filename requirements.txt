@@ -3,3 +3,4 @@
 cmake==4.5.1
 ninja==1.13.2
 pybind11==3.1.0
+websockets==16.0

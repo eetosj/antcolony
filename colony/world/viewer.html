@@ -128,12 +128,41 @@ dialog p{margin:12px 0 0;line-height:1.6}
 @media(max-width:1100px){.layout{gap:12px;grid-template-columns:minmax(0,1fr) 315px}.wrap{padding:0 18px}.intro{align-items:flex-start;flex-direction:column;gap:7px}.below{grid-template-columns:1fr}.legend{gap:9px}.boardHead{gap:8px;padding:10px 13px}.playback{gap:4px;padding:10px 12px 13px}#length,.wide{display:none}}
 @media(max-width:900px){.layout{display:flex;flex-direction:column}.left{display:contents}#stage{order:1}aside{order:2}.below{margin-top:0;order:3;grid-template-columns:1fr 1fr}.layout>*:not(.left),#stage,.below{width:100%}#view{height:clamp(290px,52vw,500px)}#overview{display:grid;grid-template-columns:1fr 1fr}.block{padding:14px 16px}.tabs{gap:0}}
 @media(max-width:620px){.wrap{padding:0 10px}header .wrap{height:50px;gap:8px}.intro{padding:17px 5px 14px}.tags{gap:8px;font-size:12px}.brand{font-size:18px}#about{padding:5px 8px}.boardHead h2,.hideMobile{display:none}.boardHead .push{margin-left:0}.boardHead{justify-content:space-between;gap:3px;padding:9px 10px;min-height:45px}.segment button{padding:5px 8px}.path{font-size:12px}#overview{display:block}#view{height:clamp(260px,71vw,390px)}.below{grid-template-columns:1fr;gap:12px}.playback{display:grid;grid-template-columns:auto auto auto 1fr auto auto;gap:6px}.scrub{grid-column:1/-1;grid-row:1;height:22px}#length{display:block}#clock{text-align:right}#play{min-width:38px;height:38px}.legend{font-size:11px;gap:9px;padding:9px 10px 1px}.dot.field{width:15px}#frameLabel{font-size:10px;bottom:7px;left:7px}.zoom{right:7px;bottom:7px}.zoom button{padding:4px}.card{border-radius:12px}.workerHead{padding:12px 16px}.tabs button{padding:6px 0 11px}footer{margin:0 6px}}
+#ants.zoomed{touch-action:none;cursor:grab}
+#ants.zoomed:active{cursor:grabbing}
+.zoom #follow{font:600 12px system-ui;padding:6px 9px;border-left:1px solid var(--line);border-radius:0 6px 6px 0}
+#follow[aria-pressed=true]:enabled{color:var(--green);background:var(--sage)}
+body:not([data-live]) .liveOnly,[data-live] .offlineOnly,[data-live] #seek,[data-live] #prev{display:none}
+#liveState{display:flex;align-items:center;gap:6px;color:#77421a;font:600 12px var(--mono);background:#f8eaca;border-radius:20px;padding:5px 10px}
+#liveState:before{content:'';height:7px;width:7px;border-radius:50%;background:currentColor}
+[data-state=Running] #liveState,[data-state=Saved] #liveState{color:#00694f;background:var(--sage)}
+[data-state=Reconnecting] #liveState{background:#ffdfdc;color:#953d29}
+#progress{width:100%;height:7px;appearance:none;border:0;background:#e4e6df;border-radius:6px;overflow:hidden}
+#progress::-webkit-progress-bar{background:#e4e6df}
+#progress::-webkit-progress-value{background:var(--green)}
+#progress::-moz-progress-bar{background:var(--green)}
+#replayLink{font-size:13px;font-weight:600;white-space:nowrap;color:var(--green)}
+[data-live] .plot{cursor:default}
+.census{display:grid;grid-template-columns:1fr 1fr;gap:14px 20px;margin-top:16px}
+.census .row{font-size:13px;gap:6px;margin-bottom:6px}
+.census output{font-size:16px}
+#loadedBar{background:#be6b2c}
+#drinkingBar{background:#2875ac}
+#waitingBar{background:#8c7395}
+@media(max-width:620px){
+[data-live] .playback{grid-template-columns:auto auto 1fr auto auto}
+[data-live] #mode,[data-state=Saved] #speed{display:none}
+[data-live] .scrub{grid-column:1/-1}
+[data-state=Saved] #length{display:none}
+#replayLink{grid-column:4/-1;text-align:right}
+#follow:disabled{display:none}
+}
 </style>
 </head>
 <body>
 <header><div class="wrap">
 <div class="logo"><svg viewBox="-16 -16 32 32" fill="#fbf8e9" aria-hidden="true"><g fill="none" stroke="#fbf8e9" stroke-width="1.6" stroke-linecap="round"><path id="legs" d="M1 -8L6 -11L6 -14M1 -3L7 -5L10 -9M1 0L7 0L11 -2M1 2L8 5L10 10"/><use href="#legs" transform="scale(-1,1)"/></g><ellipse cy="-8" rx="3" ry="3.3"/><ellipse cy="-.6" rx="2.4" ry="3.4"/><ellipse cy="8" rx="4" ry="5.6"/></svg></div>
-<span class="brand">Colony</span><span class="sep"></span><span class="muted">World replay</span>
+<span class="brand">Colony</span><span class="sep"></span><span class="muted" id="mode">World replay</span><div class="liveOnly"><span id="liveState" role="status">Connecting</span></div>
 <span class="push mono muted small hideMobile" id="runId"></span><button id="about">Run details</button>
 </div></header>
 <main class="wrap">
@@ -155,7 +184,7 @@ dialog p{margin:12px 0 0;line-height:1.6}
 <canvas id="ground" aria-hidden="true"></canvas>
 <canvas id="ants" aria-label="Recorded worker positions. Select a worker by clicking it."></canvas>
 <span id="frameLabel"></span>
-<div class="zoom"><button id="out" aria-label="Zoom out">−</button><button id="fit" title="Reset zoom">1×</button><button id="in" aria-label="Zoom in">+</button></div>
+<div class="zoom"><button id="out" aria-label="Zoom out">−</button><button id="fit" title="Reset zoom">1×</button><button id="in" aria-label="Zoom in">+</button><button id="follow" aria-pressed="true" title="Recenter on the selected worker">Follow</button></div>
 <div id="loading" role="status">Decoding local recording…</div>
 </div>
 <div class="legend">
@@ -170,14 +199,19 @@ dialog p{margin:12px 0 0;line-height:1.6}
 <button id="prev" title="Previous sample (left arrow)" aria-label="Previous sample"><svg viewBox="0 0 24 24"><path d="M5 5V19M19 5L9 12L19 19Z"/></svg></button>
 <button id="next" title="Next sample (right arrow)" aria-label="Next sample"><svg viewBox="0 0 24 24"><path d="M19 5V19M5 5L15 12L5 19Z"/></svg></button>
 <time id="clock"></time>
-<div class="scrub"><div id="markers"></div><input id="seek" aria-label="Recorded time" type="range" min="0" max="1" step="1" value="0"></div>
+<div class="scrub"><progress id="progress" class="liveOnly" value="0" max="1" aria-label="Run progress"></progress><div id="markers"></div><input id="seek" aria-label="Recorded time" type="range" min="0" max="1" step="1" value="0"></div>
 <time id="length"></time>
-<select id="speed" aria-label="Playback speed"><option value=".1">0.1×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="5">5×</option><option value="10">10×</option></select>
+<a id="replayLink" hidden href="replay" target="_blank" rel="noopener">Open replay ↗</a><select id="speed" aria-label="Playback speed"><option value="0.1">0.1×</option><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="5">5×</option><option value="10">10×</option></select>
 </div>
 </section>
 <div class="below">
 <section class="card"><div class="row between"><h2>Resources</h2><small>Volume · Sugar</small></div><div id="resources"></div></section>
-<section class="card"><div class="row between"><h2 id="scheduleTitle">Interventions</h2><small>Jump to event</small></div><div id="changes"></div></section>
+<section class="card liveOnly" id="census">
+<div class="row between"><h2>Colony activity</h2><small title="Simulated time per second observed in this tab">Observed <output id="wallRate">—</output></small></div>
+<div class="census"><div><div class="row between"><span>Moving</span><output id="moving">0</output></div><div class="track"><b id="movingBar"></b></div></div><div><div class="row between"><span>With food</span><output id="loaded">0</output></div><div class="track"><b id="loadedBar"></b></div></div><div><div class="row between"><span>Drinking</span><output id="drinking">0</output></div><div class="track"><b id="drinkingBar"></b></div></div><div><div class="row between"><span>Waiting</span><output id="waiting">0</output></div><div class="track"><b id="waitingBar"></b></div></div></div>
+<p class="tip" style="margin-top:13px">Counts at the displayed tick. A worker can appear in several groups.</p>
+</section>
+<section class="card offlineOnly"><div class="row between"><h2 id="scheduleTitle">Interventions</h2><small>Jump to event</small></div><div id="changes"></div></section>
 </div>
 </div>
 <aside class="card">
@@ -243,13 +277,13 @@ dialog p{margin:12px 0 0;line-height:1.6}
 </section>
 </aside>
 </div>
-<footer class="row between"><span id="renderer"></span><span class="hideMobile">Space to play or pause · ← → to step · Select an ant to inspect it</span></footer>
+<footer class="row between"><span id="renderer"></span><span class="hideMobile" id="usage">Space to play or pause · ← → to step · Select an ant to inspect it</span></footer>
 </main>
 <dialog id="info">
 <div class="row between"><h2>Run details</h2><button id="close" aria-label="Close dialog">✕</button></div>
 <p id="description"></p><p id="details"></p>
-<p>Playback interpolates positions between recorded poses. Readings, commands and inventories refer to the displayed tick. A diamond marks a scheduled intervention. Zoom follows the selected worker.</p>
-<p>Ant illustrations are enlarged for visibility. Collision bodies are discs. The blue layer shows recorded concentration with a saturating color scale. The purple layer traces past sampled traffic within this clip.</p>
+<p id="guide">Playback interpolates positions between recorded poses. Readings, commands and inventories refer to the displayed tick. A diamond marks a scheduled intervention. Zoom follows the selected worker.</p>
+<p id="surfaceGuide">Ant illustrations are enlarged for visibility. Collision bodies are discs. The blue layer shows recorded concentration with a saturating color scale. The purple layer traces past sampled traffic within this clip.</p>
 <p class="muted" id="notice"></p>
 <!--CREDIT-->
 </dialog>

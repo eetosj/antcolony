@@ -6,7 +6,7 @@ const clamp = (v: number, lo: number, hi: number) => Math.min(Math.max(v, lo), h
 function canvas(id: string) {
   return el<HTMLCanvasElement>(id)
 }
-export function arena(d: Data, choose: (i: number) => void) {
+export function arena(d: Data, choose: (i: number) => void, redraw: () => void) {
   const { m, ids, value, n, ticks } = d
   const { physics: p, feeders, nest, walls } = m.world
   const base = canvas('ground'),
@@ -25,11 +25,21 @@ export function arena(d: Data, choose: (i: number) => void) {
   traffic.width = Math.ceil(p.width * density)
   traffic.height = Math.ceil(p.height * density)
   traces.setTransform(density, 0, 0, -density, 0, traffic.height)
+  let center: [number, number] | null = null
+  let camera = { x: 0, y: 0, scale: 1 }
+  function follow() {
+    center = null
+    el('follow').setAttribute('aria-pressed', 'true')
+  }
+  function pan(x: number, y: number) {
+    center = [x, y]
+    el('follow').setAttribute('aria-pressed', 'false')
+  }
   let width = 1,
     height = 1,
     ratio = 1,
     previous = -1,
-    until = 0
+    until = ticks[0]
   let bodies: Body[] = []
   let layer = 'field',
     zoom = 1
@@ -62,33 +72,38 @@ export function arena(d: Data, choose: (i: number) => void) {
   }
   function zoomBy(factor: number) {
     zoom = factor === 0 ? 1 : clamp(zoom * factor, 1, 8)
+    if (zoom === 1) follow()
+    top.classList.toggle('zoomed', zoom > 1)
+    el<HTMLButtonElement>('follow').disabled = zoom === 1
     text('fit', zoom + '×')
     el<HTMLButtonElement>('out').disabled = zoom === 1
     el<HTMLButtonElement>('in').disabled = zoom >= 8
   }
   function trail(i: number) {
-    if (i < until) {
+    if (ticks[i] < until) {
       traces.clearRect(0, 0, p.width + 1, p.height + 1)
-      until = 0
+      until = ticks[0]
     }
     traces.lineWidth = 0.85
     traces.lineCap = 'round'
     traces.strokeStyle = 'rgba(129,56,145,.13)'
-    while (until < i) {
+    let index = Math.max(0, floorIndex(ticks, until))
+    while (index < i) {
       for (let w = 0; w < n; w++) {
         traces.beginPath()
-        traces.moveTo(value(until, w, 'x'), value(until, w, 'y'))
-        traces.lineTo(value(until + 1, w, 'x'), value(until + 1, w, 'y'))
+        traces.moveTo(value(index, w, 'x'), value(index, w, 'y'))
+        traces.lineTo(value(index + 1, w, 'x'), value(index + 1, w, 'y'))
         traces.stroke()
       }
-      until++
+      until = ticks[++index]
     }
   }
   function raster(k: number) {
-    if (k === previous) return
+    if (m.fieldTicks[k] === previous) return
+    const grid = d.grid(k)
     for (let y = 0; y < rows; y++) {
       for (let x = 0; x < cols; x++) {
-        const c = d.field[(k * rows + y) * cols + x]
+        const c = grid[y * cols + x]
         const off = ((rows - 1 - y) * cols + x) * 4
         colour.data[off] = 45
         colour.data[off + 1] = 181 - 0.19 * c
@@ -97,7 +112,7 @@ export function arena(d: Data, choose: (i: number) => void) {
       }
     }
     plane.putImageData(colour, 0, 0)
-    previous = k
+    previous = m.fieldTicks[k]
   }
   function dot(x: number, y: number, r: number, fill: string, border?: string, weight = 1) {
     g.beginPath()
@@ -140,8 +155,9 @@ export function arena(d: Data, choose: (i: number) => void) {
       length <= box
         ? (box - length) / 2
         : clamp(box / 2 - pos * scale, box - length - margin, margin)
-    const x0 = offset(w, width, at(worker, 'x')),
-      y0 = offset(h, height, p.height - at(worker, 'y'))
+    const x0 = offset(w, width, center?.[0] ?? at(worker, 'x')),
+      y0 = offset(h, height, center?.[1] ?? p.height - at(worker, 'y'))
+    camera = { x: (width / 2 - x0) / scale, y: (height / 2 - y0) / scale, scale }
     const X = (x: number) => x0 + x * scale,
       Y = (y: number) => y0 + h - y * scale
     g.clearRect(0, 0, width, height)
@@ -162,13 +178,13 @@ export function arena(d: Data, choose: (i: number) => void) {
     g.rect(x0, y0, w, h)
     g.clip()
     const frame = floorIndex(m.fieldTicks, ticks[i])
+    if (d.liveTravel || layer === 'traffic') trail(i)
     if (layer === 'field' && frame >= 0) {
       raster(frame)
       g.imageSmoothingEnabled = false
       g.drawImage(surface, x0, Y(rows * p.cell), cols * p.cell * scale, rows * p.cell * scale)
       g.imageSmoothingEnabled = true
     } else if (layer === 'traffic') {
-      trail(i)
       g.drawImage(traffic, x0, y0, w, h)
     }
     text(
@@ -244,7 +260,8 @@ export function arena(d: Data, choose: (i: number) => void) {
       const a = value(i, j, 'angle'),
         b = value(next, j, 'angle')
       const rotation = a + alpha * Math.atan2(Math.sin(b - a), Math.cos(b - a))
-      const phase = Math.floor(lerp(travel[i * n + j], travel[next * n + j]) * 3.6) % 8
+      const step = (k: number) => (d.liveTravel ? d.liveTravel[k][j] : travel[k * n + j])
+      const phase = Math.floor(lerp(step(i), step(next)) * 3.6) % 8
       const bodySize = clamp(scale * 5.1, n > 20 ? 11 : 16, 112)
       return {
         x: X(at(j, 'x')),
@@ -261,7 +278,8 @@ export function arena(d: Data, choose: (i: number) => void) {
     dot(b.x, b.y, halo, 'transparent', '#00694f', 1.8)
     // Pin the selected ID on the side with room, away from site labels.
     const tx = b.x + (b.x + halo + 45 > width ? -1 : 1) * (halo + 20)
-    tag(tx, b.y + halo * 0.7, '#' + ids[worker], 'white', '#00694f')
+    if (b.x >= 0 && b.x <= width && b.y >= 0 && b.y <= height)
+      tag(tx, b.y + halo * 0.7, '#' + ids[worker], 'white', '#00694f')
     if (x0 > 2 && y0 >= 24) {
       const bar = scale < 5 ? 20 : scale < 12 ? 10 : 5
       const x = x0,
@@ -282,7 +300,47 @@ export function arena(d: Data, choose: (i: number) => void) {
     }
     sprites.draw(bodies, ratio)
   }
+  let drag: { id: number; x: number; y: number; cx: number; cy: number } | null = null
+  let moved = false
+  top.addEventListener('pointerdown', (ev) => {
+    if (!ev.isPrimary || ev.button !== 0) return
+    moved = false
+    if (zoom === 1) return
+    top.setPointerCapture(ev.pointerId)
+    drag = { id: ev.pointerId, x: ev.clientX, y: ev.clientY, cx: camera.x, cy: camera.y }
+  })
+  top.addEventListener('pointermove', (ev) => {
+    if (!drag || drag.id !== ev.pointerId) return
+    const dx = ev.clientX - drag.x,
+      dy = ev.clientY - drag.y
+    if (!moved && Math.hypot(dx, dy) < 4) return
+    moved = true
+    pan(drag.cx - dx / camera.scale, drag.cy - dy / camera.scale)
+    redraw()
+  })
+  top.addEventListener('lostpointercapture', () => {
+    drag = null
+  })
+  top.addEventListener(
+    'wheel',
+    (ev) => {
+      if (ev.ctrlKey || ev.metaKey) return
+      ev.preventDefault()
+      const before = zoom
+      zoomBy(ev.deltaY < 0 ? 2 : 0.5)
+      if (zoom !== before && zoom > 1) {
+        const delta = (1 - before / zoom) / camera.scale
+        pan(
+          camera.x + (ev.offsetX - width / 2) * delta,
+          camera.y + (ev.offsetY - height / 2) * delta,
+        )
+      }
+      redraw()
+    },
+    { passive: false },
+  )
   top.addEventListener('click', (ev) => {
+    if (moved) return
     const candidates = bodies
       .map((b, j) => ({ j, dist: Math.hypot(ev.offsetX - b.x, ev.offsetY - b.y), r: b.size }))
       .filter((c) => c.dist <= Math.max(15, c.r * 0.55))
@@ -293,5 +351,5 @@ export function arena(d: Data, choose: (i: number) => void) {
   zoomBy(0)
   layerMode(m.fieldTicks.length ? 'field' : 'none')
   el<HTMLButtonElement>('field').disabled = !m.fieldTicks.length
-  return { draw, resize, layerMode, zoomBy, name: sprites.name }
+  return { draw, resize, layerMode, zoomBy, follow, name: sprites.name }
 }

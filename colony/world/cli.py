@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import argparse
 import json
 import webbrowser
 from pathlib import Path
@@ -13,17 +14,33 @@ from .model import ACT
 def add_world(sub, positive):
     w = sub.add_parser("world", help="Run, inspect or replay a fixed-step arena")
     commands = w.add_subparsers(dest="operation", required=True)
-    run = commands.add_parser("run", help="Write a new experiment archive")
-    run.add_argument("scenario", help="arena, corridor, return, fork, fork-off, performance or a JSON path")
-    run.add_argument(
+    common = argparse.ArgumentParser(add_help=False)
+    common.add_argument(
         "--setup", action="store_true", help="Build the engine and fetch missing pinned graph files"
     )
-    run.add_argument("--backend", choices=["auto", "cpu", "cuda", "reference"], default="auto")
-    run.add_argument("--threads", type=positive)
-    run.add_argument(
+    common.add_argument("--backend", choices=["auto", "cpu", "cuda", "reference"], default="auto")
+    common.add_argument("--threads", type=positive)
+    common.add_argument(
         "--output", type=Path, help="New run directory under .colony/trials by default"
     )
-    run.add_argument("--until", type=positive, help="Stop at this absolute tick")
+    common.add_argument("--until", type=positive, help="Stop at this absolute tick")
+    common.add_argument(
+        "--checkpoint-tick", type=positive, help="Save middle.npz at this absolute tick"
+    )
+    run = commands.add_parser("run", parents=[common], help="Write a new experiment archive")
+    scenarios = "arena, corridor, return, fork, fork-off, performance or a JSON path"
+    run.add_argument("scenario", help=scenarios)
+    live = commands.add_parser("live", parents=[common], help="Watch and record a local simulation")
+    live.add_argument("scenario", nargs="?", default="arena", help=scenarios)
+    live.add_argument(
+        "--port", type=int, default=0, help="Loopback port, chosen automatically by default"
+    )
+    live.add_argument("--open", action="store_true", help="Launch the viewer in a browser")
+    live.add_argument("--autoplay", action="store_true", help="Start without waiting for Play")
+    live.add_argument("--speed", choices=["0.1", "0.5", "1", "2", "5", "10", "max"], default="1")
+    live.add_argument(
+        "--exit-on-finish", action="store_true", help="Close the server after recording"
+    )
     run.add_argument(
         "--chunk", type=positive, default=256, help="Batch this many steps per disk write"
     )
@@ -32,9 +49,6 @@ def add_world(sub, positive):
         "--fork", action="store_true", help="With --resume, allow new future interventions"
     )
     run.add_argument("--checkpoint", action="store_true", help="Save an end.npz checkpoint")
-    run.add_argument(
-        "--checkpoint-tick", type=positive, help="Save middle.npz at this absolute tick"
-    )
     run.add_argument(
         "--no-fields", action="store_true", help="Omit surface grids, retain local readings"
     )
@@ -66,8 +80,8 @@ def dispatch(args, stamp, build):
     from .archive import record, verify
     from .runner import Experiment, load_scenario
 
-    if args.operation == "run":
-        if args.fork and not args.resume:
+    if args.operation in ("run", "live"):
+        if args.operation == "run" and args.fork and not args.resume:
             raise ValueError("--fork requires --resume")
         folder = args.output or HOME / "trials" / stamp
         if folder.exists():
@@ -82,6 +96,10 @@ def dispatch(args, stamp, build):
                     raise ValueError("Unknown graph")
                 prepare(graph, download=True)
         exp = Experiment(spec, backend=args.backend, threads=args.threads)
+        if args.operation == "live":
+            from .live import launch
+
+            return launch(exp, folder, args)
         if args.resume:
             exp.load(args.resume, fork=args.fork)
         end = args.until or exp.steps

@@ -7,23 +7,29 @@ export function plot(d: Data, id: string, palette: string[], seek: (i: number) =
     bg = document.createElement('canvas')
   const ctx = bg.getContext('2d')!
   const { ticks, value } = d
-  const start = ticks[0],
-    span = ticks.at(-1)! - start || 1
-  c.onclick = (e) => seek(floorIndex(ticks, start + (span * e.offsetX) / c.clientWidth))
+  if (!d.liveTravel)
+    c.onclick = (e) =>
+      seek(floorIndex(ticks, ticks[0] + ((ticks.at(-1)! - ticks[0]) * e.offsetX) / c.clientWidth))
   let cache = '',
     lo = 0,
     hi = 0
   return (i: number, w: number, cols: (string | number)[]) => {
     if (!c.clientWidth || !c.clientHeight) return
+    const start = ticks[0],
+      span = ticks.at(-1)! - start || 1
     const width = c.clientWidth,
       height = c.clientHeight,
       ratio = Math.min(3, window.devicePixelRatio || 1)
     const X = (j: number) => 5 + ((width - 10) * (ticks[j] - start)) / span
     const Y = (v: number) => height - 8 - ((height - 16) * (v - lo)) / (hi - lo)
-    const key = [w, width, height, ratio, ...cols].join('-')
+    const key = [w, width, height, ratio, start, span, ...cols].join('-')
     if (cache !== key) {
-      c.width = bg.width = Math.round(width * ratio)
-      c.height = bg.height = Math.round(height * ratio)
+      if (c.width !== Math.round(width * ratio) || c.height !== Math.round(height * ratio)) {
+        c.width = bg.width = Math.round(width * ratio)
+        c.height = bg.height = Math.round(height * ratio)
+      }
+      ctx.resetTransform()
+      ctx.clearRect(0, 0, bg.width, bg.height)
       ctx.setTransform(ratio, 0, 0, ratio, 0, 0)
       ctx.lineWidth = 1
       ctx.strokeStyle = '#e1e5de'
